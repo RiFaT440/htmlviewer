@@ -1,0 +1,12 @@
+{
+  "examples": [
+    { "name": "books/book-club.html", "path": "books/book-club.html" },
+    { "name": "examples/css-animations.html", "path": "examples/css-animations.html" },
+    { "name": "examples/interactive-demo.html", "path": "examples/interactive-demo.html" },
+    { "name": "examples/welcome.html", "path": "examples/welcome.html" },
+    { "name": "others/cafe-menu.html", "path": "others/cafe-menu.html" },
+    { "name": "others/portfolio-card.html", "path": "others/portfolio-card.html" },
+    { "name": "others/tiny-task-board.html", "path": "others/tiny-task-board.html" },
+    { "name": "others/weekend-travel.html", "path": "others/weekend-travel.html" }
+  ]
+}
