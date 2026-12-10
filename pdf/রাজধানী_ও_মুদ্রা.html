@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রাজধানী ও মুদ্রা - BCS & Exam Prep Study Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #fffdf5;
+            --bg-dot: #d6d3c9;
+            --bg-secondary: #ffde59;
+            --bg-card: #ffffff;
+            --bg-accent-cyan: #5ce1e6;
+            --bg-accent-pink: #ff66c4;
+            --bg-accent-lime: #7ed957;
+            --bg-accent-purple: #cb6ce6;
+            --bg-accent-orange: #ff914d;
+
+            --text-main: #000000;
+            --text-muted: #222222;
+            --border-color: #000000;
+
+            --shadow-sm: 3px 3px 0px #000000;
+            --shadow-md: 5px 5px 0px #000000;
+            --shadow-lg: 8px 8px 0px #000000;
+
+            --header-bg: #ffde59;
+            --header-text: #000000;
+            --table-header: #000000;
+            --table-header-text: #ffde59;
+            --table-row-even: #f4f1ea;
+
+            --correct-bg: #7ed957;
+            --incorrect-bg: #ff5757;
+        }
+
+        body.dark-theme {
+            --bg-primary: #141414;
+            --bg-dot: #2e2e2e;
+            --bg-secondary: #ffde59;
+            --bg-card: #1f1f1f;
+            --bg-accent-cyan: #00e5ff;
+            --bg-accent-pink: #ff4081;
+            --bg-accent-lime: #76ff03;
+            --bg-accent-purple: #d500f9;
+            --bg-accent-orange: #ff9100;
+
+            --text-main: #ffffff;
+            --text-muted: #d4d4d4;
+            --border-color: #ffffff;
+
+            --shadow-sm: 3px 3px 0px #ffffff;
+            --shadow-md: 5px 5px 0px #ffffff;
+            --shadow-lg: 8px 8px 0px #ffde59;
+
+            --header-bg: #1f1f1f;
+            --header-text: #ffde59;
+            --table-header: #ffde59;
+            --table-header-text: #000000;
+            --table-row-even: #292929;
+
+            --correct-bg: #2e7d32;
+            --incorrect-bg: #c62828;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+            background-size: 22px 22px;
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            overflow-x: clip;
+        }
+
+        .poster-badge {
+            display: inline-block;
+            background: var(--bg-accent-cyan);
+            color: #000000;
+            border: 2.5px solid #000000;
+            padding: 4px 12px;
+            font-family: 'Space Mono', 'Hind Siliguri', monospace;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-radius: 0px;
+            box-shadow: 3px 3px 0px #000000;
+            margin-bottom: 12px;
+        }
+
+        body.dark-theme .poster-badge {
+            border-color: #ffffff;
+            box-shadow: 3px 3px 0px #ffffff;
+        }
+
+        .sticker-card {
+            background: var(--bg-card);
+            border: 3px solid var(--border-color);
+            border-radius: 0px;
+            box-shadow: var(--shadow-lg);
+            padding: 26px;
+            margin-bottom: 34px;
+            position: relative;
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--header-bg);
+            color: var(--header-text);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 4px solid var(--border-color);
+        }
+
+        .nav-brand {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            background: var(--bg-card);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 6px 12px;
+            border: 2.5px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+        }
+
+        .nav-links a:hover {
+            background: var(--bg-accent-pink);
+            color: #000000;
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px var(--border-color);
+        }
+
+        .nav-links a:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px var(--border-color);
+        }
+
+        .ctrl-btn {
+            background: var(--bg-accent-lime);
+            color: #000000;
+            border: 2.5px solid var(--border-color);
+            padding: 6px 14px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            border-radius: 0px;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .ctrl-btn:hover {
+            background: var(--bg-accent-orange);
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px var(--border-color);
+        }
+
+        .ctrl-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px var(--border-color);
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 34px auto;
+            padding: 0 20px;
+        }
+
+        section[id] {
+            scroll-margin-top: 90px;
+        }
+
+        h1, h2, h3 {
+            color: var(--text-main);
+            margin-bottom: 14px;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        h2 {
+            font-size: 1.65rem;
+            border-bottom: 3px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .page-title {
+            text-align: left;
+            margin-bottom: 36px;
+            padding: 32px 28px;
+            background: var(--bg-secondary);
+            color: #000000;
+            border: 4px solid var(--border-color);
+            box-shadow: 10px 10px 0px var(--border-color);
+            position: relative;
+        }
+
+        .page-title h1 {
+            font-size: 2.45rem;
+            font-weight: 800;
+            color: #000000;
+            margin-top: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .page-title p {
+            color: #000000 !important;
+            font-weight: 700;
+            font-size: 1.05rem;
+            background: #ffffff;
+            display: inline-block;
+            padding: 6px 12px;
+            border: 2.5px solid #000000;
+            box-shadow: 3px 3px 0px #000000;
+            margin-top: 12px !important;
+        }
+
+        .collapsible-trigger {
+            width: 100%;
+            background: var(--bg-accent-cyan);
+            border: 3px solid var(--border-color);
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #000000;
+            border-radius: 0px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .collapsible-trigger:hover {
+            background: var(--bg-secondary);
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px var(--border-color);
+        }
+
+        .collapsible-trigger:active {
+            transform: translate(3px, 3px);
+            box-shadow: 0px 0px 0px var(--border-color);
+        }
+
+        .collapsible-content {
+            display: none;
+            padding: 20px 24px;
+            border: 3px solid var(--border-color);
+            border-top: none;
+            background: var(--bg-card);
+            margin-top: -12px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .collapsible-content.active {
+            display: block;
+        }
+
+        .collapsible-content li {
+            margin-bottom: 10px;
+        }
+
+        .table-controls {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .result-count {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+            color: var(--text-muted);
+        }
+
+        .search-input, .filter-select {
+            padding: 12px 16px;
+            border: 3px solid var(--border-color);
+            border-radius: 0px;
+            font-size: 1rem;
+            font-weight: 600;
+            background: var(--bg-card);
+            color: var(--text-main);
+            box-shadow: var(--shadow-sm);
+            outline: none;
+        }
+
+        .search-input:focus, .filter-select:focus {
+            background: var(--bg-secondary);
+            color: #000000;
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px var(--border-color);
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .data-table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 3px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        table.data-table {
+            width: 100%;
+            min-width: 640px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        table.data-table th {
+            background: var(--table-header);
+            color: var(--table-header-text);
+            padding: 14px 16px;
+            font-size: 1.02rem;
+            font-weight: 800;
+            border-bottom: 3px solid var(--border-color);
+            border-right: 2px solid var(--border-color);
+            text-transform: uppercase;
+        }
+
+        table.data-table td {
+            padding: 12px 16px;
+            border-bottom: 2px solid var(--border-color);
+            border-right: 2px solid var(--border-color);
+            font-weight: 600;
+        }
+
+        table.data-table tr:nth-child(even) {
+            background-color: var(--table-row-even);
+        }
+
+        table.data-table tbody tr:hover {
+            background-color: var(--bg-accent-pink);
+            color: #000000;
+        }
+
+        .flip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 22px;
+            margin-top: 20px;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 210px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card:focus-visible {
+            outline: 4px solid var(--bg-accent-orange);
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border: 3px solid var(--border-color);
+            border-radius: 0px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .flip-card-front {
+            background-color: var(--bg-secondary);
+            color: #000000;
+        }
+
+        .flip-card:nth-child(2) .flip-card-front { background-color: var(--bg-accent-cyan); }
+        .flip-card:nth-child(3) .flip-card-front { background-color: var(--bg-accent-pink); }
+        .flip-card:nth-child(4) .flip-card-front { background-color: var(--bg-accent-lime); }
+
+        .flip-card-front .poster-badge {
+            background: #ffffff;
+            color: #000000;
+            border-color: #000000;
+            box-shadow: 3px 3px 0px #000000;
+        }
+
+        .flip-card-front h4 {
+            font-size: 1.25rem;
+            color: #000000;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .flip-card-front p {
+            color: #000000 !important;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.78rem !important;
+        }
+
+        .flip-card-back {
+            background-color: #000000;
+            color: #ffffff;
+            transform: rotateY(180deg);
+        }
+
+        body.dark-theme .flip-card-back {
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        .flip-card-back h4 {
+            color: var(--bg-secondary);
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        body.dark-theme .flip-card-back h4 {
+            color: #000000;
+            background: var(--bg-secondary);
+            padding: 2px 8px;
+            border: 2px solid #000000;
+        }
+
+        .flip-card-back p {
+            font-size: 0.94rem;
+            line-height: 1.45;
+        }
+
+        .timeline-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .step-box {
+            background: var(--bg-card);
+            border: 3px solid var(--border-color);
+            padding: 18px;
+            border-radius: 0px;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.15s ease;
+        }
+
+        .step-box:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0px var(--border-color);
+        }
+
+        .step-box:nth-child(1) { border-top: 10px solid var(--bg-accent-orange); }
+        .step-box:nth-child(2) { border-top: 10px solid var(--bg-accent-cyan); }
+        .step-box:nth-child(3) { border-top: 10px solid var(--bg-accent-pink); }
+        .step-box:nth-child(4) { border-top: 10px solid var(--bg-accent-lime); }
+
+        .step-box h4 {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 6px;
+        }
+
+        .quiz-container {
+            margin-top: 24px;
+        }
+
+        .quiz-card {
+            background: var(--bg-card);
+            border: 3px solid var(--border-color);
+            border-radius: 0px;
+            padding: 22px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .quiz-q-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: var(--bg-card);
+            border: 2.5px solid var(--border-color);
+            padding: 12px 16px;
+            border-radius: 0px;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+        }
+
+        .option-btn:hover:not([disabled]) {
+            background: var(--bg-secondary);
+            color: #000000;
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px var(--border-color);
+        }
+
+        .option-btn:active:not([disabled]) {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px var(--border-color);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-btn.correct {
+            background-color: var(--correct-bg) !important;
+            color: #000000 !important;
+            border-color: var(--border-color) !important;
+            box-shadow: 4px 4px 0px var(--border-color) !important;
+        }
+
+        body.dark-theme .option-btn.correct {
+            color: #ffffff !important;
+        }
+
+        .option-btn.incorrect {
+            background-color: var(--incorrect-bg) !important;
+            color: #ffffff !important;
+            border-color: var(--border-color) !important;
+        }
+
+        .quiz-explanation {
+            display: none;
+            margin-top: 16px;
+            padding: 14px 16px;
+            background: var(--bg-secondary);
+            color: #000000;
+            border: 2.5px solid #000000;
+            box-shadow: 3px 3px 0px #000000;
+            font-size: 0.96rem;
+            font-weight: 600;
+        }
+
+        .score-box {
+            text-align: center;
+            background: var(--bg-accent-pink);
+            color: #000000;
+            border: 3px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            padding: 18px;
+            border-radius: 0px;
+            margin-bottom: 24px;
+            font-size: 1.45rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .lang-en { display: none; }
+        .lang-bn { display: inline; }
+
+        body.show-en .lang-en { display: inline; }
+        body.show-en .lang-bn { display: none; }
+
+        div.lang-en { display: none; }
+        div.lang-bn { display: block; }
+        body.show-en div.lang-en { display: block; }
+        body.show-en div.lang-bn { display: none; }
+
+        .rifat-footer {
+            position: relative;
+            margin: 56px 0 0;
+            padding: 26px 20px;
+            background: var(--bg-secondary);
+            border-top: 4px solid var(--border-color);
+            color: #000000;
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-align: center;
+            width: 100%;
+        }
+
+        .rifat-footer .rifat-footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px 16px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .rifat-footer strong {
+            background: #000000;
+            color: #ffde59;
+            padding: 2px 8px;
+        }
+
+        @media (max-width: 900px) {
+            .sticky-nav {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 14px;
+                margin: 20px auto;
+            }
+            .page-title {
+                padding: 22px 18px;
+                margin-bottom: 24px;
+                box-shadow: 6px 6px 0px var(--border-color);
+            }
+            .page-title h1 { font-size: 1.75rem; }
+            .page-title p { font-size: 0.95rem; }
+            .sticker-card { padding: 18px; margin-bottom: 24px; box-shadow: var(--shadow-md); }
+            .sticky-nav { padding: 12px 14px; }
+            .nav-brand { font-size: 1.1rem; }
+            .nav-links { gap: 8px; }
+            .nav-links a, .ctrl-btn { font-size: 0.85rem; padding: 6px 10px; }
+            .table-controls { flex-direction: column; align-items: stretch; }
+            .search-input, .filter-select { width: 100%; min-width: 0; }
+            .flip-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+            .timeline-steps { grid-template-columns: 1fr; }
+            h2 { font-size: 1.35rem; }
+            .score-box { font-size: 1.2rem; padding: 14px; }
+            .quiz-card { padding: 16px; }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+                margin: 14px auto;
+            }
+            .page-title {
+                padding: 18px 14px;
+            }
+            .page-title h1 { font-size: 1.45rem; line-height: 1.2; }
+            .page-title p { font-size: 0.9rem; padding: 5px 8px; }
+            .sticker-card { padding: 14px; }
+            .nav-brand { font-size: 1rem; width: 100%; }
+            .nav-links a, .ctrl-btn { font-size: 0.8rem; padding: 6px 8px; }
+            .flip-grid { grid-template-columns: 1fr; }
+            .flip-card { height: 190px; }
+            table.data-table th,
+            table.data-table td { padding: 10px 10px; font-size: 0.92rem; }
+            .quiz-q-title { font-size: 1.05rem; }
+            .option-btn { padding: 10px 12px; font-size: 0.95rem; }
+            .collapsible-trigger { padding: 12px 14px; font-size: 1rem; gap: 10px; }
+            .rifat-footer { padding: 18px 12px; font-size: 0.85rem; }
+            .poster-badge { font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sticky-nav" aria-label="Primary Navigation">
+        <div class="nav-brand">
+            🏛️ <span class="lang-bn">রাজধানী ও মুদ্রা প্রস্তুতি গাইড</span>
+            <span class="lang-en">Capitals & Currencies Prep</span>
+        </div>
+        <div class="nav-links">
+            <a href="#summary"><span class="lang-bn">সংক্ষেপ</span><span class="lang-en">Overview</span></a>
+            <a href="#table-sec"><span class="lang-bn">তালিকা</span><span class="lang-en">Database</span></a>
+            <a href="#special-cases"><span class="lang-bn">ব্যতিক্রম</span><span class="lang-en">Exceptions</span></a>
+            <a href="#flip-sec"><span class="lang-bn">ফ্লিপ কার্ড</span><span class="lang-en">Flashcards</span></a>
+            <a href="#quiz-sec"><span class="lang-bn">কুইজ (২৫টি)</span><span class="lang-en">MCQ Quiz</span></a>
+            <button type="button" class="ctrl-btn" onclick="toggleLanguage()">🌐 EN / বাংলা</button>
+            <button type="button" class="ctrl-btn" onclick="toggleTheme()">🌓 Theme</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="page-title">
+            <span class="poster-badge">BCS & HIGH-YIELD EXAM REVISION SERIES</span>
+            <h1>
+                <span class="lang-bn">আন্তর্জাতিক রাজধানী ও মুদ্রা মাস্টার নির্দেশিকা</span>
+                <span class="lang-en">International Capitals & Currencies Master Guide</span>
+            </h1>
+            <p>
+                <span class="lang-bn">অনলাইনে ভেরিফাইকৃত এবং বিসিএস ও আন্তর্জাতিক প্রিলি প্রস্তুতির জন্য আপডেটেড গাইড</span>
+                <span class="lang-en">Online-Verified Study Guide for BCS & International General Knowledge</span>
+            </p>
+        </div>
+
+        <section id="summary" class="sticker-card">
+            <span class="poster-badge">SECTION 01 // CORE SUMMARY</span>
+            <h2>
+                <span class="lang-bn">পরীক্ষার জন্য অতি গুরুত্বপূর্ণ সংক্ষেপণ ও নোট</span>
+                <span class="lang-en">High-Yield Exam Summaries & Key Notes</span>
+            </h2>
+
+            <button type="button" class="collapsible-trigger" aria-expanded="false" onclick="toggleCollapsible(this)">
+                <span>📌 <span class="lang-bn">মৌলিক মুদ্রা গোষ্ঠীসমূহ (Major Currency Groups)</span><span class="lang-en">Major Currency Groups</span></span>
+                <span>▼</span>
+            </button>
+            <div class="collapsible-content">
+                <div class="lang-bn">
+                    <ul style="padding-left: 20px; line-height: 1.8;">
+                        <li><strong>ডলার ($):</strong> মার্কিন যুক্তরাষ্ট্র, কানাডা, অস্ট্রেলিয়া, নিউজিল্যান্ড, সিঙ্গাপুর, হংকং, ফিজি, ব্রুনাই, বেলিজ, নামিবিয়া, বাহামা, পূর্ব তিমুর, ইকুয়েডর, পানামা (সহ আরও অনেক দেশ/অঞ্চল)। বিশ্বের সবচেয়ে প্রচলিত রিজার্ভ ও বাণিজ্য মুদ্রা।</li>
+                        <li><strong>ইউরো (€):</strong> ইউরোপীয় ইউনিয়নের ইউরো-অঞ্চলভুক্ত সদস্য রাষ্ট্রসমূহে প্রচলিত (২০২৬ সালের ১ জানুয়ারি বুলগেরিয়া ইউরো গ্রহণ করেছে)। ১৯৯৯ সালে ভার্চুয়াল এবং ২০০২ সালে কাগজের নোট ও কয়েন চালু হয়। রবার্ট মান্ডেল (Robert Mundell)-কে 'Father of Euro' বলা হয়।</li>
+                        <li><strong>পাউন্ড (£):</strong> যুক্তরাজ্য, মিশর, লেবানন, সিরিয়া, সুদান, দক্ষিণ সুদান। ব্রিটিশ পাউন্ড স্টার্লিং অন্যতম প্রাচীন মুদ্রা।</li>
+                        <li><strong>রুপি/রুফিয়া/রুপিয়া:</strong> ভারত, পাকিস্তান, নেপাল, শ্রীলঙ্কা (রুপি); মালদ্বীপ (রুফিয়া - Rufiyaa); ইন্দোনেশিয়া (রুপিয়া - Rupiah)।</li>
+                        <li><strong>ক্রোন/ক্রোনা (Krone/Krona):</strong> ডেনমার্ক (Krone), নরওয়ে (Krone), সুইডেন (Krona), আইসল্যান্ড (Krona)।</li>
+                    </ul>
+                </div>
+                <div class="lang-en">
+                    <ul style="padding-left: 20px; line-height: 1.8;">
+                        <li><strong>Dollar ($):</strong> Used by the USA, Canada, Australia, New Zealand, Singapore, Hong Kong, Fiji, Brunei, Belize, Namibia, Bahamas, Timor-Leste, Ecuador, Panama, and others. It is the world's most widely used reserve and trade currency.</li>
+                        <li><strong>Euro (€):</strong> Used by Eurozone member states of the European Union (Bulgaria adopted the euro on 1 January 2026). It was introduced virtually in 1999 and as banknotes/coins in 2002. Robert Mundell is known as the "Father of the Euro".</li>
+                        <li><strong>Pound (£):</strong> Used by the United Kingdom, Egypt, Lebanon, Syria, Sudan, and South Sudan. British Pound Sterling is one of the world's oldest currencies.</li>
+                        <li><strong>Rupee/Rufiyaa/Rupiah:</strong> India, Pakistan, Nepal, and Sri Lanka use Rupee; Maldives uses Rufiyaa; Indonesia uses Rupiah.</li>
+                        <li><strong>Krone/Krona:</strong> Denmark (Krone), Norway (Krone), Sweden (Krona), and Iceland (Krona).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button type="button" class="collapsible-trigger" aria-expanded="false" onclick="toggleCollapsible(this)">
+                <span>📌 <span class="lang-bn">আঞ্চলিক আর্থিক সংস্থা ও ডিজিটাল মুদ্রা ট্রেন্ড</span><span class="lang-en">Financial Institutions & Digital Currency Milestones</span></span>
+                <span>▼</span>
+            </button>
+            <div class="collapsible-content">
+                <div class="lang-bn">
+                    <ul style="padding-left: 20px; line-height: 1.8;">
+                        <li><strong>Asian Clearing Union (ACU / আকু):</strong> সদর দপ্তর তেহরান, ইরান। গঠিত ৯ ডিসেম্বর ১৯৭৪ সালে। সদস্য সংখ্যা ৯টি: বাংলাদেশ, ভুটান, ভারত, ইরান, মালদ্বীপ, মিয়ানমার, নেপাল, পাকিস্তান ও শ্রীলঙ্কা।</li>
+                        <li><strong>SDR (Special Drawing Rights):</strong> আইএমএফ (IMF) কর্তৃক ১৯৬৯ সালে প্রবর্তিত হিসাবরক্ষণ সম্পদ। এটিকে আন্তর্জাতিক অর্থনীতিতে <strong>'Paper Gold' (পেপার গোল্ড)</strong> বলা হয়।</li>
+                        <li><strong>বিটকয়েন (Bitcoin):</strong> এল সালভাদর (El Salvador) প্রথম দেশ হিসেবে বিটকয়েনকে বৈধ মুদ্রা হিসেবে স্বীকৃতি দেয়।</li>
+                        <li><strong>CBDC (Central Bank Digital Currency):</strong> বাহামা দ্বীপপুঞ্জ (Bahamas) ২০২০ সালের অক্টোবরে বিশ্বের প্রথম দেশব্যাপী খুচরা CBDC <strong>'Sand Dollar'</strong> চালু করে।</li>
+                    </ul>
+                </div>
+                <div class="lang-en">
+                    <ul style="padding-left: 20px; line-height: 1.8;">
+                        <li><strong>Asian Clearing Union (ACU):</strong> Headquarters in Tehran, Iran. Established on 9 December 1974. It has 9 members: Bangladesh, Bhutan, India, Iran, Maldives, Myanmar, Nepal, Pakistan, and Sri Lanka.</li>
+                        <li><strong>SDR (Special Drawing Rights):</strong> An accounting reserve asset created by the IMF in 1969. It is often called <strong>"Paper Gold"</strong> in international finance.</li>
+                        <li><strong>Bitcoin:</strong> El Salvador became the first country to adopt Bitcoin as legal tender.</li>
+                        <li><strong>CBDC (Central Bank Digital Currency):</strong> The Bahamas launched the world's first nationwide retail CBDC, the <strong>"Sand Dollar"</strong>, in October 2020.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="table-sec" class="sticker-card">
+            <span class="poster-badge">SECTION 02 // COUNTRY DATABASE</span>
+            <h2>
+                <span class="lang-bn">দেশ, রাজধানী ও মুদ্রার পূর্ণাঙ্গ তালিকা</span>
+                <span class="lang-en">Complete Country, Capital & Currency Directory</span>
+            </h2>
+
+            <div class="table-controls">
+                <input type="text" id="searchInput" class="search-input" oninput="filterTable()" placeholder="দেশ, রাজধানী বা মুদ্রা খুঁজুন...">
+                <select id="regionFilter" class="filter-select" onchange="filterTable()">
+                    <option value="ALL">All Regions / সকল অঞ্চল</option>
+                    <option value="Asia">Asia / এশিয়া মহাদেশ</option>
+                    <option value="Europe">Europe / ইউরোপ মহাদেশ</option>
+                    <option value="Africa">Africa / আফ্রিকা মহাদেশ</option>
+                    <option value="North America">North America / উত্তর আমেরিকা</option>
+                    <option value="South America">South America / দক্ষিণ আমেরিকা</option>
+                    <option value="Oceania">Oceania / ওশেনিয়া অঞ্চল</option>
+                </select>
+            </div>
+            <div class="result-count" id="resultCount"></div>
+
+            <div class="data-table-wrapper">
+                <table class="data-table" id="directoryTable">
+                    <thead>
+                        <tr>
+                            <th><span class="lang-bn">দেশ (Country)</span><span class="lang-en">Country</span></th>
+                            <th><span class="lang-bn">অঞ্চল (Region)</span><span class="lang-en">Region</span></th>
+                            <th><span class="lang-bn">রাজধানী (Capital)</span><span class="lang-en">Capital</span></th>
+                            <th><span class="lang-bn">মুদ্রা (Currency)</span><span class="lang-en">Currency</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-region="Asia"><td>বাংলাদেশ (Bangladesh)</td><td>Asia</td><td>ঢাকা (Dhaka)</td><td>টাকা (Taka)</td></tr>
+                        <tr data-region="Asia"><td>ভারত (India)</td><td>Asia</td><td>নয়া দিল্লী (New Delhi)</td><td>রুপি (Rupee)</td></tr>
+                        <tr data-region="Asia"><td>পাকিস্তান (Pakistan)</td><td>Asia</td><td>ইসলামাবাদ (Islamabad)</td><td>রুপি (Rupee)</td></tr>
+                        <tr data-region="Asia"><td>শ্রীলঙ্কা (Sri Lanka)</td><td>Asia</td><td>শ্রী জয়বর্ধনেপুরা কোট্টে / কলম্বো</td><td>রুপি (Rupee)</td></tr>
+                        <tr data-region="Asia"><td>নেপাল (Nepal)</td><td>Asia</td><td>কাঠমান্ডু (Kathmandu)</td><td>রুপি (Rupee)</td></tr>
+                        <tr data-region="Asia"><td>ভুটান (Bhutan)</td><td>Asia</td><td>থিম্পু (Thimphu)</td><td>গুলট্রাম (Ngultrum)</td></tr>
+                        <tr data-region="Asia"><td>মালদ্বীপ (Maldives)</td><td>Asia</td><td>মালে (Male)</td><td>রুফিয়া (Rufiyaa)</td></tr>
+                        <tr data-region="Asia"><td>মিয়ানমার (Myanmar)</td><td>Asia</td><td>নেইপিডো (Naypyidaw)</td><td>কিয়াট (Kyat)</td></tr>
+                        <tr data-region="Asia"><td>আফগানিস্তান (Afghanistan)</td><td>Asia</td><td>কাবুল (Kabul)</td><td>আফগানি (Afghani)</td></tr>
+                        <tr data-region="Asia"><td>ইন্দোনেশিয়া (Indonesia)</td><td>Asia</td><td>জাকার্তা (Jakarta, বর্তমান) / নুসানতারা (Nusantara, ঘোষিত)</td><td>রুপিয়া (Rupiah)</td></tr>
+                        <tr data-region="Asia"><td>মালয়েশিয়া (Malaysia)</td><td>Asia</td><td>কুয়ালালামপুর (Kuala Lumpur)</td><td>রিঙ্গিত (Ringgit)</td></tr>
+                        <tr data-region="Asia"><td>সিঙ্গাপুর (Singapore)</td><td>Asia</td><td>সিঙ্গাপুর সিটি (Singapore City)</td><td>সিঙ্গাপুর ডলার (Dollar)</td></tr>
+                        <tr data-region="Asia"><td>থাইল্যান্ড (Thailand)</td><td>Asia</td><td>ব্যাংকক (Bangkok)</td><td>বাথ (Baht)</td></tr>
+                        <tr data-region="Asia"><td>ভিয়েতনাম (Vietnam)</td><td>Asia</td><td>হ্যানয় (Hanoi)</td><td>ডং (Dong)</td></tr>
+                        <tr data-region="Asia"><td>লাওস (Laos)</td><td>Asia</td><td>ভিয়েনতিয়েন (Vientiane)</td><td>কিপ (Kip)</td></tr>
+                        <tr data-region="Asia"><td>কম্বোডিয়া (Cambodia)</td><td>Asia</td><td>নমপেন (Phnom Penh)</td><td>রিয়েল (Riel)</td></tr>
+                        <tr data-region="Asia"><td>ব্রুনাই (Brunei)</td><td>Asia</td><td>বন্দর সেরি বেগাওয়ান (Bandar Seri Begawan)</td><td>ব্রুনাই ডলার (Dollar)</td></tr>
+                        <tr data-region="Asia"><td>পূর্ব তিমুর (Timor-Leste)</td><td>Asia</td><td>দিলি (Dili)</td><td>ইউএস ডলার (US Dollar)</td></tr>
+                        <tr data-region="Asia"><td>ফিলিপাইন (Philippines)</td><td>Asia</td><td>ম্যানিলা (Manila)</td><td>পেসো (Peso)</td></tr>
+                        <tr data-region="Asia"><td>কাজাখস্তান (Kazakhstan)</td><td>Asia</td><td>আস্তানা (Astana)</td><td>টেঙ্গে (Tenge)</td></tr>
+                        <tr data-region="Asia"><td>কিরগিজস্তান (Kyrgyzstan)</td><td>Asia</td><td>বিশকেক (Bishkek)</td><td>সোম (Som)</td></tr>
+                        <tr data-region="Asia"><td>তাজিকিস্তান (Tajikistan)</td><td>Asia</td><td>দুশানবে (Dushanbe)</td><td>সোমোনি (Somoni)</td></tr>
+                        <tr data-region="Asia"><td>তুর্কমেনিস্তান (Turkmenistan)</td><td>Asia</td><td>আশগাবাত (Ashgabat)</td><td>মানাত (Manat)</td></tr>
+                        <tr data-region="Asia"><td>উজবেকিস্তান (Uzbekistan)</td><td>Asia</td><td>তাশখন্দ (Tashkent)</td><td>সোম (Som)</td></tr>
+                        <tr data-region="Asia"><td>আজারবাইজান (Azerbaijan)</td><td>Asia</td><td>বাকু (Baku)</td><td>মানাত (Manat)</td></tr>
+                        <tr data-region="Asia"><td>চীন (China)</td><td>Asia</td><td>বেইজিং (Beijing)</td><td>রেনমিনবি / ইউয়ান (Yuan)</td></tr>
+                        <tr data-region="Asia"><td>জাপান (Japan)</td><td>Asia</td><td>টোকিও (Tokyo)</td><td>ইয়েন (Yen)</td></tr>
+                        <tr data-region="Asia"><td>উত্তর কোরিয়া (North Korea)</td><td>Asia</td><td>পিয়ংইয়ং (Pyongyang)</td><td>ওয়োন (Won)</td></tr>
+                        <tr data-region="Asia"><td>দক্ষিণ কোরিয়া (South Korea)</td><td>Asia</td><td>সিউল (Seoul)</td><td>ওয়োন (Won)</td></tr>
+                        <tr data-region="Asia"><td>তাইওয়ান (Taiwan)</td><td>Asia</td><td>তাইপে (Taipei)</td><td>নতুন তাইওয়ান ডলার (Taiwan Dollar)</td></tr>
+                        <tr data-region="Asia"><td>মঙ্গোলিয়া (Mongolia)</td><td>Asia</td><td>উলানবাটর (Ulaanbaatar)</td><td>তুঘরিক (Tugrik)</td></tr>
+                        <tr data-region="Asia"><td>বাহরাইন (Bahrain)</td><td>Asia</td><td>মানামা (Manama)</td><td>দিনার (Dinar)</td></tr>
+                        <tr data-region="Asia"><td>ইরান (Iran)</td><td>Asia</td><td>তেহরান (Tehran)</td><td>রিয়াল (Rial)</td></tr>
+                        <tr data-region="Asia"><td>ইরাক (Iraq)</td><td>Asia</td><td>বাগদাদ (Baghdad)</td><td>দিনার (Dinar)</td></tr>
+                        <tr data-region="Asia"><td>ইসরায়েল (Israel)</td><td>Asia</td><td>জেরুজালেম (Jerusalem)</td><td>শেকেল (Shekel)</td></tr>
+                        <tr data-region="Asia"><td>জর্ডান (Jordan)</td><td>Asia</td><td>আম্মান (Amman)</td><td>দিনার (Dinar)</td></tr>
+                        <tr data-region="Asia"><td>কুয়েত (Kuwait)</td><td>Asia</td><td>কুয়েত সিটি (Kuwait City)</td><td>দিনার (Dinar)</td></tr>
+                        <tr data-region="Asia"><td>লেবানন (Lebanon)</td><td>Asia</td><td>বৈরুত (Beirut)</td><td>পাউন্ড (Pound)</td></tr>
+                        <tr data-region="Asia"><td>ওমান (Oman)</td><td>Asia</td><td>মাস্কাট (Muscat)</td><td>ওমানি রিয়াল (Omani Rial)</td></tr>
+                        <tr data-region="Asia"><td>কাতার (Qatar)</td><td>Asia</td><td>দোহা (Doha)</td><td>রিয়াল (Riyal)</td></tr>
+                        <tr data-region="Asia"><td>সৌদি আরব (Saudi Arabia)</td><td>Asia</td><td>রিয়াদ (Riyadh)</td><td>রিয়াল (Riyal)</td></tr>
+                        <tr data-region="Asia"><td>সিরিয়া (Syria)</td><td>Asia</td><td>দামেস্ক (Damascus)</td><td>পাউন্ড (Pound)</td></tr>
+                        <tr data-region="Asia"><td>ইয়েমেন (Yemen)</td><td>Asia</td><td>সানা (Sana'a)</td><td>রিয়াল (Riyal)</td></tr>
+                        <tr data-region="Asia"><td>সংযুক্ত আরব আমিরাত (UAE)</td><td>Asia</td><td>আবুধাবি (Abu Dhabi)</td><td>দিরহাম (Dirham)</td></tr>
+                        <tr data-region="Asia"><td>তুরস্ক (Turkey)</td><td>Asia</td><td>আঙ্কারা (Ankara)</td><td>লিরা (Lira)</td></tr>
+                        <tr data-region="Asia"><td>ফিলিস্তিন (Palestine)</td><td>Asia</td><td>রামাল্লা / পূর্ব জেরুজালেম</td><td>দিনার / শেকেল</td></tr>
+
+                        <tr data-region="Europe"><td>জার্মানি (Germany)</td><td>Europe</td><td>বার্লিন (Berlin)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>পোল্যান্ড (Poland)</td><td>Europe</td><td>ওয়ারশ (Warsaw)</td><td>জ্লোটি (Zloty)</td></tr>
+                        <tr data-region="Europe"><td>হাঙ্গেরি (Hungary)</td><td>Europe</td><td>বুদাপেস্ট (Budapest)</td><td>ফোরিন্ট (Forint)</td></tr>
+                        <tr data-region="Europe"><td>রোমানিয়া (Romania)</td><td>Europe</td><td>বুখারেস্ট (Bucharest)</td><td>লিউ (Leu)</td></tr>
+                        <tr data-region="Europe"><td>বুলগেরিয়া (Bulgaria)</td><td>Europe</td><td>সোফিয়া (Sofia)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>স্লোভাকিয়া (Slovakia)</td><td>Europe</td><td>ব্রাতিস্লাভা (Bratislava)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>ক্রোয়েশিয়া (Croatia)</td><td>Europe</td><td>জাগরেব (Zagreb)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>স্লোভেনিয়া (Slovenia)</td><td>Europe</td><td>লুব্লিয়ানা (Ljubljana)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>চেক প্রজাতন্ত্র (Czechia)</td><td>Europe</td><td>প্রাগ (Prague)</td><td>চেক কোরুনা (Koruna)</td></tr>
+                        <tr data-region="Europe"><td>আলবেনিয়া (Albania)</td><td>Europe</td><td>তিরানা (Tirana)</td><td>লেক (Lek)</td></tr>
+                        <tr data-region="Europe"><td>বসনিয়া ও হার্জেগোভিনা</td><td>Europe</td><td>সারায়েভো (Sarajevo)</td><td>কনভার্টিবল মার্ক</td></tr>
+                        <tr data-region="Europe"><td>মন্টিনিগ্রো (Montenegro)</td><td>Europe</td><td>পোডগোরিকা (Podgorica)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>সার্বিয়া (Serbia)</td><td>Europe</td><td>বেলগ্রেড (Belgrade)</td><td>সার্বিয়ান দিনার (Dinar)</td></tr>
+                        <tr data-region="Europe"><td>উত্তর মেসিডোনিয়া</td><td>Europe</td><td>স্কোপজে (Skopje)</td><td>দেনার (Denar)</td></tr>
+                        <tr data-region="Europe"><td>কসোভো (Kosovo)</td><td>Europe</td><td>প্রিস্টিনা (Pristina)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>ফ্রান্স (France)</td><td>Europe</td><td>প্যারিস (Paris)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>নরওয়ে (Norway)</td><td>Europe</td><td>ওসলো (Oslo)</td><td>নরওয়েজিয়ান ক্রোন (Krone)</td></tr>
+                        <tr data-region="Europe"><td>সুইডেন (Sweden)</td><td>Europe</td><td>স্টকহোম (Stockholm)</td><td>ক্রোনা (Krona)</td></tr>
+                        <tr data-region="Europe"><td>ডেনমার্ক (Denmark)</td><td>Europe</td><td>কোপেনহেগেন (Copenhagen)</td><td>ডেনিশ ক্রোন (Krone)</td></tr>
+                        <tr data-region="Europe"><td>যুক্তরাজ্য (United Kingdom)</td><td>Europe</td><td>লন্ডন (London)</td><td>পাউন্ড স্টার্লিং (Pound)</td></tr>
+                        <tr data-region="Europe"><td>রাশিয়া (Russia)</td><td>Europe</td><td>মস্কো (Moscow)</td><td>রুবল (Ruble)</td></tr>
+                        <tr data-region="Europe"><td>অস্ট্রিয়া (Austria)</td><td>Europe</td><td>ভিয়েনা (Vienna)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>বেলজিয়াম (Belgium)</td><td>Europe</td><td>ব্রাসেলস (Brussels)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>অ্যান্ডোরা (Andorra)</td><td>Europe</td><td>অ্যান্ডোরা লা ভেল্লা</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>গ্রিস (Greece)</td><td>Europe</td><td>এথেন্স (Athens)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>ফিনল্যান্ড (Finland)</td><td>Europe</td><td>হেলসিংকি (Helsinki)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>সাইপ্রাস (Cyprus)</td><td>Europe</td><td>নিকোসিয়া (Nicosia)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>আইসল্যান্ড (Iceland)</td><td>Europe</td><td>রেইকিয়াভিক (Reykjavik)</td><td>ক্রোনা (Krona)</td></tr>
+                        <tr data-region="Europe"><td>আয়ারল্যান্ড (Ireland)</td><td>Europe</td><td>ডাবলিন (Dublin)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>নেদারল্যান্ডস (Netherlands)</td><td>Europe</td><td>আমস্টারডাম (Amsterdam)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>মাল্টা (Malta)</td><td>Europe</td><td>ভালেটা (Valletta)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>লুক্সেমবার্গ (Luxembourg)</td><td>Europe</td><td>লুক্সেমবার্গ (Luxembourg City)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>মোনাকো (Monaco)</td><td>Europe</td><td>মোনাকো (Monaco)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>পর্তুগাল (Portugal)</td><td>Europe</td><td>লিসবন (Lisbon)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>সুইজারল্যান্ড (Switzerland)</td><td>Europe</td><td>বার্ন (Bern)</td><td>সুইস ফ্রাঁ (Swiss Franc)</td></tr>
+                        <tr data-region="Europe"><td>ভ্যাটিকান সিটি (Vatican City)</td><td>Europe</td><td>ভ্যাটিকান সিটি (Vatican City)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>ইতালি (Italy)</td><td>Europe</td><td>রোম (Rome)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>বেলারুশ (Belarus)</td><td>Europe</td><td>মিনস্ক (Minsk)</td><td>রুবল (Ruble)</td></tr>
+                        <tr data-region="Europe"><td>ইউক্রেন (Ukraine)</td><td>Europe</td><td>কিয়েভ (Kyiv)</td><td>হ্রিভনিয়া (Hryvnia)</td></tr>
+                        <tr data-region="Europe"><td>এস্তোনিয়া (Estonia)</td><td>Europe</td><td>তাল্লিন (Tallinn)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>লাটভিয়া (Latvia)</td><td>Europe</td><td>রিগা (Riga)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>আর্মেনিয়া (Armenia)</td><td>Europe</td><td>ইয়েরেভান (Yerevan)</td><td>ড্রাম (Dram)</td></tr>
+                        <tr data-region="Europe"><td>জর্জিয়া (Georgia)</td><td>Europe</td><td>তিবিলিসি (Tbilisi)</td><td>লারি (Lari)</td></tr>
+                        <tr data-region="Europe"><td>লিথুয়ানিয়া (Lithuania)</td><td>Europe</td><td>ভিলনিয়াস (Vilnius)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>মলদোভা (Moldova)</td><td>Europe</td><td>চিসিনাউ (Chisinau)</td><td>লিউ (Leu)</td></tr>
+                        <tr data-region="Europe"><td>সান মারিনো (San Marino)</td><td>Europe</td><td>সান মারিনো (San Marino)</td><td>ইউরো (Euro)</td></tr>
+                        <tr data-region="Europe"><td>লিখটেনস্টাইন (Liechtenstein)</td><td>Europe</td><td>ভাদুজ (Vaduz)</td><td>সুইস ফ্রাঁ (Swiss Franc)</td></tr>
+                        <tr data-region="Europe"><td>স্পেন (Spain)</td><td>Europe</td><td>মাদ্রিদ (Madrid)</td><td>ইউরো (Euro)</td></tr>
+
+                        <tr data-region="Africa"><td>মিশর (Egypt)</td><td>Africa</td><td>কায়রো (Cairo)</td><td>মিশরীয় পাউন্ড (Pound)</td></tr>
+                        <tr data-region="Africa"><td>সুদান (Sudan)</td><td>Africa</td><td>খার্তুম (Khartoum)</td><td>সুদানি পাউন্ড (Pound)</td></tr>
+                        <tr data-region="Africa"><td>লিবিয়া (Libya)</td><td>Africa</td><td>ত্রিপোলি (Tripoli)</td><td>লিবিয়ান দিনার (Dinar)</td></tr>
+                        <tr data-region="Africa"><td>তিউনিসিয়া (Tunisia)</td><td>Africa</td><td>তিউনিস (Tunis)</td><td>তিউনিসিয়ান দিনার (Dinar)</td></tr>
+                        <tr data-region="Africa"><td>আলজেরিয়া (Algeria)</td><td>Africa</td><td>আলজিয়ার্স (Algiers)</td><td>দিনার (Dinar)</td></tr>
+                        <tr data-region="Africa"><td>দক্ষিণ সুদান (South Sudan)</td><td>Africa</td><td>জুবা (Juba)</td><td>দক্ষিণ সুদানি পাউন্ড (Pound)</td></tr>
+                        <tr data-region="Africa"><td>ইরিত্রিয়া (Eritrea)</td><td>Africa</td><td>আসমারা (Asmara)</td><td>নাকফা (Nakfa)</td></tr>
+                        <tr data-region="Africa"><td>ইথিওপিয়া (Ethiopia)</td><td>Africa</td><td>আদ্দিস আবাবা (Addis Ababa)</td><td>বির (Birr)</td></tr>
+                        <tr data-region="Africa"><td>জিবুতি (Djibouti)</td><td>Africa</td><td>জিবুতি (Djibouti)</td><td>ফ্রাঙ্ক (Franc)</td></tr>
+                        <tr data-region="Africa"><td>সোমালিয়া (Somalia)</td><td>Africa</td><td>মোগাদিশু (Mogadishu)</td><td>শিলিং (Shilling)</td></tr>
+                        <tr data-region="Africa"><td>কেনিয়া (Kenya)</td><td>Africa</td><td>নাইরোবি (Nairobi)</td><td>কেনিয়া শিলিং (Shilling)</td></tr>
+                        <tr data-region="Africa"><td>তানজানিয়া (Tanzania)</td><td>Africa</td><td>দোদোমা (Dodoma)</td><td>তানজানিয়া শিলিং (Shilling)</td></tr>
+                        <tr data-region="Africa"><td>মোজাম্বিক (Mozambique)</td><td>Africa</td><td>মাপুতো (Maputo)</td><td>মেটিকাল (Metical)</td></tr>
+                        <tr data-region="Africa"><td>মাদাগাস্কার (Madagascar)</td><td>Africa</td><td>আন্তানানারিভো (Antananarivo)</td><td>এরিয়ারি (Ariary)</td></tr>
+                        <tr data-region="Africa"><td>ইসোয়াতিনি (Eswatini)</td><td>Africa</td><td>এমবাবানে (Mbabane, প্রশাসনিক) / লোবানবা (Lobamba, আইনসভা)</td><td>লিলাঙ্গেনি (Lilangeni)</td></tr>
+                        <tr data-region="Africa"><td>জিম্বাবুয়ে (Zimbabwe)</td><td>Africa</td><td>হারারে (Harare)</td><td>জিগ (ZiG)</td></tr>
+                        <tr data-region="Africa"><td>মালাউই (Malawi)</td><td>Africa</td><td>লিলংওয়ে (Lilongwe)</td><td>কোয়াচা (Kwacha)</td></tr>
+                        <tr data-region="Africa"><td>কমোরোস (Comoros)</td><td>Africa</td><td>মোরোনি (Moroni)</td><td>ফ্রাঁ (Franc)</td></tr>
+                        <tr data-region="Africa"><td>মরিশাস (Mauritius)</td><td>Africa</td><td>পোর্ট লুইস (Port Louis)</td><td>মরিশিয়ান রুপি (Rupee)</td></tr>
+                        <tr data-region="Africa"><td>সেশেলস (Seychelles)</td><td>Africa</td><td>ভিক্টোরিয়া (Victoria)</td><td>সেশেলস রুপি (Rupee)</td></tr>
+                        <tr data-region="Africa"><td>মরক্কো (Morocco)</td><td>Africa</td><td>রাবাত (Rabat)</td><td>দিরহাম (Dirham)</td></tr>
+                        <tr data-region="Africa"><td>মৌরিতানিয়া (Mauritania)</td><td>Africa</td><td>নুয়াকশট (Nouakchott)</td><td>ওগুইয়া (Ouguiya)</td></tr>
+                        <tr data-region="Africa"><td>সেনেগাল (Senegal)</td><td>Africa</td><td>ডাকার (Dakar)</td><td>সিএফএ ফ্রাঁ (CFA Franc)</td></tr>
+                        <tr data-region="Africa"><td>গিনি (Guinea)</td><td>Africa</td><td>কোনাক্রি (Conakry)</td><td>গিনিয়ান ফ্রাঙ্ক (Franc)</td></tr>
+                        <tr data-region="Africa"><td>গিনি-বিসাউ (Guinea-Bissau)</td><td>Africa</td><td>বিসাউ (Bissau)</td><td>সিএফএ ফ্রাঁ (CFA Franc)</td></tr>
+                        <tr data-region="Africa"><td>সিয়েরা লিওন (Sierra Leone)</td><td>Africa</td><td>ফ্রিটাউন (Freetown)</td><td>লিওন (Leone)</td></tr>
+                        <tr data-region="Africa"><td>লাইবেরিয়া (Liberia)</td><td>Africa</td><td>মনরোভিয়া (Monrovia)</td><td>লাইবেরিয়ান ডলার (Dollar)</td></tr>
+                        <tr data-region="Africa"><td>আইভরি কোস্ট (Ivory Coast)</td><td>Africa</td><td>ইয়ামুসুক্রো (Yamoussoukro)</td><td>সিএফএ ফ্রাঁ (CFA Franc)</td></tr>
+                        <tr data-region="Africa"><td>মালি (Mali)</td><td>Africa</td><td>বামাকো (Bamako)</td><td>সিএফএ ফ্রাঁ (CFA Franc)</td></tr>
+                        <tr data-region="Africa"><td>ঘানা (Ghana)</td><td>Africa</td><td>আক্রা (Accra)</td><td>সেডি (Cedi)</td></tr>
+                        <tr data-region="Africa"><td>বুর্কিনা ফাসো (Burkina Faso)</td><td>Africa</td><td>ওয়াগাদুগু (Ouagadougou)</td><td>সিএফএ ফ্রাঁ (CFA Franc)</td></tr>
+                        <tr data-region="Africa"><td>বেনিন (Benin)</td><td>Africa</td><td>পোর্তো-নোভো (Porto-Novo)</td><td>সিএফএ ফ্রাঁ (CFA Franc)</td></tr>
+                        <tr data-region="Africa"><td>টোগো (Togo)</td><td>Africa</td><td>লোমে (Lome)</td><td>সিএফএ ফ্রাঁ (CFA Franc)</td></tr>
+                        <tr data-region="Africa"><td>জাম্বিয়া (Zambia)</td><td>Africa</td><td>লুসাকা (Lusaka)</td><td>জাম্বিয়ান কোয়াচা (Kwacha)</td></tr>
+                        <tr data-region="Africa"><td>কেপ ভার্দে (Cape Verde)</td><td>Africa</td><td>প্রাইয়া (Praia)</td><td>এসকুডো (Escudo)</td></tr>
+                        <tr data-region="Africa"><td>নাইজেরিয়া (Nigeria)</td><td>Africa</td><td>আবুজা (Abuja)</td><td>নাইরা (Naira)</td></tr>
+                        <tr data-region="Africa"><td>নাইজার (Niger)</td><td>Africa</td><td>নিয়ামে (Niamey)</td><td>সিএফএ ফ্রাঁ (CFA Franc)</td></tr>
+                        <tr data-region="Africa"><td>চাদ (Chad)</td><td>Africa</td><td>এনজামেনা (N'Djamena)</td><td>সিএফএ ফ্রাঁ (CFA Franc)</td></tr>
+                        <tr data-region="Africa"><td>মধ্য আফ্রিকান প্রজাতন্ত্র</td><td>Africa</td><td>বাঙ্গুই (Bangui)</td><td>সিএফএ ফ্রাঁ (CFA Franc)</td></tr>
+                        <tr data-region="Africa"><td>ক্যামেরুন (Cameroon)</td><td>Africa</td><td>ইয়াউন্দে (Yaounde)</td><td>সিএফএ ফ্রাঁ (CFA Franc)</td></tr>
+                        <tr data-region="Africa"><td>কঙ্গো প্রজাতন্ত্র</td><td>Africa</td><td>ব্রাজাভিল (Brazzaville)</td><td>সিএফএ ফ্রাঁ (CFA Franc)</td></tr>
+                        <tr data-region="Africa"><td>গণতান্ত্রিক কঙ্গো প্রজাতন্ত্র</td><td>Africa</td><td>কিনশাসা (Kinshasa)</td><td>কঙ্গোলিজ ফ্রাঙ্ক (Franc)</td></tr>
+                        <tr data-region="Africa"><td>ইকুয়েটোরিয়াল গিনি</td><td>Africa</td><td>মালাবো (Malabo)</td><td>সিএফএ ফ্রাঁ (CFA Franc)</td></tr>
+                        <tr data-region="Africa"><td>গাম্বিয়া (Gambia)</td><td>Africa</td><td>বানজুল (Banjul)</td><td>ডালাসি (Dalasi)</td></tr>
+                        <tr data-region="Africa"><td>উগান্ডা (Uganda)</td><td>Africa</td><td>কাম্পালা (Kampala)</td><td>উগান্ডা শিলিং (Shilling)</td></tr>
+                        <tr data-region="Africa"><td>রুয়ান্ডা (Rwanda)</td><td>Africa</td><td>কিগালি (Kigali)</td><td>রুয়ান্ডান ফ্রাঙ্ক (Franc)</td></tr>
+                        <tr data-region="Africa"><td>বুরুন্ডি (Burundi)</td><td>Africa</td><td>গিতেগা (Gitega)</td><td>বুরুন্ডি ফ্রাঙ্ক (Franc)</td></tr>
+                        <tr data-region="Africa"><td>গ্যাবন (Gabon)</td><td>Africa</td><td>লিব্রেভিল (Libreville)</td><td>সিএফএ ফ্রাঁ (CFA Franc)</td></tr>
+                        <tr data-region="Africa"><td>সাও তোমে ও প্রিন্সিপে</td><td>Africa</td><td>সাও তোমে (Sao Tome)</td><td>দোবরা (Dobra)</td></tr>
+                        <tr data-region="Africa"><td>অ্যাঙ্গোলা (Angola)</td><td>Africa</td><td>লুয়ান্ডা (Luanda)</td><td>কোয়াঞ্জা (Kwanza)</td></tr>
+                        <tr data-region="Africa"><td>নামিবিয়া (Namibia)</td><td>Africa</td><td>উইন্ডহোক (Windhoek)</td><td>নামিবিয়ান ডলার (Dollar)</td></tr>
+                        <tr data-region="Africa"><td>দক্ষিণ আফ্রিকা (South Africa)</td><td>Africa</td><td>প্রিটোরিয়া / কেপটাউন / ব্লুমফন্টেইন</td><td>র্যান্ড (Rand)</td></tr>
+                        <tr data-region="Africa"><td>বতসোয়ানা (Botswana)</td><td>Africa</td><td>গ্যাবরোন (Gaborone)</td><td>পুলা (Pula)</td></tr>
+                        <tr data-region="Africa"><td>লেসোথো (Lesotho)</td><td>Africa</td><td>মাসেরু (Maseru)</td><td>লোটি (Loti)</td></tr>
+                        <tr data-region="Africa"><td>পশ্চিম সাহারা (Western Sahara)</td><td>Africa</td><td>আল আইয়ুন (Laayoune)</td><td>মরক্কীয় দিরহাম (Dirham)</td></tr>
+
+                        <tr data-region="North America"><td>যুক্তরাষ্ট্র (United States)</td><td>North America</td><td>ওয়াশিংটন ডিসি (Washington D.C.)</td><td>ইউএস ডলার (Dollar)</td></tr>
+                        <tr data-region="North America"><td>কানাডা (Canada)</td><td>North America</td><td>অটোয়া (Ottawa)</td><td>কানাডিয়ান ডলার (Dollar)</td></tr>
+                        <tr data-region="North America"><td>মেক্সিকো (Mexico)</td><td>North America</td><td>মেক্সিকো সিটি (Mexico City)</td><td>মেক্সিকান পেসো (Peso)</td></tr>
+                        <tr data-region="North America"><td>এল সালভাদর (El Salvador)</td><td>North America</td><td>সান সালভাদর (San Salvador)</td><td>ইউএস ডলার / বিটকয়েন</td></tr>
+                        <tr data-region="North America"><td>কোস্টারিকা (Costa Rica)</td><td>North America</td><td>সান জোসে (San Jose)</td><td>কোলেন (Colon)</td></tr>
+                        <tr data-region="North America"><td>গুয়াতেমালা (Guatemala)</td><td>North America</td><td>গুয়াতেমালা সিটি</td><td>কুয়েটজাল (Quetzal)</td></tr>
+                        <tr data-region="North America"><td>নিকারাগুয়া (Nicaragua)</td><td>North America</td><td>মানাগুয়া (Managua)</td><td>কর্ডোবা (Cordoba)</td></tr>
+                        <tr data-region="North America"><td>পানামা (Panama)</td><td>North America</td><td>পানামা সিটি (Panama City)</td><td>বালবোয়া / ইউএস ডলার</td></tr>
+                        <tr data-region="North America"><td>হন্ডুরাস (Honduras)</td><td>North America</td><td>তেগুসিগালপা (Tegucigalpa)</td><td>লেম্পিরা (Lempira)</td></tr>
+                        <tr data-region="North America"><td>অ্যান্টিগুয়া ও বারবুডা</td><td>North America</td><td>সেন্ট জোনস (St. John's)</td><td>ইস্ট ক্যারিবিয়ান ডলার</td></tr>
+                        <tr data-region="North America"><td>কিউবা (Cuba)</td><td>North America</td><td>হাভানা (Havana)</td><td>কিউবান পেসো (Peso)</td></tr>
+                        <tr data-region="North America"><td>গ্রেনাডা (Grenada)</td><td>North America</td><td>সেন্ট জর্জেস (St. George's)</td><td>ইস্ট ক্যারিবিয়ান ডলার</td></tr>
+                        <tr data-region="North America"><td>জ্যামাইকা (Jamaica)</td><td>North America</td><td>কিংসটন (Kingston)</td><td>জ্যামাইকান ডলার (Dollar)</td></tr>
+                        <tr data-region="North America"><td>ডোমিনিকা (Dominica)</td><td>North America</td><td>রোজিউ (Roseau)</td><td>ইস্ট ক্যারিবিয়ান ডলার</td></tr>
+                        <tr data-region="North America"><td>ডোমিনিকান প্রজাতন্ত্র</td><td>North America</td><td>সান্তো ডোমিঙ্গো</td><td>ডোমিনিকান পেসো (Peso)</td></tr>
+                        <tr data-region="North America"><td>ত্রিনিদাদ ও টোবাগো</td><td>North America</td><td>পোর্ট অব স্পেন</td><td>ত্রিনিদাদ ডলার (Dollar)</td></tr>
+                        <tr data-region="North America"><td>বার্বাডোস (Barbados)</td><td>North America</td><td>ব্রিজটাউন (Bridgetown)</td><td>বার্বাডোস ডলার (Dollar)</td></tr>
+                        <tr data-region="North America"><td>বাহামা দ্বীপপুঞ্জ (Bahamas)</td><td>North America</td><td>নাসাউ (Nassau)</td><td>বাহামিয়ান ডলার (Dollar)</td></tr>
+                        <tr data-region="North America"><td>বেলিজ (Belize)</td><td>North America</td><td>বেলমোপান (Belmopan)</td><td>বেলিজ ডলার (Dollar)</td></tr>
+                        <tr data-region="North America"><td>সেন্ট কিটস ও নেভিস</td><td>North America</td><td>বাসেতেরে (Basseterre)</td><td>ইস্ট ক্যারিবিয়ান ডলার</td></tr>
+                        <tr data-region="North America"><td>সেন্ট ভিনসেন্ট ও গ্রেনাডাইনস</td><td>North America</td><td>কিংসটাউন (Kingstown)</td><td>ইস্ট ক্যারিবিয়ান ডলার</td></tr>
+                        <tr data-region="North America"><td>সেন্ট লুসিয়া (Saint Lucia)</td><td>North America</td><td>কাস্ট্রিস (Castries)</td><td>ইস্ট ক্যারিবিয়ান ডলার</td></tr>
+                        <tr data-region="North America"><td>হাইতি (Haiti)</td><td>North America</td><td>পোর্ট-অব-প্রিন্স</td><td>গুর্দে (Gourde)</td></tr>
+                        <tr data-region="North America"><td>কেইম্যান দ্বীপপুঞ্জ</td><td>North America</td><td>জর্জটাউন (George Town)</td><td>কেইম্যান ডলার (KYD)</td></tr>
+                        <tr data-region="North America"><td>পুয়ের্তো রিকো (Puerto Rico)</td><td>North America</td><td>সান জুয়ান (San Juan)</td><td>ইউএস ডলার (Dollar)</td></tr>
+                        <tr data-region="North America"><td>বারমুডা (Bermuda)</td><td>North America</td><td>হ্যামিল্টন (Hamilton)</td><td>বারমুডিয়ান ডলার (Dollar)</td></tr>
+
+                        <tr data-region="South America"><td>আর্জেন্টিনা (Argentina)</td><td>South America</td><td>বুয়েনস আয়ার্স (Buenos Aires)</td><td>পেসো (Peso)</td></tr>
+                        <tr data-region="South America"><td>ইকুয়েডর (Ecuador)</td><td>South America</td><td>কুইটো (Quito)</td><td>ইউএস ডলার (US Dollar)</td></tr>
+                        <tr data-region="South America"><td>উরুগুয়ে (Uruguay)</td><td>South America</td><td>মন্টিভিডিও (Montevideo)</td><td>পেসো (Peso)</td></tr>
+                        <tr data-region="South America"><td>কলম্বিয়া (Colombia)</td><td>South America</td><td>বোগোতা (Bogota)</td><td>পেসো (Peso)</td></tr>
+                        <tr data-region="South America"><td>গায়ানা (Guyana)</td><td>South America</td><td>জর্জটাউন (Georgetown)</td><td>গায়ানিজ ডলার (Dollar)</td></tr>
+                        <tr data-region="South America"><td>চিলি (Chile)</td><td>South America</td><td>সান্তিয়াগো (Santiago)</td><td>পেসো (Peso)</td></tr>
+                        <tr data-region="South America"><td>প্যারাগুয়ে (Paraguay)</td><td>South America</td><td>আসুনসিওন (Asuncion)</td><td>গুয়ারানি (Guarani)</td></tr>
+                        <tr data-region="South America"><td>বলিভিয়া (Bolivia)</td><td>South America</td><td>লা পাজ (প্রশাসনিক) / সুক্রে (সাংবিধানিক)</td><td>বলিভিয়ানো (Boliviano)</td></tr>
+                        <tr data-region="South America"><td>ব্রাজিল (Brazil)</td><td>South America</td><td>ব্রাসিলিয়া (Brasilia)</td><td>রিয়াল (Real)</td></tr>
+                        <tr data-region="South America"><td>ভেনেজুয়েলা (Venezuela)</td><td>South America</td><td>কারাকাস (Caracas)</td><td>বলিভার (Bolivar)</td></tr>
+                        <tr data-region="South America"><td>সুরিনাম (Suriname)</td><td>South America</td><td>পারামারিবো (Paramaribo)</td><td>সুরিনামিজ ডলার (Dollar)</td></tr>
+                        <tr data-region="South America"><td>পেরু (Peru)</td><td>South America</td><td>লিমা (Lima)</td><td>সোল (Sol)</td></tr>
+                        <tr data-region="South America"><td>ফ্রেঞ্চ গায়ানা (French Guiana, ফ্রান্সের ভূখণ্ড/Territory)</td><td>South America</td><td>কায়েন (Cayenne)</td><td>ইউরো (Euro)</td></tr>
+
+                        <tr data-region="Oceania"><td>অস্ট্রেলিয়া (Australia)</td><td>Oceania</td><td>ক্যানবেরা (Canberra)</td><td>অস্ট্রেলিয়ান ডলার (Dollar)</td></tr>
+                        <tr data-region="Oceania"><td>নিউজিল্যান্ড (New Zealand)</td><td>Oceania</td><td>ওয়েলিংটন (Wellington)</td><td>নিউজিল্যান্ড ডলার (Dollar)</td></tr>
+                        <tr data-region="Oceania"><td>ফিজি (Fiji)</td><td>Oceania</td><td>সুভা (Suva)</td><td>ফিজিয়ান ডলার (Dollar)</td></tr>
+                        <tr data-region="Oceania"><td>টোঙ্গা (Tonga)</td><td>Oceania</td><td>নুকুয়ালোফা (Nuku'alofa)</td><td>পাআঙ্গা (Pa'anga)</td></tr>
+                        <tr data-region="Oceania"><td>পাপুয়া নিউগিনি (Papua New Guinea)</td><td>Oceania</td><td>পোর্ট মোর্সবি (Port Moresby)</td><td>কিনা (Kina)</td></tr>
+                        <tr data-region="Oceania"><td>সামোয়া (Samoa)</td><td>Oceania</td><td>আপিয়া (Apia)</td><td>তালা (Tala)</td></tr>
+                        <tr data-region="Oceania"><td>নাউরু (Nauru)</td><td>Oceania</td><td>ইয়ারেন (Yaren)</td><td>অস্ট্রেলিয়ান ডলার (Dollar)</td></tr>
+                        <tr data-region="Oceania"><td>মার্শাল দ্বীপপুঞ্জ (Marshall Islands)</td><td>Oceania</td><td>মাজুরো (Majuro)</td><td>মার্কিন ডলার (US Dollar)</td></tr>
+                        <tr data-region="Oceania"><td>টুভালু (Tuvalu)</td><td>Oceania</td><td>ফুনাফুটি (Funafuti)</td><td>টুভালুয়ান / অস্ট্রেলিয়ান ডলার</td></tr>
+                        <tr data-region="Oceania"><td>মাইক্রোনেশিয়া (Micronesia)</td><td>Oceania</td><td>পালিকির (Palikir)</td><td>মার্কিন ডলার (US Dollar)</td></tr>
+                        <tr data-region="Oceania"><td>সলোমন দ্বীপপুঞ্জ (Solomon Islands)</td><td>Oceania</td><td>হোনিয়ারা (Honiara)</td><td>সলোমন ডলার (Dollar)</td></tr>
+                        <tr data-region="Oceania"><td>পালাউ (Palau)</td><td>Oceania</td><td>এনগেরুলমুড (Ngerulmud)</td><td>মার্কিন ডলার (US Dollar)</td></tr>
+                        <tr data-region="Oceania"><td>ফ্রেঞ্চ পলিনেশিয়া (French Polynesia, ফ্রান্সের ভূখণ্ড/Territory)</td><td>Oceania</td><td>পাপেতে (Papeete)</td><td>সিএফপি ফ্রাঁ (CFP Franc)</td></tr>
+                        <tr data-region="Oceania"><td>ভানুয়াতু (Vanuatu)</td><td>Oceania</td><td>পোর্ট ভিলা (Port Vila)</td><td>ভাটু (Vatu)</td></tr>
+                        <tr data-region="Oceania"><td>কিরিবাতি (Kiribati)</td><td>Oceania</td><td>তারাওয়া (Tarawa)</td><td>কিরিবাতি / অস্ট্রেলিয়ান ডলার</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="special-cases" class="sticker-card">
+            <span class="poster-badge">SECTION 03 // SPECIAL CASES & BREAKDOWN</span>
+            <h2>
+                <span class="lang-bn">ব্যতিক্রমী রাজধানী ও স্থানান্তরিত কেন্দ্রসমূহ</span>
+                <span class="lang-en">Dual Capitals & Capital Relocations Breakdown</span>
+            </h2>
+
+            <div class="timeline-steps">
+                <div class="step-box">
+                    <h4>🇱🇰 <span class="lang-bn">শ্রীলঙ্কা (Sri Lanka)</span><span class="lang-en">Sri Lanka</span></h4>
+                    <p><strong><span class="lang-bn">প্রশাসনিক:</span><span class="lang-en">Administrative:</span></strong> <span class="lang-bn">শ্রী জয়বর্ধনেপুরা কোট্টে (Sri Jayawardenepura Kotte)</span><span class="lang-en">Sri Jayawardenepura Kotte</span></p>
+                    <p><strong><span class="lang-bn">বাণিজ্যিক:</span><span class="lang-en">Commercial:</span></strong> <span class="lang-bn">কলম্বো (Colombo)</span><span class="lang-en">Colombo</span></p>
+                </div>
+                <div class="step-box">
+                    <h4>🇧🇴 <span class="lang-bn">বলিভিয়া (Bolivia)</span><span class="lang-en">Bolivia</span></h4>
+                    <p><strong><span class="lang-bn">প্রশাসনিক/সরকার:</span><span class="lang-en">Seat of Government:</span></strong> <span class="lang-bn">লা পাজ (La Paz)</span><span class="lang-en">La Paz</span></p>
+                    <p><strong><span class="lang-bn">সাংবিধানিক/বিচার বিভাগীয়:</span><span class="lang-en">Constitutional/Judicial:</span></strong> <span class="lang-bn">সুক্রে (Sucre)</span><span class="lang-en">Sucre</span></p>
+                </div>
+                <div class="step-box">
+                    <h4>🇮🇩 <span class="lang-bn">ইন্দোনেশিয়া (Indonesia)</span><span class="lang-en">Indonesia</span></h4>
+                    <p><strong><span class="lang-bn">বর্তমান রাজধানী (ডিক্রি পর্যন্ত):</span><span class="lang-en">Current Capital (until decree):</span></strong> <span class="lang-bn">জাকার্তা (Jakarta)</span><span class="lang-en">Jakarta</span></p>
+                    <p><strong><span class="lang-bn">ঘোষিত নতুন রাজনৈতিক রাজধানী:</span><span class="lang-en">Designated New Political Capital:</span></strong> <span class="lang-bn">নুসানতারা (Nusantara)</span><span class="lang-en">Nusantara</span></p>
+                </div>
+                <div class="step-box">
+                    <h4>🇲🇲 <span class="lang-bn">মিয়ানমার (Myanmar)</span><span class="lang-en">Myanmar</span></h4>
+                    <p><strong><span class="lang-bn">বর্তমান পরিকল্পিত রাজধানী:</span><span class="lang-en">Current Planned Capital:</span></strong> <span class="lang-bn">নেইপিডো (Naypyidaw)</span><span class="lang-en">Naypyidaw</span></p>
+                    <p><strong><span class="lang-bn">ঐতিহাসিক রাজধানী:</span><span class="lang-en">Historic Capital:</span></strong> <span class="lang-bn">ইয়াঙ্গুন / রেঙ্গুন (Yangon)</span><span class="lang-en">Yangon (Rangoon)</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="flip-sec" class="sticker-card">
+            <span class="poster-badge">SECTION 04 // FLASHCARDS</span>
+            <h2>
+                <span class="lang-bn">ইন্টারেক্টিভ ফ্ল্যাশকার্ড (কার্ডে ক্লিক করুন বা Enter চাপুন)</span>
+                <span class="lang-en">Interactive Flashcards (Click or Press Enter)</span>
+            </h2>
+
+            <div class="flip-grid">
+                <div class="flip-card" tabindex="0" role="button" aria-pressed="false" onclick="toggleFlip(this)" onkeydown="handleCardKey(event, this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="poster-badge">MALDIVES</span>
+                            <h4><span class="lang-bn">মালদ্বীপের মুদ্রা কী?</span><span class="lang-en">What is the currency of Maldives?</span></h4>
+                            <p><span class="lang-bn">[ ফ্লিপ করতে ক্লিক করুন ]</span><span class="lang-en">[ CLICK TO FLIP ]</span></p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>রুফিয়া (Rufiyaa)</h4>
+                            <p><span class="lang-bn">ভারতে 'রুপি', মালদ্বীপে 'রুফিয়া', ইন্দোনেশিয়ায় 'রুপিয়া' এবং ভুটানে 'গুলট্রাম'।</span><span class="lang-en">India uses Rupee, Maldives uses Rufiyaa, Indonesia uses Rupiah, and Bhutan uses Ngultrum.</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card" tabindex="0" role="button" aria-pressed="false" onclick="toggleFlip(this)" onkeydown="handleCardKey(event, this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="poster-badge">BHUTAN</span>
+                            <h4><span class="lang-bn">ভুটানের মুদ্রা কী?</span><span class="lang-en">What is the currency of Bhutan?</span></h4>
+                            <p><span class="lang-bn">[ ফ্লিপ করতে ক্লিক করুন ]</span><span class="lang-en">[ CLICK TO FLIP ]</span></p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>গুলট্রাম (Ngultrum)</h4>
+                            <p><span class="lang-bn">ভুটানের রাজধানী থিম্পু (Thimphu) এবং মুদ্রার নাম গুলট্রাম (Ngultrum)।</span><span class="lang-en">Bhutan's capital is Thimphu and its currency is the Ngultrum.</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card" tabindex="0" role="button" aria-pressed="false" onclick="toggleFlip(this)" onkeydown="handleCardKey(event, this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="poster-badge">IMF / SDR</span>
+                            <h4><span class="lang-bn">'Paper Gold' কী?</span><span class="lang-en">What is 'Paper Gold'?</span></h4>
+                            <p><span class="lang-bn">[ ফ্লিপ করতে ক্লিক করুন ]</span><span class="lang-en">[ CLICK TO FLIP ]</span></p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Special Drawing Rights (SDR)</h4>
+                            <p><span class="lang-bn">আইএমএফ কর্তৃক ১৯৬৯ সালে প্রবর্তিত আন্তর্জাতিক রিজার্ভ সম্পদ।</span><span class="lang-en">An international reserve asset introduced by the IMF in 1969.</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card" tabindex="0" role="button" aria-pressed="false" onclick="toggleFlip(this)" onkeydown="handleCardKey(event, this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="poster-badge">BITCOIN</span>
+                            <h4><span class="lang-bn">প্রথম বিটকয়েন গ্রহণকারী দেশ?</span><span class="lang-en">Which country first adopted Bitcoin?</span></h4>
+                            <p><span class="lang-bn">[ ফ্লিপ করতে ক্লিক করুন ]</span><span class="lang-en">[ CLICK TO FLIP ]</span></p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4><span class="lang-bn">এল সালভাদর (El Salvador)</span><span class="lang-en">El Salvador</span></h4>
+                            <p><span class="lang-bn">এল সালভাদর বিশ্বে প্রথম বিটকয়েনকে সরকারি বৈধ মুদ্রা হিসেবে অনুমোদন দেয়।</span><span class="lang-en">El Salvador was the first country in the world to adopt Bitcoin as legal tender.</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz-sec" class="sticker-card">
+            <span class="poster-badge">SECTION 05 // EXAM PREP QUIZ</span>
+            <h2>
+                <span class="lang-bn">বিসিএস ও আন্তর্জাতিক বিষয়াবলি ২৫টি অনুশীলনী প্রশ্ন</span>
+                <span class="lang-en">25 High-Yield MCQ Practice Questions</span>
+            </h2>
+
+            <div class="score-box" id="scoreDisplay">
+                <span class="lang-bn">স্কোর: ০ / ২৫</span>
+                <span class="lang-en">Score: 0 / 25</span>
+            </div>
+
+            <div class="quiz-container" id="quizContainer"></div>
+        </section>
+
+    </div>
+
+    <footer class="rifat-footer" role="contentinfo">
+        <div class="rifat-footer-inner">
+            <span><span class="lang-bn">প্রস্তুতকারক</span><span class="lang-en">Prepared by</span> <strong>Rifat</strong></span>
+            <span>●</span>
+            <span><span class="lang-bn">রিভিশন ডেটা এই ব্রাউজারেই সংরক্ষিত থাকে</span><span class="lang-en">Revision data stays in this browser</span></span>
+            <span>●</span>
+            <span><span class="lang-bn">কোনো অ্যাকাউন্ট নেই, কোনো ট্র্যাকিং নেই</span><span class="lang-en">No accounts, no tracking</span></span>
+            <span>●</span>
+            <button type="button" class="ctrl-btn" id="resetQuizBtn" style="padding:4px 10px; font-size:0.82rem; border-color:#000; box-shadow:3px 3px 0 #000; color:#000;">↺ <span class="lang-bn">কুইজ রিসেট</span><span class="lang-en">Reset Quiz</span></button>
+        </div>
+    </footer>
+
+    <script>
+        function toggleCollapsible(btn) {
+            const content = btn.nextElementSibling;
+            const isActive = content.classList.toggle('active');
+            btn.setAttribute('aria-expanded', String(isActive));
+            const arrow = btn.querySelector('span:last-child');
+            arrow.textContent = isActive ? '▲' : '▼';
+        }
+
+        function toggleFlip(card) {
+            const isFlipped = card.classList.toggle('flipped');
+            card.setAttribute('aria-pressed', String(isFlipped));
+        }
+
+        function handleCardKey(event, card) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                toggleFlip(card);
+            }
+        }
+
+        function toggleLanguage() {
+            document.body.classList.toggle('show-en');
+            const isEn = document.body.classList.contains('show-en');
+            document.documentElement.lang = isEn ? 'en' : 'bn';
+            const searchInput = document.getElementById('searchInput');
+            searchInput.placeholder = isEn
+                ? 'Search country, capital or currency...'
+                : 'দেশ, রাজধানী বা মুদ্রা খুঁজুন...';
+            try { localStorage.setItem('rc_lang', isEn ? 'en' : 'bn'); } catch (e) {}
+            filterTable();
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            const isDark = document.body.classList.contains('dark-theme');
+            try { localStorage.setItem('rc_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        }
+
+        function filterTable() {
+            const searchVal = document.getElementById('searchInput').value.trim().toLowerCase();
+            const regionVal = document.getElementById('regionFilter').value;
+            const rows = document.querySelectorAll('#directoryTable tbody tr');
+            const isEn = document.body.classList.contains('show-en');
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                const region = row.getAttribute('data-region');
+                const matchesSearch = !searchVal || text.includes(searchVal);
+                const matchesRegion = (regionVal === 'ALL' || region === regionVal);
+
+                if (matchesSearch && matchesRegion) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            const countEl = document.getElementById('resultCount');
+            countEl.textContent = isEn
+                ? `Showing ${visibleCount} of ${rows.length} entries`
+                : `মোট ${toBnNum(rows.length)}টির মধ্যে ${toBnNum(visibleCount)}টি এন্ট্রি দেখানো হচ্ছে`;
+        }
+
+        const quizData = [
+            {
+                q_bn: "১. মালদ্বীপের মুদ্রার নাম কী? (37th BCS / 11th BCS)",
+                q_en: "1. What is the official currency of Maldives? (37th BCS / 11th BCS)",
+                options_bn: ["ক) রুপি", "খ) ডলার", "গ) পাউন্ড", "ঘ) রুফিয়া"],
+                options_en: ["A) Rupee", "B) Dollar", "C) Pound", "D) Rufiyaa"],
+                ans: 3,
+                exp_bn: "ব্যাখ্যা: মালদ্বীপের অফিশিয়াল মুদ্রা হলো রুফিয়া (Rufiyaa)। ভারত, পাকিস্তান ও নেপালের মুদ্রা রুপি (Rupee)।",
+                exp_en: "Explanation: The official currency of Maldives is Rufiyaa. India, Pakistan, and Nepal use Rupee."
+            },
+            {
+                q_bn: "২. শ্রীলঙ্কার প্রশাসনিক রাজধানীর নাম কী? (33rd BCS)",
+                q_en: "2. What is the administrative capital of Sri Lanka? (33rd BCS)",
+                options_bn: ["ক) কলম্বো", "খ) ক্যান্ডি", "গ) জাফনা", "ঘ) শ্রী জয়বর্ধনেপুরা কোট্টে"],
+                options_en: ["A) Colombo", "B) Kandy", "C) Jaffna", "D) Sri Jayawardenepura Kotte"],
+                ans: 3,
+                exp_bn: "ব্যাখ্যা: শ্রীলঙ্কার প্রশাসনিক রাজধানী হলো শ্রী জয়বর্ধনেপুরা কোট্টে এবং বাণিজ্যিক রাজধানী কলম্বো।",
+                exp_en: "Explanation: Sri Jayawardenepura Kotte is the administrative capital, while Colombo is the commercial capital."
+            },
+            {
+                q_bn: "৩. ASEAN অঞ্চলের কোন দেশের নতুন রাজধানী হিসেবে 'নুসানতারা' (Nusantara) ঘোষিত হয়েছে?",
+                q_en: "3. Which ASEAN country declared 'Nusantara' as its new capital?",
+                options_bn: ["ক) মালয়েশিয়া", "খ) ইন্দোনেশিয়া", "গ) ফিলিপাইন", "ঘ) থাইল্যান্ড"],
+                options_en: ["A) Malaysia", "B) Indonesia", "C) Philippines", "D) Thailand"],
+                ans: 1,
+                exp_bn: "ব্যাখ্যা: ইন্দোনেশিয়া নুসানতারা (Nusantara)-কে নতুন রাজনৈতিক রাজধানী হিসেবে ঘোষণা করেছে; তবে রাষ্ট্রপতির ডিক্রি জারির আগ পর্যন্ত জাকার্তা আনুষ্ঠানিক রাজধানী হিসেবে বহাল।",
+                exp_en: "Explanation: Indonesia designated Nusantara as its new political capital, while Jakarta remains the official capital until a presidential decree completes the transfer."
+            },
+            {
+                q_bn: "৪. বিটকয়েন (Bitcoin)-কে প্রথম অফিশিয়াল মুদ্রা হিসেবে অনুমোদন দেয় কোন দেশ?",
+                q_en: "4. Which country was the first to adopt Bitcoin as official currency?",
+                options_bn: ["ক) উত্তর কোরিয়া", "খ) এল সালভাদর", "গ) ভিয়েতনাম", "ঘ) ভেনিজুয়েলা"],
+                options_en: ["A) North Korea", "B) El Salvador", "C) Vietnam", "D) Venezuela"],
+                ans: 1,
+                exp_bn: "ব্যাখ্যা: এল সালভাদর বিশ্বে প্রথম বিটকয়েনকে বৈধ মুদ্রা হিসেবে স্বীকৃতি দেয়।",
+                exp_en: "Explanation: El Salvador was the first country to make Bitcoin legal tender."
+            },
+            {
+                q_bn: "৫. বিশ্বের প্রথম দেশব্যাপী খুচরা CBDC 'Sand Dollar' চালু করে কোন দেশ?",
+                q_en: "5. Which country launched the world's first nationwide retail CBDC 'Sand Dollar'?",
+                options_bn: ["ক) সুইডেন", "খ) চীন", "গ) বাহামা দ্বীপপুঞ্জ (Bahamas)", "ঘ) নাইজেরিয়া"],
+                options_en: ["A) Sweden", "B) China", "C) Bahamas", "D) Nigeria"],
+                ans: 2,
+                exp_bn: "ব্যাখ্যা: ২০২০ সালের অক্টোবরে বাহামা দ্বীপপুঞ্জ (Bahamas) 'Sand Dollar' চালু করে।",
+                exp_en: "Explanation: The Bahamas launched the 'Sand Dollar' in October 2020."
+            },
+            {
+                q_bn: "৬. 'ইউরো' (€) মুদ্রার জনক বলা হয় কাকে?",
+                q_en: "6. Who is known as the 'Father of Euro'?",
+                options_bn: ["ক) আলফ্রেড নোবেল", "খ) রবার্ট মান্ডেল (Robert Mundell)", "গ) আমর্ত্য সেন", "ঘ) অ্যাডাম স্মিথ"],
+                options_en: ["A) Alfred Nobel", "B) Robert Mundell", "C) Amartya Sen", "D) Adam Smith"],
+                ans: 1,
+                exp_bn: "ব্যাখ্যা: অর্থনীতিবিদ রবার্ট মান্ডেল-কে ইউরো মুদ্রার স্থপতি বলা হয়।",
+                exp_en: "Explanation: Economist Robert Mundell is regarded as the Father of the Euro."
+            },
+            {
+                q_bn: "৭. আন্তর্জাতিক মুদ্রা তহবিল (IMF) প্রবর্তিত SDR-কে কী বলা হয়? (30th BCS)",
+                q_en: "7. What is the SDR issued by IMF commonly referred to as? (30th BCS)",
+                options_bn: ["ক) Digital Gold", "খ) Paper Gold (পেপার গোল্ড)", "গ) Virtual Currency", "ঘ) Crypto Gold"],
+                options_en: ["A) Digital Gold", "B) Paper Gold", "C) Virtual Currency", "D) Crypto Gold"],
+                ans: 1,
+                exp_bn: "ব্যাখ্যা: ১৯৬৯ সালে চালু হওয়া বিশেষ উত্তোলন অধিকার (SDR)-কে পেপার গোল্ড বলা হয়।",
+                exp_en: "Explanation: Special Drawing Rights (SDR) introduced by IMF in 1969 is known as 'Paper Gold'."
+            },
+            {
+                q_bn: "৮. ভুটানের মুদ্রার নাম কী? (24th BCS)",
+                q_en: "8. What is the official currency of Bhutan? (24th BCS)",
+                options_bn: ["ক) রুপি", "খ) গুলট্রাম (Ngultrum)", "গ) পেসো", "ঘ) ডলার"],
+                options_en: ["A) Rupee", "B) Ngultrum", "C) Peso", "D) Dollar"],
+                ans: 1,
+                exp_bn: "ব্যাখ্যা: ভুটানের মুদ্রা হলো গুলট্রাম (Ngultrum)।",
+                exp_en: "Explanation: The national currency of Bhutan is Ngultrum."
+            },
+            {
+                q_bn: "৯. মিয়ানমারের বর্তমান রাজধানীর নাম কী?",
+                q_en: "9. What is the current capital of Myanmar?",
+                options_bn: ["ক) বর্মা", "খ) রেঙ্গুন", "গ) নেইপিডো (Naypyidaw)", "ঘ) ইয়াঙ্গুন"],
+                options_en: ["A) Burma", "B) Rangoon", "C) Naypyidaw", "D) Yangon"],
+                ans: 2,
+                exp_bn: "ব্যাখ্যা: মিয়ানমারের বর্তমান রাজধানী নেইপিডো (Naypyidaw)। সাবেক রাজধানী ছিল ইয়াঙ্গুন।",
+                exp_en: "Explanation: Naypyidaw is the official national capital of Myanmar."
+            },
+            {
+                q_bn: "১০. সুইডেনের মুদ্রার নাম কী? (23rd BCS)",
+                q_en: "10. What is the official currency of Sweden? (23rd BCS)",
+                options_bn: ["ক) পাউন্ড", "খ) ডলার", "গ) ক্রোনা (Krona)", "ঘ) পেসো"],
+                options_en: ["A) Pound", "B) Dollar", "C) Krona", "D) Peso"],
+                ans: 2,
+                exp_bn: "ব্যাখ্যা: সুইডেনের মুদ্রার নাম 'ক্রোনা' (Krona)।",
+                exp_en: "Explanation: Sweden uses the Krona (SEK)."
+            },
+            {
+                q_bn: "১১. তুরস্কের মুদ্রার নাম কী?",
+                q_en: "11. What is the currency of Turkey?",
+                options_bn: ["ক) ইউরো", "খ) লিরা (Lira)", "গ) পাউন্ড", "ঘ) দিনার"],
+                options_en: ["A) Euro", "B) Lira", "C) Pound", "D) Dinar"],
+                ans: 1,
+                exp_bn: "ব্যাখ্যা: তুরস্কের মুদ্রা হলো লিরা (Turkish Lira)।",
+                exp_en: "Explanation: Turkey's currency is the Turkish Lira."
+            },
+            {
+                q_bn: "১২. ককেশাস অঞ্চলের জর্জিয়ার মুদ্রার নাম কী?",
+                q_en: "12. What is the official currency of Georgia in Caucasus?",
+                options_bn: ["ক) ড্রাম", "খ) মানাত", "গ) লারি (Lari)", "ঘ) রুবল"],
+                options_en: ["A) Dram", "B) Manat", "C) Lari", "D) Ruble"],
+                ans: 2,
+                exp_bn: "ব্যাখ্যা: জর্জিয়ার মুদ্রার নাম লারি (Lari) এবং রাজধানী তিবিলিসি।",
+                exp_en: "Explanation: The national currency of Georgia is Lari (GEL)."
+            },
+            {
+                q_bn: "১৩. পাপুয়া নিউগিনির মুদ্রার নাম কী?",
+                q_en: "13. What is the currency of Papua New Guinea?",
+                options_bn: ["ক) ভাতু", "খ) কিনা (Kina)", "গ) ডলার", "ঘ) পেসো"],
+                options_en: ["A) Vatu", "B) Kina", "C) Dollar", "D) Peso"],
+                ans: 1,
+                exp_bn: "ব্যাখ্যা: পাপুয়া নিউগিনির মুদ্রা হলো 'কিনা' (Kina)।",
+                exp_en: "Explanation: Papua New Guinea's currency is the Kina (PGK)."
+            },
+            {
+                q_bn: "১৪. বলিভিয়ার প্রশাসনিক রাজধানী কোনটি?",
+                q_en: "14. Which city serves as the administrative capital of Bolivia?",
+                options_bn: ["ক) সুক্রে", "খ) লা পাজ (La Paz)", "গ) লিমা", "ঘ) বোগোতা"],
+                options_en: ["A) Sucre", "B) La Paz", "C) Lima", "D) Bogota"],
+                ans: 1,
+                exp_bn: "ব্যাখ্যা: বলিভিয়ার প্রশাসনিক রাজধানী লা পাজ এবং সাংবিধানিক রাজধানী সুক্রে।",
+                exp_en: "Explanation: La Paz is the administrative capital, while Sucre is the constitutional capital."
+            },
+            {
+                q_bn: "১৫. এশিয়ান ক্লিয়ারিং ইউনিয়ন (ACU)-এর সদর দপ্তর কোথায় অবস্থিত?",
+                q_en: "15. Where is the headquarters of Asian Clearing Union (ACU) located?",
+                options_bn: ["ক) ঢাকা", "খ) নয়াদিল্লী", "গ) তেহরান (Tehran)", "ঘ) কলম্বো"],
+                options_en: ["A) Dhaka", "B) New Delhi", "C) Tehran", "D) Colombo"],
+                ans: 2,
+                exp_bn: "ব্যাখ্যা: ১৯৭৪ সালে প্রতিষ্ঠিত ACU-এর সদর দপ্তর তেহরানে অবস্থিত।",
+                exp_en: "Explanation: ACU headquarters is situated in Tehran, Iran."
+            },
+            {
+                q_bn: "১৬. ভিয়েতনামের রাজধানী কোনটি?",
+                q_en: "16. What is the capital of Vietnam?",
+                options_bn: ["ক) হো চি মিন সিটি", "খ) হ্যানয় (Hanoi)", "গ) সাইগন", "ঘ) দা নাং"],
+                options_en: ["A) Ho Chi Minh City", "B) Hanoi", "C) Saigon", "D) Da Nang"],
+                ans: 1,
+                exp_bn: "ব্যাখ্যা: ভিয়েতনামের রাজধানী হলো হ্যানয় (Hanoi)।",
+                exp_en: "Explanation: Hanoi is the capital city of Vietnam."
+            },
+            {
+                q_bn: "১৭. দক্ষিণ কোরিয়ার রাজধানী কোনটি?",
+                q_en: "17. What is the capital of South Korea?",
+                options_bn: ["ক) পিয়ংইয়ং", "খ) সিউল (Seoul)", "গ) টোকিও", "ঘ) বেইজিং"],
+                options_en: ["A) Pyongyang", "B) Seoul", "C) Tokyo", "D) Beijing"],
+                ans: 1,
+                exp_bn: "ব্যাখ্যা: দক্ষিণ কোরিয়ার রাজধানী সিউল (Seoul) এবং মুদ্রার নাম ওয়োন।",
+                exp_en: "Explanation: Seoul is the capital of South Korea."
+            },
+            {
+                q_bn: "১৮. সৌদি আরবের মুদ্রার নাম কী?",
+                q_en: "18. What is the official currency of Saudi Arabia?",
+                options_bn: ["ক) দিনার", "খ) রিয়াল (Riyal)", "গ) দিরহাম", "ঘ) লিরা"],
+                options_en: ["A) Dinar", "B) Riyal", "C) Dirham", "D) Lira"],
+                ans: 1,
+                exp_bn: "ব্যাখ্যা: সৌদি আরবের মুদ্রা রিয়াল (Saudi Riyal)।",
+                exp_en: "Explanation: Saudi Arabia uses the Saudi Riyal."
+            },
+            {
+                q_bn: "১৯. সংযুক্ত আরব আমিরাত (UAE)-এর মুদ্রার নাম কী?",
+                q_en: "19. What is the official currency of UAE?",
+                options_bn: ["ক) রিয়াল", "খ) দিনার", "গ) দিরহাম (Dirham)", "ঘ) পাউন্ড"],
+                options_en: ["A) Riyal", "B) Dinar", "C) Dirham", "D) Pound"],
+                ans: 2,
+                exp_bn: "ব্যাখ্যা: সংযুক্ত আরব আমিরাতের মুদ্রার নাম দিরহাম।",
+                exp_en: "Explanation: UAE's currency is the Dirham."
+            },
+            {
+                q_bn: "২০. ফিনল্যান্ডের বর্তমান মুদ্রা কোনটি?",
+                q_en: "20. Which currency is currently used by Finland?",
+                options_bn: ["ক) ক্রোন", "খ) মার্ক্কা", "গ) ইউরো (Euro)", "ঘ) পাউন্ড"],
+                options_en: ["A) Krone", "B) Markka", "C) Euro", "D) Pound"],
+                ans: 2,
+                exp_bn: "ব্যাখ্যা: ফিনল্যান্ডের বর্তমান মুদ্রা ইউরো (Euro)।",
+                exp_en: "Explanation: Finland adopted the Euro as its official currency."
+            },
+            {
+                q_bn: "২১. জাপানের মুদ্রার নাম কী?",
+                q_en: "21. What is the currency of Japan?",
+                options_bn: ["ক) ইউয়ান", "খ) ইয়েন (Yen)", "গ) ওয়োন", "ঘ) ডলার"],
+                options_en: ["A) Yuan", "B) Yen", "C) Won", "D) Dollar"],
+                ans: 1,
+                exp_bn: "ব্যাখ্যা: জাপানের মুদ্রার নাম ইয়েন (Yen)।",
+                exp_en: "Explanation: Japan's national currency is the Yen."
+            },
+            {
+                q_bn: "২২. দক্ষিণ আফ্রিকার মুদ্রার নাম কী?",
+                q_en: "22. What is the currency of South Africa?",
+                options_bn: ["ক) র্যান্ড (Rand)", "খ) ডলার", "গ) পাউন্ড", "ঘ) ফ্রাঙ্ক"],
+                options_en: ["A) Rand", "B) Dollar", "C) Pound", "D) Franc"],
+                ans: 0,
+                exp_bn: "ব্যাখ্যা: দক্ষিণ আফ্রিকার মুদ্রার নাম র্যান্ড (South African Rand)।",
+                exp_en: "Explanation: South Africa's currency is the Rand."
+            },
+            {
+                q_bn: "২৩. যুক্তরাজ্যের (UK) মুদ্রার নাম কী?",
+                q_en: "23. What is the currency of United Kingdom?",
+                options_bn: ["ক) ইউরো", "খ) পাউন্ড স্টার্লিং (Pound Sterling)", "গ) ডলার", "ঘ) ফ্রাঙ্ক"],
+                options_en: ["A) Euro", "B) Pound Sterling", "C) Dollar", "D) Franc"],
+                ans: 1,
+                exp_bn: "ব্যাখ্যা: যুক্তরাজ্যের মুদ্রা হলো পাউন্ড স্টার্লিং (£)।",
+                exp_en: "Explanation: United Kingdom uses Pound Sterling."
+            },
+            {
+                q_bn: "২৪. চীনের মুদ্রার প্রাতিষ্ঠানিক নাম কী?",
+                q_en: "24. What is the official monetary name of China's currency?",
+                options_bn: ["ক) ইয়েন", "খ) রেনমিনবি / ইউয়ান (Renminbi / Yuan)", "গ) ওয়োন", "ঘ) পেসো"],
+                options_en: ["A) Yen", "B) Renminbi / Yuan", "C) Won", "D) Peso"],
+                ans: 1,
+                exp_bn: "ব্যাখ্যা: চীন তাদের মুদ্রাকে রেনমিনবি (Renminbi) বলে যার একক ইউয়ান (Yuan)।",
+                exp_en: "Explanation: China's official currency name is Renminbi, with Yuan as its unit."
+            },
+            {
+                q_bn: "২৫. আর্জেন্টিনার রাজধানীর নাম কী?",
+                q_en: "25. What is the capital of Argentina?",
+                options_bn: ["ক) সান্তিয়াগো", "খ) লিমা", "গ) বুয়েনস আয়ার্স (Buenos Aires)", "ঘ) কারাকাস"],
+                options_en: ["A) Santiago", "B) Lima", "C) Buenos Aires", "D) Caracas"],
+                ans: 2,
+                exp_bn: "ব্যাখ্যা: আর্জেন্টিনার রাজধানী বুয়েনস আয়ার্স (Buenos Aires) এবং মুদ্রার নাম পেসো।",
+                exp_en: "Explanation: Buenos Aires is the capital of Argentina."
+            }
+        ];
+
+        let userScore = 0;
+        const answeredQuestions = new Set();
+        const userAnswers = {}; // qIdx -> selected optIdx
+
+        function saveQuizState() {
+            try {
+                localStorage.setItem('rc_quiz', JSON.stringify({ score: userScore, answers: userAnswers }));
+            } catch (e) {}
+        }
+
+        function loadQuizState() {
+            try {
+                const raw = localStorage.getItem('rc_quiz');
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                if (!data || typeof data !== 'object' || typeof data.answers !== 'object') return;
+                userAnswersReset();
+                userScore = 0;
+                Object.keys(data.answers).forEach(k => {
+                    const qIdx = Number(k);
+                    const optIdx = Number(data.answers[k]);
+                    if (Number.isInteger(qIdx) && qIdx >= 0 && qIdx < quizData.length && Number.isInteger(optIdx) && optIdx >= 0 && optIdx < 4) {
+                        userAnswers[qIdx] = optIdx;
+                        answeredQuestions.add(qIdx);
+                        if (optIdx === quizData[qIdx].ans) {
+                            userScore++;
+                        }
+                    }
+                });
+            } catch (e) {
+                userAnswersReset();
+                userScore = 0;
+            }
+        }
+
+        function userAnswersReset() {
+            for (const k of Object.keys(userAnswers)) delete userAnswers[k];
+            answeredQuestions.clear();
+        }
+
+        function restoreQuizUI() {
+            Object.keys(userAnswers).forEach(k => {
+                const qIdx = Number(k);
+                const optIdx = userAnswers[k];
+                const card = document.querySelectorAll('.quiz-card')[qIdx];
+                if (!card) return;
+                const btns = card.querySelectorAll('.option-btn');
+                const expDiv = document.getElementById(`exp-${qIdx}`);
+                btns.forEach(b => { b.disabled = true; });
+                if (optIdx === quizData[qIdx].ans) {
+                    if (btns[optIdx]) btns[optIdx].classList.add('correct');
+                } else {
+                    if (btns[optIdx]) btns[optIdx].classList.add('incorrect');
+                    if (btns[quizData[qIdx].ans]) btns[quizData[qIdx].ans].classList.add('correct');
+                }
+                if (expDiv) expDiv.style.display = 'block';
+            });
+            updateScoreDisplay();
+        }
+
+        function resetQuiz() {
+            userAnswersReset();
+            userScore = 0;
+            try { localStorage.removeItem('rc_quiz'); } catch (e) {}
+            renderQuiz();
+            updateScoreDisplay();
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+
+            quizData.forEach((item, qIdx) => {
+                const qCard = document.createElement('div');
+                qCard.className = 'quiz-card';
+
+                qCard.innerHTML = `
+                    <div class="quiz-q-title">
+                        <span class="lang-bn">${item.q_bn}</span>
+                        <span class="lang-en">${item.q_en}</span>
+                    </div>
+                    <div class="quiz-options">
+                        ${item.options_bn.map((optBn, optIdx) => `
+                            <button type="button" class="option-btn" onclick="checkAnswer(${qIdx}, ${optIdx}, this)">
+                                <span class="lang-bn">${optBn}</span>
+                                <span class="lang-en">${item.options_en[optIdx]}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="quiz-explanation" id="exp-${qIdx}">
+                        <span class="lang-bn">${item.exp_bn}</span>
+                        <span class="lang-en">${item.exp_en}</span>
+                    </div>
+                `;
+
+                container.appendChild(qCard);
+            });
+        }
+
+        function checkAnswer(qIdx, optIdx, btn) {
+            if (answeredQuestions.has(qIdx)) return;
+            answeredQuestions.add(qIdx);
+            userAnswers[qIdx] = optIdx;
+
+            const qItem = quizData[qIdx];
+            const parentCard = btn.closest('.quiz-card');
+            const allOptionBtns = parentCard.querySelectorAll('.option-btn');
+            const expDiv = document.getElementById(`exp-${qIdx}`);
+
+            allOptionBtns.forEach(b => { b.disabled = true; });
+
+            if (optIdx === qItem.ans) {
+                btn.classList.add('correct');
+                userScore++;
+            } else {
+                btn.classList.add('incorrect');
+                allOptionBtns[qItem.ans].classList.add('correct');
+            }
+
+            expDiv.style.display = 'block';
+            updateScoreDisplay();
+            saveQuizState();
+        }
+
+        function toBnNum(n) {
+            const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return String(n).split('').map(ch => bn[ch] !== undefined ? bn[ch] : ch).join('');
+        }
+
+        function updateScoreDisplay() {
+            const scoreBox = document.getElementById('scoreDisplay');
+            scoreBox.innerHTML = `
+                <span class="lang-bn">স্কোর: ${toBnNum(userScore)} / ${toBnNum(25)}</span>
+                <span class="lang-en">Score: ${userScore} / 25</span>
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                const savedTheme = localStorage.getItem('rc_theme');
+                if (savedTheme === 'dark') {
+                    document.body.classList.add('dark-theme');
+                }
+                const savedLang = localStorage.getItem('rc_lang');
+                if (savedLang === 'en') {
+                    document.body.classList.add('show-en');
+                }
+            } catch (e) {}
+
+            const isEn = document.body.classList.contains('show-en');
+            document.documentElement.lang = isEn ? 'en' : 'bn';
+            document.getElementById('searchInput').placeholder = isEn
+                ? 'Search country, capital or currency...'
+                : 'দেশ, রাজধানী বা মুদ্রা খুঁজুন...';
+
+            loadQuizState();
+            renderQuiz();
+            restoreQuizUI();
+            filterTable();
+
+            const resetBtn = document.getElementById('resetQuizBtn');
+            if (resetBtn) resetBtn.addEventListener('click', resetQuiz);
+        });
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a675b304dc028b86',t:'MTc5NjgzNzAyMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a675b304dc028b86',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
