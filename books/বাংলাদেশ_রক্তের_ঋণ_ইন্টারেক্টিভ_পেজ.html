@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="vintage">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vintage-archival">
+  <title>বাংলাদেশ : রক্তের ঋণ — পটভূমি, সামরিক অভ্যুত্থান ও ১৯৭৫-এর ১৫ই আগস্ট</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Vintage Archival Paper & Sepia Ink Palette (Default) */
+      --background: #f3ead8;
+      --surface-container-low: #fbf6eb;
+      --surface-container: #ebe0c9;
+      --surface-container-high: #dfd0b4;
+
+      /* Ink */
+      --on-surface: #231914;
+      --on-surface-variant: #59473c;
+
+      /* Rules */
+      --outline: #7c6554;
+      --outline-variant: #c8b698;
+
+      /* Vintage Accents: Archival Crimson, Rust Ochre, Antique Brass */
+      --primary: #8c231c;
+      --on-primary: #fbf6eb;
+      --primary-container: #f3dcd6;
+      --on-primary-container: #4d100c;
+      --secondary: #8a4b1f;
+      --on-secondary: #fbf6eb;
+      --secondary-container: #f5e5d2;
+      --on-secondary-container: #4c270d;
+      --tertiary: #9e6b21;
+      --gold-badge: #d9a74a;
+      --on-gold-badge: #231914;
+
+      /* Semantic */
+      --positive: #2d5a36;
+      --positive-bg: #dce8de;
+      --warning: #925216;
+      --error: #8c231c;
+      --error-bg: #f3dcd6;
+      --on-error: #fbf6eb;
+      --focus: #8c231c;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif Bengali', 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Noto Serif Bengali', Georgia, serif;
+      --font-label: 'IBM Plex Mono', 'Noto Serif Bengali', monospace;
+
+      /* Vintage Shape (Crisp archival corners) */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 0.25rem;
+
+      /* Vintage Letterpress Shadows & Borders */
+      --shadow-1: 3px 3px 0 rgba(35, 25, 20, 0.14);
+      --shadow-1-deep: 5px 5px 0 rgba(140, 35, 28, 0.24);
+      --shadow-2: 3px 3px 0 rgba(138, 75, 31, 0.16);
+      --shadow-3: 3px 3px 0 rgba(158, 107, 33, 0.18);
+      --sticker-border: 2px solid var(--on-surface);
+      --sticker-offset: 3px 3px 0 var(--on-surface);
+      --pop-scale: translateY(-2px);
+
+      /* Type scale */
+      --display-size: clamp(2.1rem, 1.3rem + 3.2vw, 3.65rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.15rem);
+      --subhead-size: clamp(1.12rem, 1rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.75rem;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #191512;
+      --surface-container-low: #231e19;
+      --surface-container: #2c251f;
+      --surface-container-high: #382f27;
+
+      --on-surface: #efe5d5;
+      --on-surface-variant: #c2b29c;
+
+      --outline: #7c6b58;
+      --outline-variant: #483d32;
+
+      --primary: #d65a4f;
+      --on-primary: #191512;
+      --primary-container: #47211d;
+      --on-primary-container: #f5d0cc;
+      --secondary: #d98a4e;
+      --on-secondary: #191512;
+      --secondary-container: #452c19;
+      --on-secondary-container: #f5dcc8;
+      --tertiary: #d9a74a;
+      --gold-badge: #c9963c;
+      --on-gold-badge: #191512;
+
+      --positive: #68a374;
+      --positive-bg: #1e3323;
+      --warning: #d9963c;
+      --error: #d65a4f;
+      --error-bg: #47211d;
+      --on-error: #191512;
+      --focus: #d9a74a;
+
+      --shadow-1: 3px 3px 0 rgba(0, 0, 0, 0.45);
+      --shadow-1-deep: 5px 5px 0 rgba(214, 90, 79, 0.3);
+      --shadow-2: 3px 3px 0 rgba(0, 0, 0, 0.45);
+      --shadow-3: 3px 3px 0 rgba(0, 0, 0, 0.45);
+      --sticker-border: 2px solid #7c6b58;
+      --sticker-offset: 3px 3px 0 #0d0a08;
+    }
+
+    [data-theme="classic"] {
+      color-scheme: light;
+      --background: #ebe4d5;
+      --surface-container-low: #f7f3ea;
+      --surface-container: #e3dac7;
+      --surface-container-high: #d5c9b2;
+
+      --on-surface: #1e2421;
+      --on-surface-variant: #4a544e;
+
+      --outline: #6c756f;
+      --outline-variant: #b8c0b8;
+
+      --primary: #274c3c;
+      --on-primary: #f7f3ea;
+      --primary-container: #d8e5de;
+      --on-primary-container: #152b21;
+      --secondary: #7a3e26;
+      --on-secondary: #f7f3ea;
+      --secondary-container: #eedcd4;
+      --on-secondary-container: #452113;
+      --tertiary: #8f6d2e;
+      --gold-badge: #cfa95b;
+      --on-gold-badge: #1e2421;
+
+      --positive: #274c3c;
+      --positive-bg: #d8e5de;
+      --warning: #8f6d2e;
+      --error: #8c231c;
+      --error-bg: #f3dcd6;
+      --on-error: #f7f3ea;
+      --focus: #274c3c;
+
+      --shadow-1: 3px 3px 0 rgba(30, 36, 33, 0.16);
+      --shadow-1-deep: 5px 5px 0 rgba(39, 76, 60, 0.25);
+      --shadow-2: 3px 3px 0 rgba(122, 62, 38, 0.16);
+      --shadow-3: 3px 3px 0 rgba(143, 109, 46, 0.18);
+      --sticker-border: 2px solid #274c3c;
+      --sticker-offset: 3px 3px 0 #b8c0b8;
+    }
+
+    /* Base reset & Vintage Paper Grain */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      background-color: var(--background);
+      background-image:
+        radial-gradient(rgba(124, 101, 84, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(140, 35, 28, 0.04) 1px, transparent 0);
+      background-size: 24px 24px, 37px 37px;
+      background-position: 0 0, 11px 13px;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px dashed var(--focus);
+      outline-offset: 3px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Sticky Top Archival Press Bar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface-container-low);
+      border-bottom: 3px double var(--outline);
+      box-shadow: 0 3px 10px rgba(35, 25, 20, 0.08);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      border-right: 1px solid var(--outline-variant);
+      padding-right: var(--space-md);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 38px;
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .nav-pill:hover {
+      background: var(--surface-container);
+      color: var(--primary);
+      border-color: var(--outline-variant);
+    }
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Segmented Controls / Toggles */
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: 2px;
+      gap: 2px;
+      border: 1.5px solid var(--outline);
+    }
+    .seg-btn {
+      min-height: 34px;
+      padding: 0.2rem 0.7rem;
+      border-radius: 2px;
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .seg-btn:hover { color: var(--on-surface); }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Vintage Newspaper / Archival Dossier Masthead */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl) var(--space-xl);
+      box-shadow: var(--shadow-1);
+      border: 4px double var(--outline);
+      position: relative;
+    }
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      border-bottom: 1.5px solid var(--outline-variant);
+    }
+    .sticker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--rounded);
+      background: var(--gold-badge);
+      color: var(--on-gold-badge);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--on-surface);
+      box-shadow: 2px 2px 0 var(--on-surface);
+    }
+    .sticker-badge-alt {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+      letter-spacing: -0.01em;
+    }
+    .display-title em {
+      font-style: italic;
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-style: double;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+    }
+    .hero-subtitle {
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 62ch;
+    }
+    .hero-source-note {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px dashed var(--outline);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .hero-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .stat-sticker {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 1.5px solid var(--outline);
+      box-shadow: var(--shadow-1);
+      position: relative;
+    }
+    .stat-sticker::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1px solid var(--outline-variant);
+      pointer-events: none;
+    }
+    .stat-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1.65rem;
+      line-height: 1.15;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Section Headers with Archival Ornamental Divider */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: 84px;
+      padding-top: var(--space-md);
+      border-top: 2px solid var(--outline-variant);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.75rem;
+      border-radius: var(--rounded);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .section-lede {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Buttons (Vintage Stamp Style) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 42px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--on-surface);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--on-surface);
+      transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    }
+    .btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--on-surface);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--on-surface);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+      box-shadow: 2px 2px 0 var(--outline);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-container); }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Collapsible Phase Dossier Cards */
+    .phases-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .phase-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-1);
+      border: 2px solid var(--outline);
+      overflow: hidden;
+    }
+    .phase-header-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: var(--space-lg);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+    .phase-header-btn:hover { background: var(--surface-container); }
+    .phase-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .phase-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .phase-year-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.7rem;
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .phase-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.7rem;
+      border-radius: var(--rounded);
+      background: var(--gold-badge);
+      color: var(--on-gold-badge);
+      border: 1px solid var(--on-surface);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .phase-heading {
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      margin: 0;
+    }
+    .phase-chevron {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 200ms ease;
+    }
+    .phase-header-btn[aria-expanded="true"] .phase-chevron {
+      transform: rotate(180deg);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .phase-body {
+      padding: 0 var(--space-lg) var(--space-lg) var(--space-lg);
+      border-top: 2px double var(--outline-variant);
+    }
+    .phase-body[hidden] { display: none; }
+    .phase-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .phase-point-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--primary);
+    }
+    .phase-point-box:nth-child(2n) { border-left-color: var(--secondary); }
+    .phase-point-box:nth-child(3n) { border-left-color: var(--tertiary); }
+    .phase-point-box h4 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .phase-point-box p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Step-by-Step Diagrammatic Breakdown */
+    .diagram-shell {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-2);
+      border: 3px double var(--outline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .step-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .step-pill-btn {
+      min-height: 40px;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1.5px solid var(--outline);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .step-pill-btn:hover { background: var(--surface-container-high); }
+    .step-pill-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--on-surface);
+      box-shadow: 2px 2px 0 var(--on-surface);
+    }
+    .diagram-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: stretch;
+    }
+    .diagram-canvas-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 1.5px solid var(--outline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 330px;
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      min-height: 270px;
+      display: block;
+    }
+    .diagram-detail-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 1.5px solid var(--outline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .diagram-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .meta-chip {
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px dashed var(--outline);
+    }
+    .diagram-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1.5px solid var(--outline-variant);
+    }
+
+    /* Comparison Tables */
+    .table-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-1);
+      border: 2px solid var(--outline);
+    }
+    .table-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1.5px solid var(--outline-variant);
+    }
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+    }
+    table.study-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+      text-align: left;
+    }
+    table.study-table th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      padding: 0.85rem 1rem;
+      font-weight: 800;
+      font-size: 0.86rem;
+      border-bottom: 2px solid var(--outline);
+      border-right: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+    table.study-table td {
+      padding: 0.85rem 1rem;
+      color: var(--on-surface);
+      vertical-align: top;
+      border-bottom: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+    }
+    table.study-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    .table-pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    /* Archival Index Flip-Cards */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip-btn {
+      min-height: 40px;
+      padding: 0.35rem 0.95rem;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .chip-btn:hover { background: var(--surface-container); }
+    .chip-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--on-surface);
+      box-shadow: 2px 2px 0 var(--on-surface);
+    }
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .flip-card-wrap {
+      perspective: 1100px;
+      min-height: 255px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 255px;
+      transform-style: preserve-3d;
+      transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      border-radius: var(--rounded);
+    }
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      box-shadow: var(--shadow-1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    /* Vintage Index Card Ruled Lines Effect on Front */
+    .flip-front {
+      background-image: linear-gradient(to bottom, transparent 27px, rgba(124, 101, 84, 0.14) 28px);
+      background-size: 100% 28px;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .flip-cat-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded);
+      background: var(--gold-badge);
+      color: var(--on-gold-badge);
+      border: 1px solid var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 700;
+      align-self: flex-start;
+    }
+    .flip-front-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .flip-front-sub {
+      margin: 0.25rem 0 0 0;
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+    .flip-back-text {
+      margin: 0;
+      font-size: 0.91rem;
+      line-height: 1.58;
+      color: var(--on-surface);
+      overflow-y: auto;
+    }
+    .flip-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      padding-top: 0.35rem;
+      border-top: 1px dashed var(--outline-variant);
+    }
+    .mark-read-btn {
+      min-height: 32px;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mark-read-btn.reviewed {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    /* Exam Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .summary-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-1);
+      border: 2px solid var(--outline);
+      position: relative;
+    }
+    .summary-card h3 {
+      margin: 0 0 var(--space-sm) 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: 1.5px solid var(--outline-variant);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .summary-card ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+    }
+
+    .footer-note {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid, .diagram-split {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-panel, .diagram-shell {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .nav-brand { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .flip-card-inner.is-flipped .flip-front { display: none; }
+      .flip-card-inner.is-flipped .flip-back { transform: none; }
+    }
+  </style>
+<style id="rf-responsive">
+/* ===== Responsive layer ===== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, video, canvas, iframe, embed, object { max-width: 100%; height: auto; }
+svg { max-width: 100%; height: auto; }
+pre { max-width: 100%; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+p, li, dd, dt, h1, h2, h3, h4, h5, h6, td, th, label, figcaption, blockquote, summary { overflow-wrap: break-word; }
+@media (max-width: 1024px) {
+  table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .nav-links, .nav-tabs, .stepper-nav, .tabs, .tab-bar, .filter-bar, .chip-row, .pill-row {
+    flex-wrap: wrap; max-width: 100%;
+  }
+  ul.nav-links { display: flex; flex-wrap: wrap; }
+  .nav-links > *, ul.nav-links > li { flex: 0 1 auto; }
+  [class*="grid"], [style*="grid-template-columns"] { min-width: 0; }
+}
+@media (max-width: 768px) {
+  body { font-size: 15px; }
+  h1 { font-size: clamp(1.6rem, 7vw, 2.2rem) !important; line-height: 1.15 !important; }
+  h2 { font-size: clamp(1.25rem, 5.5vw, 1.6rem); }
+  .container, .wrap, .wrapper, main, .main, .content, .page, section, header, footer, nav {
+    max-width: 100%;
+  }
+  .container, .wrap, .wrapper, main, .main, .content, .page {
+    padding-left: 14px !important; padding-right: 14px !important;
+  }
+  [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+  [style*="min-width"] { min-width: 0 !important; }
+}
+@media (max-width: 480px) {
+  .rifat-footer { padding-left: 14px; padding-right: 14px; }
+  table { font-size: 0.85em; }
+  th, td { padding: 6px 8px !important; }
+}
+</style>
+</head>
+<body>
+
+  <!-- Sticky Top Archival Navigation Bar -->
+  <nav class="sticky-nav" aria-label="প্রধান নেভিগেশন">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="var(--primary)" stroke-width="2" />
+          <polygon points="12,5 14.2,9.8 19.5,10.3 15.5,13.8 16.7,19 12,16.2 7.3,19 8.5,13.8 4.5,10.3 9.8,9.8" fill="var(--primary)" />
+        </svg>
+        <span data-i18n="navBrand">রক্তের ঋণ · ১৯৭২–৭৫</span>
+      </div>
+
+      <div class="nav-links">
+        <a class="nav-pill" href="#phases-section" data-i18n="navPhases">অধ্যায় (১৯৭২–৭৫)</a>
+        <a class="nav-pill" href="#diagram-section" data-i18n="navDiagram">অভ্যুত্থান ডায়াগ্রাম</a>
+        <a class="nav-pill" href="#tables-section" data-i18n="navTables">তুলনামূলক ছক</a>
+        <a class="nav-pill" href="#flipcards-section" data-i18n="navCards">ফ্লিপ-কার্ড</a>
+        <a class="nav-pill" href="#summary-section" data-i18n="navSummary">পরীক্ষা সারসংক্ষেপ</a>
+      </div>
+
+      <div class="nav-controls">
+        <div class="segmented" role="group" aria-label="Language Toggle">
+          <button type="button" class="seg-btn" id="lang-bn-btn" aria-pressed="true" onclick="setLanguage('bn')">বাংলা</button>
+          <button type="button" class="seg-btn" id="lang-en-btn" aria-pressed="false" onclick="setLanguage('en')">EN</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Theme Toggle">
+          <button type="button" class="seg-btn" id="theme-vintage-btn" aria-pressed="true" onclick="setTheme('vintage')">
+            <i data-lucide="scroll-text" style="width:14px;height:14px;"></i>
+            <span data-i18n="themeVintage">পার্চমেন্ট</span>
+          </button>
+          <button type="button" class="seg-btn" id="theme-dark-btn" aria-pressed="false" onclick="setTheme('dark')">
+            <i data-lucide="lamp-desk" style="width:14px;height:14px;"></i>
+            <span data-i18n="themeDark">রাতের আলো</span>
+          </button>
+          <button type="button" class="seg-btn" id="theme-classic-btn" aria-pressed="false" onclick="setTheme('classic')">
+            <i data-lucide="book-marked" style="width:14px;height:14px;"></i>
+            <span data-i18n="themeClassic">আর্কাইভ</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- Vintage Newspaper / Archival Masthead -->
+    <header class="hero-panel">
+      <div class="hero-top-row">
+        <span class="sticker-badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,21.5 12,17.8 5.8,21.5 7.5,14.5 2,9.5 9,9" fill="currentColor" />
+          </svg>
+          <span data-i18n="heroBadge1">ঐতিহাসিক নথি সংকলন · ১৯৭২–১৯৭৫</span>
+        </span>
+        <span class="sticker-badge sticker-badge-alt" data-i18n="heroBadge2">অ্যান্থনি মাসকারেনহাস-এর তথ্যভিত্তিক</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="display-title" id="hero-title">বাংলাদেশ : <em>রক্তের ঋণ</em></h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">পটভূমি, সামরিক অভ্যুত্থান ও ১৯৭৫-এর ১৫ই আগস্ট — যুদ্ধোত্তর সংকট, বাকশাল, আগস্ট ও নভেম্বরের পাল্টাপাল্টি অভ্যুত্থানের সম্পূর্ণ অনুশীলন পাঠ।</p>
+          <div class="hero-source-note">
+            <i data-lucide="book-open" style="width:18px;height:18px;color:var(--primary);"></i>
+            <span data-i18n="heroSource">সূত্র: অ্যান্থনি মাসকারেনহাস রচিত “Bangladesh: A Legacy of Blood” (১৯৮৬)</span>
+          </div>
+        </div>
+
+        <div class="hero-stats-grid">
+          <div class="stat-sticker">
+            <div class="stat-num" id="stat-years">১৯৭২–৭৫</div>
+            <div class="stat-label" data-i18n="statYearsLbl">সংকট ও পরিবর্তনের কাল</div>
+          </div>
+          <div class="stat-sticker">
+            <div class="stat-num" id="stat-coups">৩টি</div>
+            <div class="stat-label" data-i18n="statCoupsLbl">প্রধান সামরিক অভ্যুত্থান</div>
+          </div>
+          <div class="stat-sticker">
+            <div class="stat-num" id="stat-cards-progress">০/১৬</div>
+            <div class="stat-label" data-i18n="statCardsLbl">ফ্লিপ-কার্ড পঠিত</div>
+          </div>
+          <div class="stat-sticker">
+            <div class="stat-num" id="stat-phases-count">৩টি পর্ব</div>
+            <div class="stat-label" data-i18n="statPhasesLbl">ঐতিহাসিক অধ্যায়</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Collapsible Phase Summaries -->
+    <section id="phases-section" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" data-i18n="sec1Kicker">পর্বভিত্তিক সারসংক্ষেপ</div>
+          <h2 class="section-title" id="sec1-title">স্বাধীনতা-পরবর্তী সংকট থেকে <em>১৯৭৫-এর রক্তাক্ত অধ্যায়</em></h2>
+          <p class="section-lede" data-i18n="sec1Lede">মাসকারেনহাসের বিশ্লেষণ অনুযায়ী প্রতিটি পর্বের রাজনৈতিক, অর্থনৈতিক ও সামরিক কারণগুলো খুলে পড়ুন।</p>
+        </div>
+        <div class="filter-row">
+          <button type="button" class="btn btn-outline" onclick="toggleAllPhases(true)" data-i18n="expandAll">সব পর্ব খুলুন</button>
+          <button type="button" class="btn btn-outline" onclick="toggleAllPhases(false)" data-i18n="collapseAll">সব বন্ধ করুন</button>
+        </div>
+      </div>
+
+      <div class="phases-stack" id="phases-container"></div>
+    </section>
+
+    <!-- Section 2: Step-by-Step Diagrammatic Breakdown -->
+    <section id="diagram-section" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" data-i18n="sec2Kicker">ধাপে ধাপে মানচিত্র ও প্রবাহচিত্র</div>
+          <h2 class="section-title" id="sec2-title">সামরিক অভ্যুত্থানের <em>৬টি নির্ণায়ক ধাপ</em></h2>
+          <p class="section-lede" data-i18n="sec2Lede">প্রতিটি ধাপে ক্লিক করে সেনা ইউনিটের বিন্যাস, নেতৃত্ব ও ক্ষমতা বদলের কৌশলগত চিত্র দেখুন।</p>
+        </div>
+      </div>
+
+      <div class="diagram-shell">
+        <div class="step-pills-row" id="diagram-step-pills" role="tablist"></div>
+
+        <div class="diagram-split">
+          <div class="diagram-canvas-box">
+            <svg id="coup-diagram-svg" class="diagram-svg" viewBox="0 0 640 320" role="img" aria-label="সামরিক অভ্যুত্থান ধাপ চিত্র"></svg>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;color:var(--on-surface-variant);padding-top:var(--space-sm);">
+              <span id="diagram-legend-text"></span>
+              <span id="diagram-step-counter" style="font-family:var(--font-label);font-weight:700;"></span>
+            </div>
+          </div>
+
+          <div class="diagram-detail-box">
+            <div>
+              <span class="phase-year-pill" id="diagram-date-pill"></span>
+              <h3 id="diagram-step-title" style="margin:var(--space-sm) 0;font-size:1.3rem;font-weight:800;"></h3>
+              <p id="diagram-step-desc" style="margin:0;color:var(--on-surface-variant);"></p>
+            </div>
+
+            <div class="diagram-meta-row" id="diagram-meta-chips"></div>
+
+            <div class="diagram-nav-row">
+              <button type="button" class="btn btn-outline" id="diagram-prev-btn" onclick="stepDiagram(-1)">
+                <i data-lucide="arrow-left" style="width:16px;height:16px;"></i>
+                <span data-i18n="prevBtn">আগের ধাপ</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="diagram-next-btn" onclick="stepDiagram(1)">
+                <span data-i18n="nextBtn">পরের ধাপ</span>
+                <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Comparison Tables -->
+    <section id="tables-section" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" data-i18n="sec3Kicker">তুলনামূলক সারণি</div>
+          <h2 class="section-title" id="sec3-title">অভ্যুত্থানসমূহ ও <em>সামরিক বাহিনীর ভূমিকা</em></h2>
+          <p class="section-lede" data-i18n="sec3Lede">১৯৭৫ সালের তিনটি অভ্যুত্থান এবং অংশগ্রহণকারী সামরিক ইউনিটগুলোর তুলনামূলক বিশ্লেষণ।</p>
+        </div>
+        <div class="segmented" role="group">
+          <button type="button" class="seg-btn" id="tbl-coups-btn" aria-pressed="true" onclick="switchComparisonTable('coups')" data-i18n="tblBtnCoups">অভ্যুত্থান তুলনা</button>
+          <button type="button" class="seg-btn" id="tbl-units-btn" aria-pressed="false" onclick="switchComparisonTable('units')" data-i18n="tblBtnUnits">সামরিক ইউনিট</button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-controls">
+          <strong id="active-table-heading" style="font-size:1.08rem;"></strong>
+          <button type="button" class="btn btn-outline" id="toggle-table-collapse-btn" onclick="toggleTableBody()">
+            <i data-lucide="chevrons-up-down" style="width:16px;height:16px;"></i>
+            <span id="toggle-table-label">ছক সংকুচিত করুন</span>
+          </button>
+        </div>
+        <div class="table-scroll" id="comparison-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Clickable Archival Index Flip-Cards -->
+    <section id="flipcards-section" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" data-i18n="sec4Kicker">সক্রিয় স্মরণ অনুশীলন</div>
+          <h2 class="section-title" id="sec4-title">গুরুত্বপূর্ণ তারিখ, ব্যক্তি ও <em>ইউনিট ফ্লিপ-কার্ড</em></h2>
+          <p class="section-lede" data-i18n="sec4Lede">কার্ডে ক্লিক করে বা Enter চেপে উল্টে উত্তর দেখুন এবং পঠিত হিসেবে চিহ্নিত করুন।</p>
+        </div>
+      </div>
+
+      <div class="filter-row" id="card-filter-row"></div>
+      <div class="flip-grid" id="flip-cards-grid"></div>
+    </section>
+
+    <!-- Section 5: Exam Study Summary -->
+    <section id="summary-section" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" data-i18n="sec6Kicker">চূড়ান্ত রিভিশন নোট</div>
+          <h2 class="section-title" id="sec6-title">পরীক্ষার প্রস্তুতির <em>মূল সারসংক্ষেপ</em></h2>
+          <p class="section-lede" data-i18n="sec6Lede">দ্রুত রিভিশনের জন্য ১৯৭২–১৯৭৫ কালপর্বের সবচেয়ে গুরুত্বপূর্ণ ঐতিহাসিক সূত্র ও মূল শিক্ষা।</p>
+        </div>
+      </div>
+
+      <div class="summary-grid" id="exam-summary-grid"></div>
+    </section>
+
+    <footer class="footer-note">
+      <span data-i18n="footerSource">তথ্যসূত্র: অ্যান্থনি মাসকারেনহাস, “Bangladesh: A Legacy of Blood” (বাংলা অনুবাদ: বাংলাদেশ: রক্তের ঋণ)।</span>
+      <span data-i18n="footerCredit">ইতিহাস অনুশীলন সহায়িকা · ১৯৭২–১৯৭৫</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // STATE & I18N DATA (Strictly grounded in Anthony Mascarenhas's book)
+    // =========================================================================
+    let currentLang = 'bn';
+    let currentTheme = 'vintage';
+    let activeDiagramStep = 0;
+    let activeTableMode = 'coups';
+    let isTableCollapsed = false;
+    let activeCardFilter = 'all';
+    let reviewedCards = [];
+    let openPhases = [true, true, true];
+
+    const UI_TEXT = {
+      bn: {
+        navBrand: `রক্তের ঋণ · ১৯৭২–৭৫`,
+        navPhases: `অধ্যায় (১৯৭২–৭৫)`,
+        navDiagram: `অভ্যুত্থান ডায়াগ্রাম`,
+        navTables: `তুলনামূলক ছক`,
+        navCards: `ফ্লিপ-কার্ড`,
+        navSummary: `পরীক্ষা সারসংক্ষেপ`,
+        themeVintage: `পার্চমেন্ট`,
+        themeDark: `রাতের আলো`,
+        themeClassic: `আর্কাইভ`,
+        heroBadge1: `ঐতিহাসিক নথি সংকলন · ১৯৭২–১৯৭৫`,
+        heroBadge2: `অ্যান্থনি মাসকারেনহাস-এর তথ্যভিত্তিক`,
+        heroTitleHtml: `বাংলাদেশ : <em>রক্তের ঋণ</em>`,
+        heroSubtitle: `পটভূমি, সামরিক অভ্যুত্থান ও ১৯৭৫-এর ১৫ই আগস্ট — যুদ্ধোত্তর সংকট, বাকশাল, আগস্ট ও নভেম্বরের পাল্টাপাল্টি অভ্যুত্থানের সম্পূর্ণ অনুশীলন পাঠ।`,
+        heroSource: `সূত্র: অ্যান্থনি মাসকারেনহাস রচিত “Bangladesh: A Legacy of Blood” (১৯৮৬)`,
+        statYears: `১৯৭২–৭৫`,
+        statYearsLbl: `সংকট ও পরিবর্তনের কাল`,
+        statCoups: `৩টি`,
+        statCoupsLbl: `প্রধান সামরিক অভ্যুত্থান`,
+        statCardsLbl: `ফ্লিপ-কার্ড পঠিত`,
+        statPhases: `৩টি পর্ব`,
+        statPhasesLbl: `ঐতিহাসিক অধ্যায়`,
+        sec1Kicker: `পর্বভিত্তিক সারসংক্ষেপ`,
+        sec1TitleHtml: `স্বাধীনতা-পরবর্তী সংকট থেকে <em>১৯৭৫-এর রক্তাক্ত অধ্যায়</em>`,
+        sec1Lede: `মাসকারেনহাসের বিশ্লেষণ অনুযায়ী প্রতিটি পর্বের রাজনৈতিক, অর্থনৈতিক ও সামরিক কারণগুলো খুলে পড়ুন।`,
+        expandAll: `সব পর্ব খুলুন`,
+        collapseAll: `সব বন্ধ করুন`,
+        sec2Kicker: `ধাপে ধাপে মানচিত্র ও প্রবাহচিত্র`,
+        sec2TitleHtml: `সামরিক অভ্যুত্থানের <em>৬টি নির্ণায়ক ধাপ</em>`,
+        sec2Lede: `প্রতিটি ধাপে ক্লিক করে সেনা ইউনিটের বিন্যাস, নেতৃত্ব ও ক্ষমতা বদলের কৌশলগত চিত্র দেখুন।`,
+        prevBtn: `আগের ধাপ`,
+        nextBtn: `পরের ধাপ`,
+        sec3Kicker: `তুলনামূলক সারণি`,
+        sec3TitleHtml: `অভ্যুত্থানসমূহ ও <em>সামরিক বাহিনীর ভূমিকা</em>`,
+        sec3Lede: `১৯৭৫ সালের তিনটি অভ্যুত্থান এবং অংশগ্রহণকারী সামরিক ইউনিটগুলোর তুলনামূলক বিশ্লেষণ।`,
+        tblBtnCoups: `অভ্যুত্থান তুলনা`,
+        tblBtnUnits: `সামরিক ইউনিট`,
+        tblCollapse: `ছক সংকুচিত করুন`,
+        tblExpand: `ছক প্রসারিত করুন`,
+        sec4Kicker: `সক্রিয় স্মরণ অনুশীলন`,
+        sec4TitleHtml: `গুরুত্বপূর্ণ তারিখ, ব্যক্তি ও <em>ইউনিট ফ্লিপ-কার্ড</em>`,
+        sec4Lede: `কার্ডে ক্লিক করে বা Enter চেপে উল্টে উত্তর দেখুন এবং পঠিত হিসেবে চিহ্নিত করুন।`,
+        sec6Kicker: `চূড়ান্ত রিভিশন নোট`,
+        sec6TitleHtml: `পরীক্ষার প্রস্তুতির <em>মূল সারসংক্ষেপ</em>`,
+        sec6Lede: `দ্রুত রিভিশনের জন্য ১৯৭২–১৯৭৫ কালপর্বের সবচেয়ে গুরুত্বপূর্ণ ঐতিহাসিক সূত্র ও মূল শিক্ষা।`,
+        footerSource: `তথ্যসূত্র: অ্যান্থনি মাসকারেনহাস, “Bangladesh: A Legacy of Blood” (বাংলা অনুবাদ: বাংলাদেশ: রক্তের ঋণ)।`,
+        footerCredit: `ইতিহাস অনুশীলন সহায়িকা · ১৯৭২–১৯৭৫`
+      },
+      en: {
+        navBrand: `Legacy of Blood · 1972–75`,
+        navPhases: `Phases (1972–75)`,
+        navDiagram: `Coup Diagram`,
+        navTables: `Comparisons`,
+        navCards: `Flip-Cards`,
+        navSummary: `Exam Summary`,
+        themeVintage: `Parchment`,
+        themeDark: `Lamplight`,
+        themeClassic: `Archive`,
+        heroBadge1: `HISTORICAL ARCHIVE DOSSIER · 1972–1975`,
+        heroBadge2: `GROUNDED IN ANTHONY MASCARENHAS`,
+        heroTitleHtml: `Bangladesh: <em>A Legacy of Blood</em>`,
+        heroSubtitle: `Context, Military Coups & August 15, 1975 — A complete interactive study guide covering post-war crises, BAKSAL, and the 1975 coups.`,
+        heroSource: `Source: Anthony Mascarenhas, “Bangladesh: A Legacy of Blood” (1986)`,
+        statYears: `1972–75`,
+        statYearsLbl: `Era of Crisis & Upheaval`,
+        statCoups: `3`,
+        statCoupsLbl: `Major Military Coups`,
+        statCardsLbl: `Flip-Cards Reviewed`,
+        statPhases: `3 Phases`,
+        statPhasesLbl: `Historical Chapters`,
+        sec1Kicker: `PHASE SUMMARIES`,
+        sec1TitleHtml: `From Post-War Crisis to the <em>Upheavals of 1975</em>`,
+        sec1Lede: `Expand each historical phase to study the political, economic, and military factors analyzed by Mascarenhas.`,
+        expandAll: `Expand All`,
+        collapseAll: `Collapse All`,
+        sec2Kicker: `STEP-BY-STEP SCHEMATIC`,
+        sec2TitleHtml: `Six Decisive Stages of the <em>1975 Military Coups</em>`,
+        sec2Lede: `Step through each phase to inspect unit deployments, chain-of-command shifts, and turning points.`,
+        prevBtn: `Previous Step`,
+        nextBtn: `Next Step`,
+        sec3Kicker: `COMPARATIVE MATRICES`,
+        sec3TitleHtml: `Coup Comparison & <em>Military Units Matrix</em>`,
+        sec3Lede: `Side-by-side comparison of the three 1975 military coups and the key units involved.`,
+        tblBtnCoups: `Coup Comparison`,
+        tblBtnUnits: `Military Units`,
+        tblCollapse: `Collapse Table`,
+        tblExpand: `Expand Table`,
+        sec4Kicker: `ACTIVE RECALL`,
+        sec4TitleHtml: `Key Dates, Figures & <em>Military Unit Flip-Cards</em>`,
+        sec4Lede: `Click any card or press Enter to flip and review source-grounded details.`,
+        sec6Kicker: `REVISION NOTES`,
+        sec6TitleHtml: `High-Yield <em>Exam Study Summary</em>`,
+        sec6Lede: `Essential dates, causal chains, and long-term political consequences for exam preparation.`,
+        footerSource: `Source: Anthony Mascarenhas, “Bangladesh: A Legacy of Blood” (Hodder & Stoughton, 1986).`,
+        footerCredit: `Interactive Study Guide · 1972–1975`
+      }
+    };
+
+    const PHASES_DATA = [
+      {
+        id: 'phase-1',
+        yearBn: `১৯৭২–১৯৭৫`,
+        yearEn: `1972–1975`,
+        tagBn: `পর্ব ১ · যুদ্ধোত্তর পটভূমি`,
+        tagEn: `Phase 1 · Post-War Context`,
+        titleBn: `স্বাধীনতা-পরবর্তী পুনর্গঠন, ১৯৭৪-এর দুর্ভিক্ষ, বাকশাল ও সেনা অসন্তোষ`,
+        titleEn: `Post-Independence Reconstruction, 1974 Famine, BAKSAL & Army Unrest`,
+        points: [
+          {
+            hBn: `যুদ্ধোত্তর পুনর্গঠন ও অর্থনৈতিক সংকট`,
+            hEn: `Reconstruction & Economic Crisis`,
+            pBn: `১৯৭২ সালের ১০ই জানুয়ারি শেখ মুজিবুর রহমানের স্বদেশ প্রত্যাবর্তনের সময় দেশের অবকাঠামো, সেতু ও বন্দর বিধ্বস্ত ছিল। চরম মুদ্রাস্ফীতি, চোরাচালান, মজুতদারি, দুর্নীতির অভিযোগ এবং ১৯৭৪ সালের ভয়াবহ বন্যা ও দুর্ভিক্ষ জনজীবন ও প্রশাসনের ওপর তীব্র চাপ সৃষ্টি করে।`,
+            pEn: `Upon Sheikh Mujibur Rahman’s return on January 10, 1972, infrastructure, bridges, and ports lay shattered. Rampant inflation, smuggling, hoarding, corruption allegations, and the devastating 1974 floods and famine severely strained public trust.`
+          },
+          {
+            hBn: `রাজনৈতিক বিরোধিতা ও জাতীয় রক্ষীবাহিনী (JRB)`,
+            hEn: `Political Opposition & Jatiya Rakkhi Bahini`,
+            pBn: `১৯৭২ সালের অক্টোবরে জাসদ (JSD) গঠন এবং সিরাজ শিকদারের সর্বহারা পার্টির সশস্ত্র তৎপরতা দমনে ১৯৭২ সালে কর্নেল নুরুজ্জামানের নেতৃত্বে আধাসামরিক ‘জাতীয় রক্ষীবাহিনী’ গঠিত হয়। বাজেট, অস্ত্র ও ক্ষমতার প্রশ্নে রক্ষীবাহিনীকে অগ্রাধিকার দেওয়ায় নিয়মিত সেনাবাহিনীতে গভীর ক্ষোভ জন্মায়।`,
+            pEn: `To counter armed left-wing opposition from JSD (founded Oct 1972) and Siraj Sikder’s Sarbahara Party, the paramilitary Jatiya Rakkhi Bahini (JRB) was raised in 1972 under Col. Nuruzzaman. Perceived favoritism toward the JRB bred deep resentment in the regular army.`
+          },
+          {
+            hBn: `সেনাবাহিনীর অভ্যন্তরীণ বিভাজন ও ক্ষোভ`,
+            hEn: `Military Factionalism & Grievances`,
+            pBn: `মুক্তিযোদ্ধা বনাম পাকিস্তান প্রত্যাগত প্রায় ২৮,০০০ সেনাসদস্যের মধ্যে মেরুকরণ তৈরি হয়। ১৯৭২ সালে জ্যেষ্ঠ জিয়াউর রহমানকে ডিঙিয়ে কে এম সফিউল্লাহকে সেনাপ্রধান করা হয়। ১৯৭৪ সালে ঢাকা লেডিস ক্লাবের ঘটনাকে কেন্দ্র করে মেজর ডালিম ও মেজর নূর চৌধুরীসহ কয়েকজন কর্মকর্তার চাকরিচ্যুতি এবং ফারুক-রশীদের অসন্তোষ ষড়যন্ত্রকে ত্বরান্বিত করে।`,
+            pEn: `Divisions grew between Freedom Fighters and ~28,000 Repatriates from Pakistan. In April 1972, K.M. Shafiullah was made Army Chief over senior Ziaur Rahman. In 1974, the dismissal of Major Dalim, Major Noor Chowdhury, and others after the Ladies Club incident deepened officer grievances.`
+          },
+          {
+            hBn: `চতুর্থ সংশোধনী ও বাকশাল ব্যবস্থা (১৯৭৫)`,
+            hEn: `Fourth Amendment & BAKSAL (1975)`,
+            pBn: `১৯৭৫ সালের ২৫শে জানুয়ারি সংবিধানের চতুর্থ সংশোধনীর মাধ্যমে সংসদীয় ব্যবস্থার বদলে রাষ্ট্রপতি শাসিত একদলীয় ব্যবস্থা প্রবর্তিত হয়। ২৪শে ফেব্রুয়ারি সকল দল বিলুপ্ত করে ‘বাকশাল’ গঠিত হয়, জুন মাসে চারটি ছাড়া সব সংবাদপত্র বন্ধ করা হয় এবং ১লা সেপ্টেম্বর থেকে ৬১ জেলা গভর্নর ব্যবস্থা চালুর ঘোষণা দেওয়া হয়।`,
+            pEn: `On January 25, 1975, the Fourth Amendment established a presidential one-party system. All parties were dissolved into BAKSAL on February 24, most newspapers were shut in June leaving four state dailies, and 61 district governors were scheduled to take office on September 1.`
+          }
+        ]
+      },
+      {
+        id: 'phase-2',
+        yearBn: `১৫ই আগস্ট ১৯৭৫`,
+        yearEn: `August 15, 1975`,
+        tagBn: `পর্ব ২ · ১৫ই আগস্টের অভ্যুত্থান`,
+        tagEn: `Phase 2 · The August 15 Coup`,
+        titleBn: `রক্তাক্ত সামরিক অভ্যুত্থান, সপরিবারে শেখ মুজিব হত্যাকাণ্ড ও মোশতাকের ক্ষমতা গ্রহণ`,
+        titleEn: `The Pre-Dawn Coup, Assassinations & Khondaker Mostaq’s Takeover`,
+        points: [
+          {
+            hBn: `ষড়যন্ত্রের নেটওয়ার্ক ও মোশতাক-জিয়া প্রসঙ্গ`,
+            hEn: `The Plotters, Mostaq & Zia Sounding-Out`,
+            pBn: `১ম বেঙ্গল ল্যান্সার্সের মেজর সৈয়দ ফারুক রহমান ও ২য় ফিল্ড আর্টিলারির মেজর খন্দকার আবদুর রশীদ অভ্যুত্থানের মূল পরিকল্পনা করেন। তাঁদের সঙ্গে যুক্ত হন চাকরিচ্যুত মেজর ডালিম, নূর, মহিউদ্দিন, আজিজ পাশা, বজলুল হুদা প্রমুখ। ১৯৭৫-এর মার্চে ফারুক উপ-সেনাপ্রধান জিয়াউর রহমানের মনোভাব যাচাই করলে জিয়া নিজেকে জড়াতে অস্বীকার করে চুপ থাকেন; অন্যদিকে বাণিজ্যমন্ত্রী খন্দকার মোশতাক আহমদ রাষ্ট্রপতি হতে সম্মত হন।`,
+            pEn: `Major Faruque Rahman (1st Bengal Lancers) and Major Rashid (2nd Field Artillery) planned the coup with dismissed Majors Dalim, Noor, Mohiuddin, Aziz Pasha, and Bazlul Huda. In March 1975, Faruque sounded out Deputy Chief Ziaur Rahman, who declined involvement without stopping them; Minister Khondaker Mostaq agreed to become President.`
+          },
+          {
+            hBn: `নৈশ মহড়ার আড়ালে ৪টি লক্ষ্যবস্তুতে আক্রমণ`,
+            hEn: `Night Exercise Cover & Four Simultaneous Targets`,
+            pBn: `১৪ই আগস্ট রাতে বালুরঘাট/কুর্মিটোলা এলাকায় নৈশ প্রশিক্ষণ মহড়ার অনুমতির সুযোগে ট্যাংক (১ম বেঙ্গল ল্যান্সার্স) ও কামান (২য় ফিল্ড আর্টিলারি) বের করা হয়। ১৫ই আগস্ট ভোররাতে ধানমন্ডি ৩২ নম্বরে রাষ্ট্রপতি শেখ মুজিবুর রহমান ও তাঁর পরিবার, মিন্টো রোডে আবদুর রব সেরনিয়াবাত ও তাঁর পরিবার, এবং ধানমন্ডিতে শেখ ফজলুল হক মনি ও তাঁর অন্তঃসত্ত্বা স্ত্রীকে হত্যা করা হয়। মুজিবের ডাকে ছুটে আসা কর্নেল জামিল উদ্দিন আহমদও সোবহানবাগে নিহত হন।`,
+            pEn: `Using a night training exercise on August 14 as cover, tanks and artillery deployed pre-dawn on August 15. Squads struck Dhanmondi 32 (killing Sheikh Mujib and family, plus Col. Jamil en route), Mintoo Road (Abdur Rab Serniabat), Dhanmondi (Sheikh Fazlul Haq Mani), and captured Dhaka Radio.`
+          },
+          {
+            hBn: `বেতার দখল ও উচ্চপর্যায়ের সামরিক নিষ্ক্রিয়তা`,
+            hEn: `Radio Capture & High Command Paralysis`,
+            pBn: `মেজর ডালিম শাহবাগ বেতার কেন্দ্র দখল করে শেখ মুজিব নিহত হওয়ার ঘোষণা দেন। ফারুক ট্যাংক নিয়ে শেরেবাংলা নগরে রক্ষীবাহিনী সদর দপ্তর অবরুদ্ধ করেন। সেনাপ্রধান শফিউল্লাহ ও ৪৬তম ব্রিগেডের কমান্ডার কর্নেল শাফায়াত জামিল তাৎক্ষণিক পাল্টা আক্রমণ চালাতে ব্যর্থ হন এবং পরে তিন বাহিনী প্রধান বেতারে নতুন সরকারের প্রতি আনুগত্য প্রকাশ করেন।`,
+            pEn: `Major Dalim seized Dhaka Radio and announced the coup. Faruque’s tanks pinned down Rakkhi Bahini HQ at Sher-e-Bangla Nagar. Army Chief Shafiullah and 46th Brigade Commander Col. Shafayat Jamil failed to mount a counter-attack, and all three service chiefs soon pledged loyalty.`
+          },
+          {
+            hBn: `মোশতাক সরকার, ইনডেমনিটি ও বঙ্গভবন-কেন্দ্রিক দ্বৈত শাসন`,
+            hEn: `Mostaq Regime, Indemnity Ordinance & Bangabhaban Majors`,
+            pBn: `১৫ই আগস্ট খন্দকার মোশতাক রাষ্ট্রপতি হিসেবে শপথ নেন, সামরিক আইন জারি হয় এবং জেনারেল ওসমানী প্রতিরক্ষা উপদেষ্টা হন। ২৪শে আগস্ট জিয়াউর রহমান সেনাপ্রধান নিযুক্ত হন। ২৬শে সেপ্টেম্বর ১৯৭৫ ‘ইনডেমনিটি অধ্যাদেশ’ জারি করে খুনিদের বিচার থেকে দায়মুক্তি দেওয়া হয়। অভ্যুত্থানকারী মেজররা ট্যাংকসহ বঙ্গভবনে অবস্থান করে সেনাবাহিনীর চেইন অব কমান্ডের বাইরে সমান্তরাল ক্ষমতা চর্চা শুরু করেন।`,
+            pEn: `Khondaker Mostaq was sworn in on August 15 under Martial Law, with Gen. Osmani as Defense Advisor. On August 24, Ziaur Rahman became Army Chief. On September 26, the Indemnity Ordinance shielded the killers. Meanwhile, the coup majors remained at Bangabhaban with tanks, bypassing the military chain of command.`
+          }
+        ]
+      },
+      {
+        id: 'phase-3',
+        yearBn: `৩ ও ৭ নভেম্বর ১৯৭৫`,
+        yearEn: `Nov 3 & Nov 7, 1975`,
+        tagBn: `পর্ব ৩ · পাল্টা অভ্যুত্থান ও দীর্ঘমেয়াদী প্রভাব`,
+        tagEn: `Phase 3 · Counter-Coups & Long-Term Impact`,
+        titleBn: `৩রা নভেম্বরের অভ্যুত্থান ও জেলহত্যা, ৭ই নভেম্বরের সিপাহী-জনতার বিদ্রোহ এবং সামরিক শাসনের উত্থান`,
+        titleEn: `Nov 3 Counter-Coup & Jail Killings, Nov 7 Sepoy Uprising & Military Ascendancy`,
+        points: [
+          {
+            hBn: `৩রা নভেম্বর ১৯৭৫: খালেদ মোশাররফের পাল্টা অভ্যুত্থান`,
+            hEn: `November 3: Khaled Mosharraf’s Counter-Coup`,
+            pBn: `সেনাবাহিনীর শৃঙ্খলা ফিরিয়ে আনতে এবং বঙ্গভবনের মেজরদের আধিপত্য ভাঙতে চিফ অব জেনারেল স্টাফ ব্রিগেডিয়ার খালেদ মোশাররফ ও ৪৬তম ব্রিগেডের কর্নেল শাফায়াত জামিল ৩রা নভেম্বর ভোরে অভ্যুত্থান ঘটান। সেনাপ্রধান জিয়াউর রহমানকে সেনানিবাসে গৃহবন্দি করে পদত্যাগ নেওয়া হয় এবং খালেদ মোশাররফ মেজর জেনারেল পদে উন্নীত হয়ে সেনাপ্রধান হন।`,
+            pEn: `To restore the chain of command against the Bangabhaban majors, CGS Brig. Khaled Mosharraf and Col. Shafayat Jamil (46th Brigade) launched a counter-coup on November 3. Ziaur Rahman was placed under house arrest and forced to resign; Khaled promoted himself to Major General and became Army Chief.`
+          },
+          {
+            hBn: `৩রা নভেম্বরের জেলহত্যা ও মেজরদের দেশত্যাগ`,
+            hEn: `Dhaka Central Jail Killings & Exile of Majors`,
+            pBn: `ক্ষমতা হস্তান্তরের সমঝোতার আগেই ২–৩রা নভেম্বরের রাতে রিসালদার মোসলেমউদ্দিনের নেতৃত্বে একটি ঘাতক দল ঢাকা কেন্দ্রীয় কারাগারে ঢুকে চার জাতীয় নেতা—সৈয়দ নজরুল ইসলাম, তাজউদ্দীন আহমদ, ক্যাপ্টেন এম. মনসুর আলী ও এ.এইচ.এম. কামারুজ্জামানকে হত্যা করে। ৩রা নভেম্বর রাতে ফারুক-রশীদসহ প্রায় ১৭–১৮ জন অভ্যুত্থানকারী কর্মকর্তা বিশেষ বিমানে ব্যাংকক চলে যান। ৬ই নভেম্বর প্রধান বিচারপতি এ.এস.এম. সায়েম রাষ্ট্রপতি হন।`,
+            pEn: `On the night of Nov 2–3, a squad led by Risaldar Moslemuddin entered Dhaka Central Jail and assassinated the four imprisoned national leaders: Syed Nazrul Islam, Tajuddin Ahmad, Capt. Mansur Ali, and A.H.M. Qamaruzzaman. That night, the coup majors flew to Bangkok; on Nov 6, Chief Justice A.S.M. Sayem replaced Mostaq as President.`
+          },
+          {
+            hBn: `৭ই নভেম্বর ১৯৭৫: সিপাহী-জনতার অভ্যুত্থান ও তাহের-জিয়া অধ্যায়`,
+            hEn: `November 7: Sepoy Uprising & Zia’s Consolidation`,
+            pBn: `৪ঠা নভেম্বরের মিছিল ও প্রচারণার ফলে সেনানিবাসে খালেদ মোশাররফকে ‘ভারতের চর’ হিসেবে অপপ্রচার ছড়ানো হয়। জাসদের কর্নেল আবু তাহেরের নেতৃত্বাধীন ‘বিপ্লবী সৈনিক সংস্থা’ ১২ দফা দাবিতে ৬–৭ই নভেম্বর মধ্যরাতে সিপাহী বিদ্রোহ ঘটায়। সৈন্যরা জিয়াউর রহমানকে মুক্ত করে আনে; অন্যদিকে পালাতে গিয়ে ১০ম ইস্ট বেঙ্গলে খালেদ মোশাররফ, কর্নেল হায়দার ও কর্নেল হুদা নিহত হন। শৃঙ্খলা ফিরিয়ে আনতে জিয়া পরে তাহেরকে গ্রেপ্তার করেন (২৪ নভেম্বর) এবং ১৯৭৬ সালের ২১শে জুলাই গোপন সামরিক বিচারে তাহেরের ফাঁসি হয়।`,
+            pEn: `Following a Nov 4 rally, rumors spread branding Khaled Mosharraf a pro-India agent. JSD’s Biplobi Sainik Sangstha under Col. Abu Taher sparked a sepoy mutiny after midnight on Nov 6–7. Soldiers freed Ziaur Rahman, while Khaled Mosharraf, Col. Haider, and Col. Huda were killed at 10th East Bengal. Zia restored discipline, arrested Taher (Nov 24), and executed him on July 21, 1976.`
+          },
+          {
+            hBn: `দীর্ঘমেয়াদী রাজনৈতিক তাৎপর্য (‘রক্তের ঋণ’)`,
+            hEn: `Long-Term Political Significance`,
+            pBn: `মাসকারেনহাসের মতে, ১৯৭৫-এর রক্তক্ষয়ী অভ্যুত্থান ও পাল্টা অভ্যুত্থানের মধ্য দিয়ে বাংলাদেশে দীর্ঘস্থায়ী সামরিক শাসন ও সেনাবাহিনীর রাজনীতিকরণের ধারা প্রতিষ্ঠিত হয়। চেইন অব কমান্ডের ক্ষয়, একের পর এক বিদ্রোহ এবং ১৯৮১ সালের ৩০শে মে চট্টগ্রামে জিয়াউর রহমানের হত্যাকাণ্ড ও ১৯৮২ সালে এরশাদের ক্ষমতা দখল—সবই এই ‘রক্তের ঋণ’-এর ধারাবাহিক পরিণতি।`,
+            pEn: `As Mascarenhas concludes, 1975 institutionalized military intervention, politicized the armed forces, and triggered recurring mutinies and assassinations—culminating in Ziaur Rahman’s assassination on May 30, 1981 and Gen. H.M. Ershad’s 1982 coup.`
+          }
+        ]
+      }
+    ];
+
+    const DIAGRAM_STEPS = [
+      {
+        id: 1,
+        pillBn: `ধাপ ১ · ১৯৭২–৭৪`,
+        pillEn: `Step 1 · 1972–74`,
+        dateBn: `১৯৭২ – ১৯৭৪`,
+        dateEn: `1972 – 1974`,
+        titleBn: `সেনা-রক্ষীবাহিনী দ্বন্দ্ব ও অফিসারদের ক্ষোভ`,
+        titleEn: `Army vs. Rakkhi Bahini & Officer Grievances`,
+        descBn: `নতুন গঠিত জাতীয় রক্ষীবাহিনীর (JRB) প্রতি সরকারের বাড়তি গুরুত্ব, মুক্তিযোদ্ধা বনাম প্রত্যাগত সেনাদের বিভেদ এবং ১৯৭৪ সালে মেজর ডালিম-নূর চৌধুরীর চাকরিচ্যুতি নিয়মিত সেনাবাহিনীর একাংশের মধ্যে তীব্র ক্ষোভ জমা করে।`,
+        descEn: `Priority given to the paramilitary Jatiya Rakkhi Bahini (JRB), polarization between Freedom Fighters and Repatriates, and the 1974 dismissal of Majors Dalim and Noor after the Ladies Club clash bred acute resentment.`,
+        legendBn: `প্রাতিষ্ঠানিক বিভাজন চিত্র`,
+        legendEn: `Institutional Fracture Schematic`,
+        metaBn: [`ইউনিট: নিয়মিত সেনাবাহিনী বনাম JRB`, `ঘটনা: ডালিম-নূর বরখাস্ত (১৯৭৪)`, `সংকট: ১৯৭৪-এর দুর্ভিক্ষ`],
+        metaEn: [`Units: Regular Army vs JRB`, `Trigger: Dalim-Noor Dismissal (1974)`, `Crisis: 1974 Famine`],
+        nodes: [
+          { x: 40, y: 50, w: 235, h: 68, labelBn: `রাজনৈতিক ও অর্থনৈতিক সংকট`, subBn: `১৯৭৪ দুর্ভিক্ষ · জাসদ · অস্থিরতা`, labelEn: `Political & Economic Crisis`, subEn: `1974 Famine · JSD · Unrest`, fill: `var(--primary-container)`, stroke: `var(--primary)` },
+          { x: 365, y: 50, w: 235, h: 68, labelBn: `জাতীয় রক্ষীবাহিনী (JRB)`, subBn: `বাজেট ও ক্ষমতায় অগ্রাধিকার`, labelEn: `Jatiya Rakkhi Bahini (JRB)`, subEn: `Favored Paramilitary Force`, fill: `var(--secondary-container)`, stroke: `var(--secondary)` },
+          { x: 185, y: 198, w: 270, h: 72, labelBn: `ক্ষুব্ধ সেনা ও চাকরিচ্যুত মেজর`, subBn: `ফারুক · রশীদ · ডালিম · নূর`, labelEn: `Aggrieved & Dismissed Majors`, subEn: `Faruque · Rashid · Dalim · Noor`, fill: `var(--gold-badge)`, stroke: `var(--on-surface)` }
+        ],
+        arrows: [
+          { x1: 158, y1: 118, x2: 260, y2: 194 },
+          { x1: 482, y1: 118, x2: 380, y2: 194 }
+        ]
+      },
+      {
+        id: 2,
+        pillBn: `ধাপ ২ · জানু–জুলাই ১৯৭৫`,
+        pillEn: `Step 2 · Jan–Jul 1975`,
+        dateBn: `জানুয়ারি – জুলাই ১৯৭৫`,
+        dateEn: `January – July 1975`,
+        titleBn: `বাকশাল প্রতিষ্ঠা ও গোপন ষড়যন্ত্রের সংযোগ`,
+        titleEn: `Creation of BAKSAL & Covert Conspiracy Links`,
+        descBn: `২৫শে জানুয়ারি চতুর্থ সংশোধনী ও ২৪শে ফেব্রুয়ারি বাকশাল গঠনের পর ১লা সেপ্টেম্বর ৬১ জেলা গভর্নর চালুর আগেভাগেই মেজর ফারুক ও রশীদ অভ্যুত্থানের চূড়ান্ত ছক কষেন। মার্চে ফারুক জিয়াউর রহমানের সঙ্গে দেখা করেন এবং রশীদ খন্দকার মোশতাকের সম্মতি নেন।`,
+        descEn: `After the Jan 25 Fourth Amendment and Feb 24 BAKSAL launch—and ahead of the Sept 1 District Governor rollout—Majors Faruque and Rashid finalized their plot, sounding out Ziaur Rahman in March and securing Khondaker Mostaq’s political backing.`,
+        legendBn: `ষড়যন্ত্রের যোগাযোগ প্রবাহ`,
+        legendEn: `Conspiracy Network Flow`,
+        metaBn: [`ব্যবস্থা: চতুর্থ সংশোধনী ও বাকশাল`, `রাজনৈতিক মুখ: খন্দকার মোশতাক`, `তারিখ: ২৫ জানুয়ারি ও ২৪ ফেব্রুয়ারি`],
+        metaEn: [`System: 4th Amendment & BAKSAL`, `Political Head: Khondaker Mostaq`, `Dates: Jan 25 & Feb 24, 1975`],
+        nodes: [
+          { x: 185, y: 32, w: 270, h: 66, labelBn: `বাকশাল ও ৬১ জেলা গভর্নর`, subBn: `১লা সেপ্টেম্বর কার্যকরের ঘোষণা`, labelEn: `BAKSAL & 61 Governors`, subEn: `Scheduled Sept 1, 1975`, fill: `var(--primary-container)`, stroke: `var(--primary)` },
+          { x: 40, y: 190, w: 245, h: 72, labelBn: `মেজর ফারুক ও মেজর রশীদ`, subBn: `১ম ল্যান্সার্স + ২য় ফিল্ড আর্টিলারি`, labelEn: `Majors Faruque & Rashid`, subEn: `1st Lancers + 2nd Field Arty`, fill: `var(--gold-badge)`, stroke: `var(--on-surface)` },
+          { x: 355, y: 190, w: 245, h: 72, labelBn: `খন্দকার মোশতাক আহমদ`, subBn: `রাষ্ট্রপতি হতে গোপন সম্মতি`, labelEn: `Khondaker Mostaq Ahmad`, subEn: `Agreed to Assume Presidency`, fill: `var(--secondary-container)`, stroke: `var(--secondary)` }
+        ],
+        arrows: [
+          { x1: 270, y1: 98, x2: 185, y2: 186 },
+          { x1: 285, y1: 226, x2: 351, y2: 226 }
+        ]
+      },
+      {
+        id: 3,
+        pillBn: `ধাপ ৩ · ১৫ আগস্ট ভোর`,
+        pillEn: `Step 3 · Aug 15 Dawn`,
+        dateBn: `১৫ই আগস্ট ১৯৭৫ (ভোর ৪:৩০–৫:৩০)`,
+        dateEn: `August 15, 1975 (Pre-Dawn)`,
+        titleBn: `নৈশ মহড়া থেকে ৪টি লক্ষ্যবস্তুতে যুগপৎ আঘাত`,
+        titleEn: `Night Exercise Cover to 4 Simultaneous Strike Targets`,
+        descBn: `বালুরঘাট নৈশ মহড়া থেকে ১ম বেঙ্গল ল্যান্সার্সের ট্যাংক ও ২য় ফিল্ড আর্টিলারি শহরের ভেতর প্রবেশ করে। একই সময়ে ধানমন্ডি ৩২, মিন্টো রোডে সেরনিয়াবাতের বাসা, শেখ মনির বাসা এবং শাহবাগ বেতার কেন্দ্রে আক্রমণ চালানো হয়; ট্যাংক দিয়ে রক্ষীবাহিনী সদর দপ্তর অচল রাখা হয়।`,
+        descEn: `From the Balurghat night exercise, T-54 tanks of 1st Bengal Lancers and guns of 2nd Field Artillery struck Dhanmondi 32, Serniabat’s Mintoo Rd home, Sheikh Mani’s residence, and Dhaka Radio simultaneously while pinning down Rakkhi Bahini HQ.`,
+        legendBn: `১৫ই আগস্টের কৌশলগত আক্রমণ চিত্র`,
+        legendEn: `Aug 15 Tactical Strike Schematic`,
+        metaBn: [`ইউনিট: ১ম বেঙ্গল ল্যান্সার্স ও ২য় আর্টিলারি`, `বেতার ঘোষণা: মেজর ডালিম`, `নিহত: শেখ মুজিব, সেরনিয়াবাত, মনি ও কর্নেল জামিল`],
+        metaEn: [`Units: 1st Bengal Lancers & 2nd Arty`, `Radio Broadcast: Major Dalim`, `Killed: Mujib, Serniabat, Mani, Col. Jamil`],
+        nodes: [
+          { x: 170, y: 24, w: 300, h: 60, labelBn: `বালুরঘাট নৈশ মহড়া (ট্যাংক ও কামান)`, subBn: `১ম ল্যান্সার্স + ২য় ফিল্ড আর্টিলারি`, labelEn: `Balurghat Night Exercise`, subEn: `1st Lancers + 2nd Field Arty`, fill: `var(--gold-badge)`, stroke: `var(--on-surface)` },
+          { x: 20, y: 140, w: 186, h: 66, labelBn: `ধানমন্ডি ৩২ নম্বর`, subBn: `নূর · মহিউদ্দিন · হুদা`, labelEn: `Dhanmondi Road 32`, subEn: `Noor · Mohiuddin · Huda`, fill: `var(--primary-container)`, stroke: `var(--primary)` },
+          { x: 227, y: 140, w: 186, h: 66, labelBn: `মিন্টো রোড ও শেখ মনি`, subBn: `আজিজ পাশা · মোসলেমউদ্দিন`, labelEn: `Mintoo Rd & Mani`, subEn: `Aziz Pasha · Moslemuddin`, fill: `var(--primary-container)`, stroke: `var(--primary)` },
+          { x: 434, y: 140, w: 186, h: 66, labelBn: `শাহবাগ বেতার ও JRB`, subBn: `ডালিম (বেতার) · ফারুক (ট্যাংক)`, labelEn: `Radio & Rakkhi Bahini`, subEn: `Dalim (Radio) · Faruque (Tanks)`, fill: `var(--secondary-container)`, stroke: `var(--secondary)` },
+          { x: 140, y: 242, w: 360, h: 56, labelBn: `৪৬তম ব্রিগেড ও সেনা সদর: প্রতিরোধহীন`, subBn: `তিন বাহিনী প্রধানের আনুগত্য ঘোষণা`, labelEn: `46th Brigade & HQ: No Counter-Attack`, subEn: `Service Chiefs Pledged Allegiance`, fill: `var(--surface-container-low)`, stroke: `var(--outline)` }
+        ],
+        arrows: [
+          { x1: 255, y1: 84, x2: 113, y2: 136 },
+          { x1: 320, y1: 84, x2: 320, y2: 136 },
+          { x1: 385, y1: 84, x2: 527, y2: 136 }
+        ]
+      },
+      {
+        id: 4,
+        pillBn: `ধাপ ৪ · আগস্ট–অক্টোবর`,
+        pillEn: `Step 4 · Aug–Oct`,
+        dateBn: `১৫ আগস্ট – অক্টোবর ১৯৭৫`,
+        dateEn: `August 15 – October 1975`,
+        titleBn: `বঙ্গভবন বনাম সেনানিবাস: দ্বৈত ক্ষমতার সংকট`,
+        titleEn: `Bangabhaban vs. Cantonment: Dual Power Crisis`,
+        descBn: `খন্দকার মোশতাক রাষ্ট্রপতি হলেও ফারুক-রশীদ ও মেজররা ট্যাংকসহ বঙ্গভবনে ঘাঁটি গেড়ে সমান্তরাল শাসন চালাতে থাকেন। ২৪শে আগস্ট জিয়া সেনাপ্রধান হন এবং ২৬শে সেপ্টেম্বর ইনডেমনিটি অধ্যাদেশ জারি হয়। এতে সেনাশৃঙ্খলা ভেঙে পড়ায় সিনিয়র মুক্তিযোদ্ধা অফিসাররা ক্ষুব্ধ হন।`,
+        descEn: `Under President Mostaq, the coup majors entrenched themselves at Bangabhaban with armor, bypassing army command. Zia became Army Chief on Aug 24, and the Indemnity Ordinance passed on Sept 26—provoking senior officers over collapsing discipline.`,
+        legendBn: `ক্ষমতার দ্বৈত কেন্দ্র`,
+        legendEn: `Dual Centers of Power`,
+        metaBn: [`সেনাপ্রধান: মেজর জেনারেল জিয়া (২৪ আগস্ট)`, `আইন: ইনডেমনিটি অধ্যাদেশ (২৬ সেপ্টেম্বর)`, `সংঘাত: চেইন অব কমান্ড ভঙ্গ`],
+        metaEn: [`Army Chief: Maj. Gen. Zia (Aug 24)`, `Law: Indemnity Ordinance (Sept 26)`, `Tension: Broken Chain of Command`],
+        nodes: [
+          { x: 40, y: 70, w: 245, h: 74, labelBn: `বঙ্গভবন: মোশতাক ও মেজররা`, subBn: `ট্যাংক ও কামানসহ সমান্তরাল শাসন`, labelEn: `Bangabhaban: Mostaq & Majors`, subEn: `Parallel Rule with Tanks`, fill: `var(--primary-container)`, stroke: `var(--primary)` },
+          { x: 355, y: 70, w: 245, h: 74, labelBn: `সেনানিবাস: জিয়া ও CGS খালেদ`, subBn: `২৪ আগস্ট জিয়া সেনাপ্রধান`, labelEn: `Cantonment: Zia & CGS Khaled`, subEn: `Zia Appointed Chief Aug 24`, fill: `var(--secondary-container)`, stroke: `var(--secondary)` },
+          { x: 165, y: 205, w: 310, h: 68, labelBn: `২৬ সেপ্টেম্বর: ইনডেমনিটি অধ্যাদেশ`, subBn: `দায়মুক্তি ও সেনাশৃঙ্খলা ভেঙে পড়ার ক্ষোভ`, labelEn: `Sept 26: Indemnity Ordinance`, subEn: `Immunity & Rising Command Crisis`, fill: `var(--gold-badge)`, stroke: `var(--on-surface)` }
+        ],
+        arrows: [
+          { x1: 285, y1: 107, x2: 351, y2: 107 },
+          { x1: 162, y1: 144, x2: 260, y2: 201 }
+        ]
+      },
+      {
+        id: 5,
+        pillBn: `ধাপ ৫ · ৩ নভেম্বর ১৯৭৫`,
+        pillEn: `Step 5 · Nov 3, 1975`,
+        dateBn: `৩রা নভেম্বর ১৯৭৫`,
+        dateEn: `November 3, 1975`,
+        titleBn: `খালেদ মোশাররফের পাল্টা অভ্যুত্থান ও কারাগারে ৪ নেতা হত্যা`,
+        titleEn: `Khaled Mosharraf’s Counter-Coup & Central Jail Killings`,
+        descBn: `৪৬তম ব্রিগেডের কর্নেল শাফায়াত জামিলকে নিয়ে ব্রিগেডিয়ার খালেদ মোশাররফ জিয়াকে গৃহবন্দি করেন ও নিজে সেনাপ্রধান হন। সমঝোতার আগেই ২–৩রা নভেম্বর রাতে ঢাকা কেন্দ্রীয় কারাগারে চার জাতীয় নেতাকে হত্যা করা হয়। ৩রা নভেম্বর রাতে মেজররা ব্যাংকক পালিয়ে যান এবং ৬ই নভেম্বর বিচারপতি সায়েম রাষ্ট্রপতি হন।`,
+        descEn: `Backed by Col. Shafayat Jamil’s 46th Brigade, Brig. Khaled Mosharraf placed Zia under house arrest and became Army Chief. On Nov 2–3 night, four national leaders were murdered in Dhaka Central Jail before the majors flew to Bangkok; Justice Sayem became President on Nov 6.`,
+        legendBn: `৩রা নভেম্বরের ক্ষমতার পালাবদল`,
+        legendEn: `November 3 Power Shift`,
+        metaBn: [`নেতৃত্ব: খালেদ মোশাররফ ও শাফায়াত জামিল`, `ট্র্যাজেডি: ৪ জাতীয় নেতার জেলহত্যা`, `নতুন রাষ্ট্রপতি: বিচারপতি সায়েম (৬ নভেম্বর)`],
+        metaEn: [`Leaders: Khaled & Shafayat Jamil`, `Tragedy: 4 Leaders Killed in Jail`, `New President: Justice Sayem (Nov 6)`],
+        nodes: [
+          { x: 36, y: 46, w: 255, h: 68, labelBn: `খালেদ মোশাররফ ও ৪৬তম ব্রিগেড`, subBn: `জিয়া গৃহবন্দি · খালেদ সেনাপ্রধান`, labelEn: `Khaled & 46th Brigade`, subEn: `Zia Arrested · Khaled Army Chief`, fill: `var(--secondary-container)`, stroke: `var(--secondary)` },
+          { x: 349, y: 46, w: 255, h: 68, labelBn: `২–৩ নভেম্বর: কেন্দ্রীয় কারাগার`, subBn: `নজরুল · তাজউদ্দীন · মনসুর · কামারুজ্জামান`, labelEn: `Nov 2–3: Dhaka Central Jail`, subEn: `4 National Leaders Assassinated`, fill: `var(--primary-container)`, stroke: `var(--primary)` },
+          { x: 160, y: 196, w: 320, h: 68, labelBn: `মেজরদের ব্যাংকক গমন ও সায়েম রাষ্ট্রপতি`, subBn: `৩ নভেম্বর ফ্লাইট · ৬ নভেম্বর সায়েমের শপথ`, labelEn: `Majors to Bangkok & Sayem Sworn`, subEn: `Nov 3 Departure · Nov 6 Presidency`, fill: `var(--gold-badge)`, stroke: `var(--on-surface)` }
+        ],
+        arrows: [
+          { x1: 164, y1: 114, x2: 260, y2: 192 },
+          { x1: 476, y1: 114, x2: 380, y2: 192 }
+        ]
+      },
+      {
+        id: 6,
+        pillBn: `ধাপ ৬ · ৭ নভেম্বর ১৯৭৫`,
+        pillEn: `Step 6 · Nov 7, 1975`,
+        dateBn: `৭ই নভেম্বর ১৯৭৫ ও পরবর্তীকাল`,
+        dateEn: `November 7, 1975 & Aftermath`,
+        titleBn: `সিপাহী-জনতার বিদ্রোহ, খালেদ হত্যা ও জিয়ার ক্ষমতা সুসংহতকরণ`,
+        titleEn: `Sepoy Uprising, Khaled’s Death & Zia’s Consolidation`,
+        descBn: `খালেদ মোশাররফের বিরুদ্ধে ‘ভারতীয় এজেন্ট’ অপপ্রচারের সুযোগে জাসদের কর্নেল আবু তাহেরের বিপ্লবী সৈনিক সংস্থা ৬–৭ই নভেম্বর রাতে সিপাহী বিদ্রোহ ঘটায়। জিয়া মুক্ত হয়ে ২য় ফিল্ড আর্টিলারিতে আসেন; ১০ম ইস্ট বেঙ্গলে খালেদ মোশাররফ নিহত হন। পরে জিয়া সেনাশৃঙ্খলা ফিরিয়ে তাহেরকে গ্রেপ্তার ও ১৯৭৬-এ ফাঁসি কার্যকর করেন।`,
+        descEn: `Exploiting rumors that Khaled was pro-India, JSD’s Biplobi Sainik Sangstha under Col. Taher launched a sepoy revolt on Nov 6–7. Zia was freed and brought to 2nd Field Artillery; Khaled was killed at 10th East Bengal. Zia later crushed the radical demands and executed Taher in July 1976.`,
+        legendBn: `৭ই নভেম্বরের চূড়ান্ত মেরুকরণ`,
+        legendEn: `November 7 Final Alignment`,
+        metaBn: [`সংগঠন: বিপ্লবী সৈনিক সংস্থা (জাসদ/তাহের)`, `নিহত: খালেদ মোশাররফ, হায়দার, হুদা`, `ফলাফল: জিয়াউর রহমানের চূড়ান্ত উত্থান`],
+        metaEn: [`Group: Biplobi Sainik Sangstha (Taher)`, `Killed: Khaled, Haider, Huda`, `Outcome: Ziaur Rahman Consolidates Power`],
+        nodes: [
+          { x: 36, y: 48, w: 255, h: 68, labelBn: `বিপ্লবী সৈনিক সংস্থা (তাহের)`, subBn: `১২ দফা দাবি · সিপাহী বিদ্রোহ`, labelEn: `Biplobi Sainik Sangstha`, subEn: `Col. Taher · 12-Point Revolt`, fill: `var(--secondary-container)`, stroke: `var(--secondary)` },
+          { x: 349, y: 48, w: 255, h: 68, labelBn: `১০ম ইস্ট বেঙ্গল রেজিমেন্ট`, subBn: `খালেদ, হায়দার ও হুদা নিহত`, labelEn: `10th East Bengal Regiment`, subEn: `Khaled, Haider & Huda Killed`, fill: `var(--primary-container)`, stroke: `var(--primary)` },
+          { x: 155, y: 196, w: 330, h: 72, labelBn: `মেজর জেনারেল জিয়াউর রহমানের উত্থান`, subBn: `শৃঙ্খলা পুনঃপ্রতিষ্ঠা · তাহেরের বিচার (১৯৭৬)`, labelEn: `Rise of Maj. Gen. Ziaur Rahman`, subEn: `Command Restored · Taher Executed 1976`, fill: `var(--gold-badge)`, stroke: `var(--on-surface)` }
+        ],
+        arrows: [
+          { x1: 164, y1: 116, x2: 260, y2: 192 },
+          { x1: 476, y1: 116, x2: 380, y2: 192 }
+        ]
+      }
+    ];
+
+    const COMPARISON_TABLES = {
+      coups: {
+        titleBn: `১৯৭৫ সালের তিনটি প্রধান সামরিক অভ্যুত্থানের তুলনামূলক বিশ্লেষণ`,
+        titleEn: `Comparative Analysis of the Three 1975 Military Coups`,
+        headersBn: [`বৈশিষ্ট্য`, `১৫ই আগস্ট ১৯৭৫`, `৩রা নভেম্বর ১৯৭৫`, `৭ই নভেম্বর ১৯৭৫`],
+        headersEn: [`Dimension`, `August 15, 1975`, `November 3, 1975`, `November 7, 1975`],
+        rows: [
+          {
+            bn: [`মূল নায়ক / নেতৃত্ব`, `মেজর ফারুক, মেজর রশীদ, ডালিম, নূর, মহিউদ্দিন প্রমুখ (মোশতাকের রাজনৈতিক সমর্থন)`, `ব্রিগেডিয়ার খালেদ মোশাররফ (CGS) ও কর্নেল শাফায়াত জামিল`, `জাসদ/বিপ্লবী সৈনিক সংস্থা (কর্নেল আবু তাহের) ও সেনানিবাসের সিপাহীবৃন্দ`],
+            en: [`Principal Leaders`, `Majors Faruque, Rashid, Dalim, Noor, Mohiuddin (backed by Mostaq)`, `Brig. Khaled Mosharraf (CGS) & Col. Shafayat Jamil`, `JSD / Biplobi Sainik Sangstha (Col. Abu Taher) & Cantonment Sepoys`]
+          },
+          {
+            bn: [`প্রধান সামরিক ইউনিট`, `১ম বেঙ্গল ল্যান্সার্স (ট্যাংক) ও ২য় ফিল্ড আর্টিলারি`, `৪৬তম স্বতন্ত্র পদাতিক ব্রিগেড (১ম, ২য় ও ৪র্থ ইস্ট বেঙ্গল)`, `বিভিন্ন ইউনিটের বিদ্রোহী সিপাহী, ২য় ফিল্ড আর্টিলারি ও ১০ম ইস্ট বেঙ্গল`],
+            en: [`Key Military Units`, `1st Bengal Lancers (Tanks) & 2nd Field Artillery`, `46th Independent Infantry Brigade (1st, 2nd, 4th East Bengal)`, `Mutinous Sepoys across Dhaka, 2nd Field Arty & 10th East Bengal`]
+          },
+          {
+            bn: [`রাষ্ট্রপতি / সেনাপ্রধানের পরিণতি`, `রাষ্ট্রপতি শেখ মুজিব সপরিবারে নিহত; খন্দকার মোশতাক রাষ্ট্রপতি; ২৪ আগস্ট জিয়া সেনাপ্রধান`, `সেনাপ্রধান জিয়া গৃহবন্দি; খালেদ নতুন সেনাপ্রধান; ৬ নভেম্বর বিচারপতি সায়েম রাষ্ট্রপতি`, `জিয়া মুক্ত হয়ে পুনরায় ক্ষমতাধর; খালেদ মোশাররফ নিহত; সায়েম রাষ্ট্রপতি থাকলেও প্রকৃত ক্ষমতা জিয়ার হাতে`],
+            en: [`Fate of Head / Chief`, `President Mujib assassinated; Mostaq becomes President; Zia Chief on Aug 24`, `Zia house-arrested; Khaled becomes Chief; Justice Sayem President on Nov 6`, `Zia freed; Khaled killed; Sayem remains nominal President while Zia holds real power`]
+          },
+          {
+            bn: [`বড় রক্তপাত / টার্নিং পয়েন্ট`, `ধানমন্ডি ৩২, মিন্টো রোড ও শেখ মনির বাসায় হত্যাকাণ্ড; কর্নেল জামিল নিহত`, `২–৩ নভেম্বর রাতে ঢাকা কেন্দ্রীয় কারাগারে ৪ জাতীয় নেতার হত্যা`, `খালেদ, কর্নেল হায়দার ও কর্নেল হুদাসহ বহু সামরিক কর্মকর্তা নিহত; ১৯৭৬-এ তাহেরের ফাঁসি`],
+            en: [`Major Casualties / Turning Point`, `Assassinations at Dhanmondi 32, Mintoo Rd & Mani’s house; Col. Jamil killed`, `Assassination of 4 National Leaders in Dhaka Central Jail (Nov 2–3 night)`, `Khaled, Col. Haider, Col. Huda & dozens of officers killed; Taher executed in 1976`]
+          },
+          {
+            bn: [`রাজনৈতিক প্রভাব`, `বাকশালের পতন, সামরিক আইন জারি, ইনডেমনিটি অধ্যাদেশ ও দ্বৈত ক্ষমতা`, `বঙ্গভবনের মেজরদের দেশত্যাগ (ব্যাংকক), তবে জনমনে ভুল বোঝাবুঝি`, `সেনাশৃঙ্খলা পুনঃপ্রতিষ্ঠা ও বাংলাদেশে দীর্ঘস্থায়ী সামরিক শাসনের ভিত্তি স্থাপন`],
+            en: [`Political Impact`, `Fall of BAKSAL, Martial Law, Indemnity Ordinance & dual power`, `Exile of Bangabhaban majors to Bangkok, but widespread public rumors`, `Restoration of army hierarchy and consolidation of long-term military rule`]
+          }
+        ]
+      },
+      units: {
+        titleBn: `১৯৭৫ সালের অভ্যুত্থানসমূহে প্রধান সামরিক ইউনিট ও বাহিনীর ভূমিকা`,
+        titleEn: `Role of Key Military Units & Forces in the 1975 Coups`,
+        headersBn: [`ইউনিট / বাহিনী`, `নেতৃত্ব / কমান্ড`, `১৫ আগস্টের ভূমিকা`, `নভেম্বর ১৯৭৫-এর ভূমিকা`],
+        headersEn: [`Unit / Force`, `Leadership`, `Role on August 15`, `Role in November 1975`],
+        rows: [
+          {
+            bn: [`১ম বেঙ্গল ল্যান্সার্স (আর্মার্ড)`, `মেজর সৈয়দ ফারুক রহমান (২আইসি)`, `নৈশ মহড়ার অজুহাতে T-54 ট্যাংক নিয়ে বের হয়ে রক্ষীবাহিনী সদর দপ্তর ও নগরী নিয়ন্ত্রণ করে`, `৩রা নভেম্বর খালেদ মোশাররফের সাথে সমঝোতায় ট্যাংক সরিয়ে নেয়`],
+            en: [`1st Bengal Lancers (Armour)`, `Major Syed Faruque Rahman (2IC)`, `Deployed T-54 tanks under night exercise cover; neutralized Rakkhi Bahini HQ`, `Stood down tanks after Nov 3 negotiations with Khaled Mosharraf`]
+          },
+          {
+            bn: [`২য় ফিল্ড আর্টিলারি রেজিমেন্ট`, `মেজর খন্দকার আবদুর রশীদ (সিও)`, `কামান ও জনবল দিয়ে ধানমন্ডি, মিন্টো রোড ও বঙ্গভবন ঘিরে অবস্থান নেয়`, `৭ই নভেম্বর মুক্ত জিয়াউর রহমানকে এই রেজিমেন্টের সদর দপ্তরে নেওয়া হয়`],
+            en: [`2nd Field Artillery Regiment`, `Major Khandaker Abdur Rashid (CO)`, `Provided artillery & troops around Dhanmondi, Mintoo Rd & Bangabhaban`, `Served as the headquarters where freed Ziaur Rahman rallied on Nov 7`]
+          },
+          {
+            bn: [`জাতীয় রক্ষীবাহিনী (JRB)`, `কর্নেল এ.এন.এম. নুরুজ্জামান`, `ট্যাংকের মুখে এবং শীর্ষ নির্দেশের অভাবে শেরেবাংলা নগরে নিষ্ক্রিয় থাকে`, `পরবর্তীতে ১৯৭৫ সালের অক্টোবরে নিয়মিত সেনাবাহিনীতে আত্তীকৃত হয়`],
+            en: [`Jatiya Rakkhi Bahini (JRB)`, `Col. A.N.M. Nuruzzaman`, `Remained immobilized at Sher-e-Bangla Nagar without orders under tank blockade`, `Absorbed into the regular Bangladesh Army by October 1975`]
+          },
+          {
+            bn: [`৪৬তম স্বতন্ত্র পদাতিক ব্রিগেড`, `কর্নেল শাফায়াত জামিল`, `ভোররাতে কোনো পাল্টা আক্রমণ চালাতে পারেনি; পরে শৃঙ্খলা বজায় রাখে`, `৩রা নভেম্বর খালেদ মোশাররফের অভ্যুত্থানের মূল সামরিক শক্তি হিসেবে কাজ করে`],
+            en: [`46th Independent Infantry Brigade`, `Col. Shafayat Jamil`, `Failed to launch a counter-attack on Aug 15 morning`, `Formed the core military strike force for Khaled Mosharraf on Nov 3`]
+          },
+          {
+            bn: [`বিপ্লবী সৈনিক সংস্থা (BSS)`, `কর্নেল আবু তাহের (জাসদ)`, `১৫ই আগস্টে সরাসরি অংশগ্রহণ ছিল না; পরে সেনানিবাসে প্রচারপত্র বিলি করে`, `৬–৭ই নভেম্বর ১২ দফা দাবিতে সিপাহী বিদ্রোহ ঘটিয়ে জিয়াকে মুক্ত করে`],
+            en: [`Biplobi Sainik Sangstha (BSS)`, `Col. Abu Taher (JSD)`, `Not directly part of Aug 15 coup; organized clandestine sepoy cells`, `Triggered the Nov 6–7 sepoy mutiny on 12-point demands and freed Zia`]
+          },
+          {
+            bn: [`১০ম ইস্ট বেঙ্গল রেজিমেন্ট`, `কর্নেল নওয়াজেশ (শেরেবাংলা নগর)`, `সরাসরি আক্রমণকারী ইউনিটে ছিল না`, `৭ই নভেম্বর সকালে আশ্রয় নিতে আসা খালেদ মোশাররফ, হায়দার ও হুদা এখানেই নিহত হন`],
+            en: [`10th East Bengal Regiment`, `Col. Nawazesh (Sher-e-Bangla Nagar)`, `Not part of the Aug 15 strike force`, `Site where Khaled Mosharraf, Col. Haider & Col. Huda were killed on Nov 7`]
+          }
+        ]
+      }
+    };
+
+    const FLIP_CARDS_DATA = [
+      {
+        id: 'fc-1', cat: 'dates',
+        catBn: `তারিখ ও ঘটনা`, catEn: `Dates & Events`,
+        frontBn: `১০ জানুয়ারি ১৯৭২`, frontEn: `January 10, 1972`,
+        subBn: `স্বাধীন দেশে প্রত্যাবর্তন`, subEn: `Return to Independent Bangladesh`,
+        backBn: `পাকিস্তানের কারাগার থেকে মুক্তি পেয়ে শেখ মুজিবুর রহমান লন্ডন ও দিল্লি হয়ে ঢাকায় ফেরেন। ধ্বংসস্তূপের ওপর দাঁড়িয়ে তাঁকে যুদ্ধবিধ্বস্ত অর্থনীতি, পুনর্বাসন ও অবৈধ অস্ত্র উদ্ধারের কঠিন চ্যালেঞ্জ মোকাবিলা করতে হয়।`,
+        backEn: `Sheikh Mujibur Rahman returned to Dhaka from Pakistani captivity via London and Delhi, immediately confronting ruined infrastructure, refugee rehabilitation, and unrecovered arms.`
+      },
+      {
+        id: 'fc-2', cat: 'terms',
+        catBn: `রাজনৈতিক পরিভাষা`, catEn: `Political Terms`,
+        frontBn: `জাতীয় রক্ষীবাহিনী (JRB)`, frontEn: `Jatiya Rakkhi Bahini (JRB)`,
+        subBn: `১৯৭২ সালে গঠিত আধাসামরিক বাহিনী`, subEn: `Paramilitary Force Formed in 1972`,
+        backBn: `কর্নেল নুরুজ্জামানের নেতৃত্বে ১৯৭২ সালের শুরুতে গঠিত বিশেষ নিরাপত্তা বাহিনী। অস্ত্র ও সুবিধায় রক্ষীবাহিনীকে অগ্রাধিকার দেওয়ায় নিয়মিত সেনাবাহিনীর মধ্যে তীব্র ঈর্ষা ও ক্ষোভের জন্ম হয়, যা মাসকারেনহাস অভ্যুত্থানের অন্যতম মূল কারণ হিসেবে দেখিয়েছেন।`,
+        backEn: `Raised in early 1972 under Col. Nuruzzaman. Perceived favoritism in arms, pay, and authority alienated the regular Bangladesh Army—a central root of discontent noted by Mascarenhas.`
+      },
+      {
+        id: 'fc-3', cat: 'terms',
+        catBn: `রাজনৈতিক পরিভাষা`, catEn: `Political Terms`,
+        frontBn: `বাকশাল (BAKSAL)`, frontEn: `BAKSAL (One-Party System)`,
+        subBn: `২৫ জানুয়ারি ও ২৪ ফেব্রুয়ারি ১৯৭৫`, subEn: `Jan 25 & Feb 24, 1975`,
+        backBn: `সংবিধানের চতুর্থ সংশোধনীর (২৫ জানুয়ারি) পর ২৪ ফেব্রুয়ারি ‘বাংলাদেশ কৃষক শ্রমিক আওয়ামী লীগ’ গঠিত হয়। সব রাজনৈতিক দল বিলুপ্ত করে একদলীয় রাষ্ট্রপতি শাসন, ৪টি ছাড়া সব পত্রিকা বন্ধ এবং ৬১ জেলা গভর্নর প্রথার ঘোষণা চরম রাজনৈতিক অসন্তোষ বাড়ায়।`,
+        backEn: `Formed on Feb 24, 1975 after the Jan 25 Fourth Amendment. Dissolving all parties, shutting down most newspapers, and announcing 61 district governors heightened anti-regime resentment.`
+      },
+      {
+        id: 'fc-4', cat: 'units',
+        catBn: `সামরিক ইউনিট`, catEn: `Military Units`,
+        frontBn: `১ম বেঙ্গল ল্যান্সার্স`, frontEn: `1st Bengal Lancers`,
+        subBn: `ঢাকার একমাত্র সাঁজোয়া (ট্যাংক) ইউনিট`, subEn: `Only Armoured (Tank) Unit in Dhaka`,
+        backBn: `মেজর সৈয়দ ফারুক রহমান এই রেজিমেন্টের সেকেন্ড-ইন-কমান্ড ছিলেন। ১৫ই আগস্ট ভোরে এই ইউনিটের T-54 ট্যাংকগুলো নৈশ মহড়ার ছদ্মবেশে বের হয়ে রক্ষীবাহিনী সদর দপ্তর অবরুদ্ধ করে এবং অভ্যুত্থানকারীদের প্রধান শক্তি জোগায়।`,
+        backEn: `Major Syed Faruque Rahman was 2IC of this tank regiment. On August 15 pre-dawn, its T-54 tanks moved out under night-exercise cover to neutralize Rakkhi Bahini HQ and secure key junctions.`
+      },
+      {
+        id: 'fc-5', cat: 'units',
+        catBn: `সামরিক ইউনিট`, catEn: `Military Units`,
+        frontBn: `২য় ফিল্ড আর্টিলারি`, frontEn: `2nd Field Artillery`,
+        subBn: `কমান্ডার: মেজর খন্দকার আবদুর রশীদ`, subEn: `Commanded by Maj. Abdur Rashid`,
+        backBn: `মেজর রশীদের নেতৃত্বাধীন এই আর্টিলারি ইউনিট ১৫ই আগস্ট ফারুকের ট্যাংকের সঙ্গে যৌথ মহড়ায় অংশ নিয়ে অভ্যুত্থানে কামান ও সৈন্য সরবরাহ করে। পরবর্তীতে ৭ই নভেম্বরও মুক্ত জিয়াউর রহমানকে এই ইউনিটের সদর দপ্তরেই নেওয়া হয়।`,
+        backEn: `Commanded by Major Rashid (Faruque’s brother-in-law), it provided artillery and troops on August 15. Later on Nov 7, sepoys brought the freed Ziaur Rahman to its headquarters.`
+      },
+      {
+        id: 'fc-6', cat: 'figures',
+        catBn: `ব্যক্তিত্ব`, catEn: `Key Figures`,
+        frontBn: `মেজর ফারুক ও মেজর রশীদ`, frontEn: `Majors Faruque & Rashid`,
+        subBn: `১৫ই আগস্ট অভ্যুত্থানের মূল পরিকল্পনাকারী`, subEn: `Masterminds of August 15 Coup`,
+        backBn: `দুজন ভায়রা ভাই—ফারুক রহমান (আর্মার) ও আবদুর রশীদ (আর্টিলারি)—১৯৭৫-এর অভ্যুত্থানের নীলনকশা তৈরি করেন। রশীদ খন্দকার মোশতাকের সাথে রাজনৈতিক যোগাযোগ রাখেন এবং ফারুক সেনা মোতায়েনের নেতৃত্ব দেন।`,
+        backEn: `Brothers-in-law Faruque Rahman (Armour) and Abdur Rashid (Artillery) designed the August 15 coup. Rashid handled political liaison with Khondaker Mostaq while Faruque led armored deployment.`
+      },
+      {
+        id: 'fc-7', cat: 'figures',
+        catBn: `ব্যক্তিত্ব`, catEn: `Key Figures`,
+        frontBn: `মেজর শরিফুল হক ডালিম`, frontEn: `Major Shariful Haq Dalim`,
+        subBn: `১৯৭৪ লেডিস ক্লাব কাণ্ড ও বেতার ঘোষণা`, subEn: `1974 Dismissal & Radio Broadcast`,
+        backBn: `১৯৭৪ সালে ঢাকা লেডিস ক্লাবে গাজী গোলাম মোস্তফার ছেলেদের সাথে বিবাদের জেরে ডালিম ও মেজর নূর চাকরিচ্যুত হন। ব্যক্তিগত ক্ষোভ থেকে তিনি অভ্যুত্থানে যোগ দেন এবং ১৫ই আগস্ট সকালে ঢাকা বেতার দখল করে শেখ মুজিব হত্যার ঘোষণা দেন।`,
+        backEn: `Dismissed in 1974 after clashing with Gazi Golam Mustafa’s sons over an insult to his wife at the Dhaka Ladies Club, Dalim joined the coup and broadcast Mujib’s death on Dhaka Radio.`
+      },
+      {
+        id: 'fc-8', cat: 'figures',
+        catBn: `ব্যক্তিত্ব`, catEn: `Key Figures`,
+        frontBn: `কর্নেল জামিল উদ্দিন আহমদ`, frontEn: `Col. Jamil Uddin Ahmad`,
+        subBn: `একমাত্র ঊর্ধ্বতন কর্মকর্তা যিনি ছুটে এসেছিলেন`, subEn: `Only Senior Officer Who Rushed to Aid`,
+        backBn: `শেখ মুজিবের সামরিক সচিব ও সদ্য নিযুক্ত ডিএফআই প্রধান কর্নেল জামিল ১৫ই আগস্ট ভোরে মুজিবের ফোন পেয়ে একা গাড়ি চালিয়ে ধানমন্ডি ৩২-এ যাওয়ার পথে সোবহানবাগ মসজিদের কাছে ঘাতকদের গুলিতে নিহত হন।`,
+        backEn: `Mujib’s Military Secretary and newly appointed DFI chief, Col. Jamil drove alone toward Dhanmondi 32 upon Mujib’s distress call and was shot dead near Sobhanbagh Mosque.`
+      },
+      {
+        id: 'fc-9', cat: 'figures',
+        catBn: `ব্যক্তিত্ব`, catEn: `Key Figures`,
+        frontBn: `খন্দকার মোশতাক আহমদ`, frontEn: `Khondaker Mostaq Ahmad`,
+        subBn: `১৫ আগস্ট – ৬ নভেম্বর রাষ্ট্রপতি`, subEn: `President (Aug 15 – Nov 6, 1975)`,
+        backBn: `মুজিব মন্ত্রিসভার বাণিজ্যমন্ত্রী থাকা অবস্থায় গোপনে মেজর রশীদের মাধ্যমে অভ্যুত্থানকারীদের সাথে সমঝোতা করেন। ১৫ই আগস্ট তিনি রাষ্ট্রপতি হন, সামরিক আইন ও ইনডেমনিটি অধ্যাদেশ জারি করেন এবং ৬ই নভেম্বর অপসারিত হন।`,
+        backEn: `Serving as Mujib’s Commerce Minister, Mostaq covertly agreed via Rashid to assume the presidency. Sworn in on Aug 15, he issued Martial Law and the Indemnity Ordinance before being ousted Nov 6.`
+      },
+      {
+        id: 'fc-10', cat: 'terms',
+        catBn: `রাজনৈতিক পরিভাষা`, catEn: `Political Terms`,
+        frontBn: `ইনডেমনিটি অধ্যাদেশ (২৬ সেপ্টে. ১৯৭৫)`, frontEn: `Indemnity Ordinance (Sept 26, 1975)`,
+        subBn: `খুনিদের বিচার থেকে সাংবিধানিক দায়মুক্তি`, subEn: `Legal Immunity for Coup Assassins`,
+        backBn: `১৫ই আগস্টের অভ্যুত্থান ও হত্যাকাণ্ডের সাথে জড়িত ব্যক্তিদের বিরুদ্ধে যেকোনো আদালতে মামলা বা বিচার প্রক্রিয়া বন্ধ করতে খন্দকার মোশতাক এই অধ্যাদেশ জারি করেন (যা ১৯৯৬ সালে বাতিল হয়)।`,
+        backEn: `Promulgated by Khondaker Mostaq on Sept 26, 1975 to bar any court from prosecuting those involved in the August 15 coup and assassinations (repealed in 1996).`
+      },
+      {
+        id: 'fc-11', cat: 'figures',
+        catBn: `ব্যক্তিত্ব`, catEn: `Key Figures`,
+        frontBn: `ব্রিগেডিয়ার খালেদ মোশাররফ`, frontEn: `Brig. Khaled Mosharraf`,
+        subBn: `৩রা নভেম্বরের পাল্টা অভ্যুত্থানের নেতা`, subEn: `Leader of the Nov 3 Counter-Coup`,
+        backBn: `সেনাবাহিনীর CGS হিসেবে বঙ্গভবনের মেজরদের সমান্তরাল শাসন ভাঙতে তিনি ৩রা নভেম্বর পাল্টা অভ্যুত্থান করেন এবং মেজর জেনারেল ও সেনাপ্রধান হন। তবে ‘ভারতীয় এজেন্ট’ অপপ্রচারের মুখে ৭ই নভেম্বর সিপাহী বিদ্রোহে নিহত হন।`,
+        backEn: `As CGS, he led the Nov 3 counter-coup to restore the army chain of command and became Chief of Army Staff, only to be killed on Nov 7 amid rumors branding him pro-India.`
+      },
+      {
+        id: 'fc-12', cat: 'units',
+        catBn: `সামরিক ইউনিট`, catEn: `Military Units`,
+        frontBn: `৪৬তম স্বতন্ত্র পদাতিক ব্রিগেড`, frontEn: `46th Independent Infantry Brigade`,
+        subBn: `কমান্ডার: কর্নেল শাফায়াত জামিল`, subEn: `Commanded by Col. Shafayat Jamil`,
+        backBn: `ঢাকা সেনানিবাসের প্রধান পদাতিক ব্রিগেড। ১৫ই আগস্ট সকালে এই ব্রিগেড প্রতিরোধ গড়তে ব্যর্থ হলেও ৩রা নভেম্বর খালেদ মোশাররফের নেতৃত্বে এর ব্যাটালিয়নগুলোই পাল্টা অভ্যুত্থান পরিচালনা করে।`,
+        backEn: `Dhaka Cantonment’s main infantry brigade. Though inactive on Aug 15 morning, its battalions formed the backbone of Khaled Mosharraf’s Nov 3 counter-coup.`
+      },
+      {
+        id: 'fc-13', cat: 'dates',
+        catBn: `তারিখ ও ঘটনা`, catEn: `Dates & Events`,
+        frontBn: `৩রা নভেম্বরের জেলহত্যা`, frontEn: `Nov 3 Central Jail Killings`,
+        subBn: `২–৩রা নভেম্বর ১৯৭৫ মধ্যরাত`, subEn: `Night of Nov 2–3, 1975`,
+        backBn: `ব্যাংকক পালিয়ে যাওয়ার আগে বঙ্গভবনের ঘাতক চক্র রিসালদার মোসলেমউদ্দিনের নেতৃত্বে ঢাকা কেন্দ্রীয় কারাগারে বন্দী চার জাতীয় নেতা—সৈয়দ নজরুল ইসলাম, তাজউদ্দীন আহমদ, মনসুর আলী ও কামারুজ্জামানকে নৃশংসভাবে হত্যা করে।`,
+        backEn: `Before flying into exile in Bangkok, a hit squad under Risaldar Moslemuddin entered Dhaka Central Jail and assassinated four imprisoned Awami League leaders: Syed Nazrul Islam, Tajuddin Ahmad, Mansur Ali, and Qamaruzzaman.`
+      },
+      {
+        id: 'fc-14', cat: 'figures',
+        catBn: `ব্যক্তিত্ব`, catEn: `Key Figures`,
+        frontBn: `কর্নেল আবু তাহের (অব.)`, frontEn: `Col. Abu Taher (Retd.)`,
+        subBn: `জাসদ ও বিপ্লবী সৈনিক সংস্থার নেতা`, subEn: `JSD & Biplobi Sainik Sangstha Leader`,
+        backBn: `মুক্তিযুদ্ধের ১১ নম্বর সেক্টর কমান্ডার। ৭ই নভেম্বর সিপাহী বিদ্রোহের মাধ্যমে তিনি জিয়াকে মুক্ত করেন এবং ১২ দফা দাবি তোলেন। কিন্তু সেনাশৃঙ্খলা রক্ষায় জিয়া তাঁকে ২৪শে নভেম্বর গ্রেপ্তার করেন এবং ১৯৭৬ সালের ২১শে জুলাই ফাঁসি দেওয়া হয়।`,
+        backEn: `1971 Sector 11 Commander. He led the Nov 7 sepoy uprising that freed Zia, pushing radical 12-point demands. Arrested by Zia on Nov 24 to restore discipline, he was executed on July 21, 1976.`
+      },
+      {
+        id: 'fc-15', cat: 'units',
+        catBn: `সামরিক ইউনিট`, catEn: `Military Units`,
+        frontBn: `বিপ্লবী সৈনিক সংস্থা (BSS)`, frontEn: `Biplobi Sainik Sangstha`,
+        subBn: `সিপাহীদের গোপন বিপ্লবী সংগঠন`, subEn: `Clandestine Enlisted Soldiers’ Body`,
+        backBn: `জাসদের সামরিক শাখা হিসেবে সাধারণ সিপাহীদের মধ্যে গড়ে ওঠা সংগঠন। অফিসারদের বিশেষ সুবিধা বাতিল ও ‘সৈনিক-সৈনিক ভাই ভাই’ স্লোগানে তারা ৬–৭ই নভেম্বর রাতে ঢাকা সেনানিবাসে বিদ্রোহ ঘটায়।`,
+        backEn: `JSD’s secret network among enlisted soldiers. Demanding abolition of officer privileges under a 12-point charter, it triggered the Nov 6–7 mutiny.`
+      },
+      {
+        id: 'fc-16', cat: 'dates',
+        catBn: `তারিখ ও ঘটনা`, catEn: `Dates & Events`,
+        frontBn: `৬ নভেম্বর ১৯৭৫: বিচারপতি সায়েম`, frontEn: `Nov 6, 1975: Justice Sayem`,
+        subBn: `রাষ্ট্রপতি ও প্রধান সামরিক আইন প্রশাসক`, subEn: `President & Chief Martial Law Admin`,
+        backBn: `খালেদ মোশাররফের চাপে খন্দকার মোশতাক পদত্যাগ করলে সুপ্রিম কোর্টের প্রধান বিচারপতি আবু সাদাত মোহাম্মদ সায়েম রাষ্ট্রপতি হন। ৭ই নভেম্বরের পর তিনি নামেমাত্র রাষ্ট্রপতি থাকলেও প্রকৃত ক্ষমতা জিয়াউর রহমানের হাতে চলে যায়।`,
+        backEn: `After Mostaq was forced out, Chief Justice A.S.M. Sayem became President on Nov 6. Following Nov 7, Sayem remained nominal head of state while Maj. Gen. Zia wielded decisive power.`
+      }
+    ];
+
+    const EXAM_SUMMARY_DATA = [
+      {
+        titleBn: `১. ১৯৭২–১৯৭৫ পটভূমির মূল সূত্র`,
+        titleEn: `1. Core Context (1972–1975)`,
+        itemsBn: [
+          `১০ জানুয়ারি ১৯৭২: শেখ মুজিবের স্বদেশ প্রত্যাবর্তন ও যুদ্ধবিধ্বস্ত অর্থনীতি।`,
+          `১৯৭২: জাতীয় রক্ষীবাহিনী (JRB) গঠন—নিয়মিত সেনাবাহিনীর সাথে তীব্র টানাপোড়েন।`,
+          `১৯৭৪: ভয়াবহ দুর্ভিক্ষ, জাসদ-সর্বহারা সংকট ও মেজর ডালিম-নূরের চাকরিচ্যুতি।`,
+          `২৫ জানুয়ারি ও ২৪ ফেব্রুয়ারি ১৯৭৫: চতুর্থ সংশোধনী ও একদলীয় ‘বাকশাল’ গঠন।`,
+          `১ সেপ্টেম্বর ১৯৭৫: ৬১ জেলা গভর্নর ব্যবস্থা চালুর ঠিক আগেই অভ্যুত্থান ঘটে।`
+        ],
+        itemsEn: [
+          `Jan 10, 1972: Sheikh Mujib’s return amid shattered post-war infrastructure.`,
+          `1972: Jatiya Rakkhi Bahini (JRB) formed—sparking deep regular army resentment.`,
+          `1974: Severe famine, radical opposition, and dismissal of Majors Dalim & Noor.`,
+          `Jan 25 & Feb 24, 1975: Fourth Amendment & single-party BAKSAL established.`,
+          `Sept 1, 1975: Coup struck just ahead of the 61 District Governor rollout.`
+        ]
+      },
+      {
+        titleBn: `২. ১৫ই আগস্ট অভ্যুত্থানের মূল তথ্য`,
+        titleEn: `2. August 15 Coup Key Facts`,
+        itemsBn: [
+          `মূল সামরিক ইউনিট: ১ম বেঙ্গল ল্যান্সার্স (ট্যাংক, ফারুক) ও ২য় ফিল্ড আর্টিলারি (রশীদ)।`,
+          `৪টি লক্ষ্যবস্তু: ধানমন্ডি ৩২, মিন্টো রোড (সেরনিয়াবাত), শেখ মনি ও শাহবাগ বেতার।`,
+          `বেতার ঘোষণা: মেজর শরিফুল হক ডালিম; প্রতিরোধে ছুটে এসে নিহত: কর্নেল জামিল।`,
+          `রাজনৈতিক বদল: খন্দকার মোশতাক রাষ্ট্রপতি; ২৪ আগস্ট জিয়াউর রহমান সেনাপ্রধান।`,
+          `২৬ সেপ্টেম্বর ১৯৭৫: ইনডেমনিটি অধ্যাদেশের মাধ্যমে খুনিদের দায়মুক্তি।`
+        ],
+        itemsEn: [
+          `Core Units: 1st Bengal Lancers (Tanks, Faruque) & 2nd Field Artillery (Rashid).`,
+          `4 Targets: Dhanmondi 32, Mintoo Rd (Serniabat), Sheikh Mani, Shahbagh Radio.`,
+          `Broadcast: Major Dalim; Col. Jamil killed rushing solo to aid Sheikh Mujib.`,
+          `Transition: Mostaq sworn in President; Zia named Army Chief on Aug 24.`,
+          `Sept 26, 1975: Indemnity Ordinance shielded coup participants from trial.`
+        ]
+      },
+      {
+        titleBn: `৩. নভেম্বর ১৯৭৫ ও দীর্ঘমেয়াদী প্রভাব`,
+        titleEn: `3. November 1975 & Legacy`,
+        itemsBn: [
+          `৩ নভেম্বর: খালেদ মোশাররফ ও ৪৬তম ব্রিগেডের পাল্টা অভ্যুত্থান; জিয়া গৃহবন্দি।`,
+          `৩ নভেম্বর রাত: ঢাকা কেন্দ্রীয় কারাগারে ৪ জাতীয় নেতার নির্মম হত্যাকাণ্ড; মেজরদের ব্যাংকক গমন।`,
+          `৬ নভেম্বর: প্রধান বিচারপতি এ.এস.এম. সায়েমের রাষ্ট্রপতি হিসেবে শপথ গ্রহণ।`,
+          `৭ নভেম্বর: বিপ্লবী সৈনিক সংস্থা (কর্নেল তাহের)-এর বিদ্রোহ, জিয়ার মুক্তি ও খালেদ নিহত।`,
+          `পরিণতি: জিয়ার ক্ষমতা সংহতি, ১৯৭৬-এ তাহেরের ফাঁসি ও দীর্ঘ সামরিক শাসনের যুগ।`
+        ],
+        itemsEn: [
+          `Nov 3: Khaled Mosharraf & 46th Brigade counter-coup; Zia placed under arrest.`,
+          `Nov 3 Night: 4 National Leaders murdered in Central Jail; majors flee to Bangkok.`,
+          `Nov 6: Chief Justice A.S.M. Sayem sworn in as President.`,
+          `Nov 7: Biplobi Sainik Sangstha (Col. Taher) uprising; Zia freed, Khaled killed.`,
+          `Legacy: Zia consolidates rule, executes Taher (1976), military rule deepens.`
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // RENDER & INTERACTION FUNCTIONS
+    // =========================================================================
+
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'bn';
+      document.documentElement.lang = currentLang;
+      const bnBtn = document.getElementById('lang-bn-btn');
+      const enBtn = document.getElementById('lang-en-btn');
+      if (bnBtn) bnBtn.setAttribute('aria-pressed', currentLang === 'bn' ? 'true' : 'false');
+      if (enBtn) enBtn.setAttribute('aria-pressed', currentLang === 'en' ? 'true' : 'false');
+      renderAll();
+      persistAppState();
+    }
+
+    function setTheme(theme) {
+      currentTheme = ['vintage', 'dark', 'classic'].includes(theme) ? theme : 'vintage';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      const vBtn = document.getElementById('theme-vintage-btn');
+      const dBtn = document.getElementById('theme-dark-btn');
+      const cBtn = document.getElementById('theme-classic-btn');
+      if (vBtn) vBtn.setAttribute('aria-pressed', currentTheme === 'vintage' ? 'true' : 'false');
+      if (dBtn) dBtn.setAttribute('aria-pressed', currentTheme === 'dark' ? 'true' : 'false');
+      if (cBtn) cBtn.setAttribute('aria-pressed', currentTheme === 'classic' ? 'true' : 'false');
+      persistAppState();
+    }
+
+    function applyStaticI18n() {
+      const t = UI_TEXT[currentLang];
+      const nodes = document.querySelectorAll('[data-i18n]');
+      nodes.forEach(function(el) {
+        const key = el.getAttribute('data-i18n');
+        if (key && t[key] !== undefined) {
+          el.textContent = t[key];
+        }
+      });
+
+      const htmlTargets = [
+        ['hero-title', 'heroTitleHtml'],
+        ['sec1-title', 'sec1TitleHtml'],
+        ['sec2-title', 'sec2TitleHtml'],
+        ['sec3-title', 'sec3TitleHtml'],
+        ['sec4-title', 'sec4TitleHtml'],
+        ['sec6-title', 'sec6TitleHtml']
+      ];
+      htmlTargets.forEach(function(pair) {
+        const el = document.getElementById(pair[0]);
+        if (el && t[pair[1]]) el.innerHTML = t[pair[1]];
+      });
+
+      const sy = document.getElementById('stat-years');
+      if (sy) sy.textContent = t.statYears;
+      const sc = document.getElementById('stat-coups');
+      if (sc) sc.textContent = t.statCoups;
+      const sp = document.getElementById('stat-phases-count');
+      if (sp) sp.textContent = t.statPhases;
+    }
+
+    function renderPhases() {
+      const container = document.getElementById('phases-container');
+      if (!container) return;
+      const isBn = currentLang === 'bn';
+      container.innerHTML = PHASES_DATA.map(function(ph, idx) {
+        const isOpen = openPhases[idx] !== false;
+        const pointsHtml = ph.points.map(function(pt) {
+          return `<div class="phase-point-box">
+            <h4>${isBn ? pt.hBn : pt.hEn}</h4>
+            <p>${isBn ? pt.pBn : pt.pEn}</p>
+          </div>`;
+        }).join('');
+        return `<article class="phase-card">
+          <button type="button" class="phase-header-btn" aria-expanded="${isOpen ? 'true' : 'false'}" onclick="togglePhase(${idx})">
+            <div class="phase-title-wrap">
+              <div class="phase-badges-row">
+                <span class="phase-year-pill">${isBn ? ph.yearBn : ph.yearEn}</span>
+                <span class="phase-tag-pill">${isBn ? ph.tagBn : ph.tagEn}</span>
+              </div>
+              <h3 class="phase-heading">${isBn ? ph.titleBn : ph.titleEn}</h3>
+            </div>
+            <span class="phase-chevron" aria-hidden="true">
+              <i data-lucide="chevron-down" style="width:20px;height:20px;"></i>
+            </span>
+          </button>
+          <div class="phase-body" ${isOpen ? '' : 'hidden'}>
+            <div class="phase-columns">${pointsHtml}</div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function togglePhase(idx) {
+      openPhases[idx] = !openPhases[idx];
+      renderPhases();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function toggleAllPhases(expand) {
+      openPhases = [expand, expand, expand];
+      renderPhases();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderDiagram() {
+      const isBn = currentLang === 'bn';
+      const pillsEl = document.getElementById('diagram-step-pills');
+      if (pillsEl) {
+        pillsEl.innerHTML = DIAGRAM_STEPS.map(function(st, i) {
+          return `<button type="button" class="step-pill-btn" role="tab" aria-selected="${i === activeDiagramStep ? 'true' : 'false'}" onclick="selectDiagramStep(${i})">
+            <span>${isBn ? st.pillBn : st.pillEn}</span>
+          </button>`;
+        }).join('');
+      }
+
+      const step = DIAGRAM_STEPS[activeDiagramStep] || DIAGRAM_STEPS[0];
+      const svg = document.getElementById('coup-diagram-svg');
+      if (svg) {
+        const arrowsSvg = step.arrows.map(function(a) {
+          return `<line x1="${a.x1}" y1="${a.y1}" x2="${a.x2}" y2="${a.y2}" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="5,3" stroke-linecap="round" marker-end="url(#arrowHead)" />`;
+        }).join('');
+
+        const nodesSvg = step.nodes.map(function(n) {
+          const title = isBn ? n.labelBn : n.labelEn;
+          const sub = isBn ? n.subBn : n.subEn;
+          const cx = n.x + n.w / 2;
+          const cy = n.y + 26;
+          return `<g>
+            <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="4" fill="${n.fill}" stroke="${n.stroke}" stroke-width="2" />
+            <text x="${cx}" y="${cy}" text-anchor="middle" fill="var(--on-surface)" font-size="12.5" font-weight="800">${title}</text>
+            <text x="${cx}" y="${cy + 20}" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5" font-weight="600">${sub}</text>
+          </g>`;
+        }).join('');
+
+        svg.innerHTML = `<defs>
+          <marker id="arrowHead" markerWidth="10" markerHeight="10" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="var(--primary)" />
+          </marker>
+        </defs>
+        ${arrowsSvg}
+        ${nodesSvg}`;
+      }
+
+      const dp = document.getElementById('diagram-date-pill');
+      const st = document.getElementById('diagram-step-title');
+      const sd = document.getElementById('diagram-step-desc');
+      const lg = document.getElementById('diagram-legend-text');
+      const cnt = document.getElementById('diagram-step-counter');
+      const chips = document.getElementById('diagram-meta-chips');
+
+      if (dp) dp.textContent = isBn ? step.dateBn : step.dateEn;
+      if (st) st.textContent = isBn ? step.titleBn : step.titleEn;
+      if (sd) sd.textContent = isBn ? step.descBn : step.descEn;
+      if (lg) lg.textContent = isBn ? step.legendBn : step.legendEn;
+      if (cnt) cnt.textContent = `${activeDiagramStep + 1} / ${DIAGRAM_STEPS.length}`;
+      if (chips) {
+        const list = isBn ? step.metaBn : step.metaEn;
+        chips.innerHTML = list.map(function(m) {
+          return `<span class="meta-chip">${m}</span>`;
+        }).join('');
+      }
+
+      const prevBtn = document.getElementById('diagram-prev-btn');
+      const nextBtn = document.getElementById('diagram-next-btn');
+      if (prevBtn) prevBtn.disabled = activeDiagramStep === 0;
+      if (nextBtn) nextBtn.disabled = activeDiagramStep === DIAGRAM_STEPS.length - 1;
+    }
+
+    function selectDiagramStep(idx) {
+      if (idx < 0 || idx >= DIAGRAM_STEPS.length) return;
+      activeDiagramStep = idx;
+      renderDiagram();
+    }
+
+    function stepDiagram(delta) {
+      selectDiagramStep(activeDiagramStep + delta);
+    }
+
+    function switchComparisonTable(mode) {
+      activeTableMode = mode === 'units' ? 'units' : 'coups';
+      const cBtn = document.getElementById('tbl-coups-btn');
+      const uBtn = document.getElementById('tbl-units-btn');
+      if (cBtn) cBtn.setAttribute('aria-pressed', activeTableMode === 'coups' ? 'true' : 'false');
+      if (uBtn) uBtn.setAttribute('aria-pressed', activeTableMode === 'units' ? 'true' : 'false');
+      renderComparisonTable();
+    }
+
+    function toggleTableBody() {
+      isTableCollapsed = !isTableCollapsed;
+      renderComparisonTable();
+    }
+
+    function renderComparisonTable() {
+      const isBn = currentLang === 'bn';
+      const tblData = COMPARISON_TABLES[activeTableMode];
+      const heading = document.getElementById('active-table-heading');
+      const wrap = document.getElementById('comparison-table-wrap');
+      const lbl = document.getElementById('toggle-table-label');
+      const t = UI_TEXT[currentLang];
+
+      if (heading) heading.textContent = isBn ? tblData.titleBn : tblData.titleEn;
+      if (lbl) lbl.textContent = isTableCollapsed ? t.tblExpand : t.tblCollapse;
+      if (!wrap) return;
+
+      if (isTableCollapsed) {
+        wrap.innerHTML = `<p style="margin:0;padding:1rem;color:var(--on-surface-variant);font-size:0.9rem;">${isBn ? 'সারণিটি বর্তমানে সংকুচিত আছে। দেখতে “ছক প্রসারিত করুন” বাটনে ক্লিক করুন।' : 'Table collapsed. Click “Expand Table” to view.'}</p>`;
+        return;
+      }
+
+      const headers = isBn ? tblData.headersBn : tblData.headersEn;
+      const thHtml = headers.map(function(h) { return `<th>${h}</th>`; }).join('');
+      const rowsHtml = tblData.rows.map(function(r) {
+        const cells = isBn ? r.bn : r.en;
+        const tdHtml = cells.map(function(cell, cIdx) {
+          if (cIdx === 0) return `<td><span class="table-pill">${cell}</span></td>`;
+          return `<td>${cell}</td>`;
+        }).join('');
+        return `<tr>${tdHtml}</tr>`;
+      }).join('');
+
+      wrap.innerHTML = `<table class="study-table">
+        <thead><tr>${thHtml}</tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>`;
+    }
+
+    function renderFlipCards() {
+      const isBn = currentLang === 'bn';
+      const filterRow = document.getElementById('card-filter-row');
+      const grid = document.getElementById('flip-cards-grid');
+
+      const cats = [
+        { id: 'all', bn: `সবগুলো (১৬)`, en: `All (16)` },
+        { id: 'dates', bn: `তারিখ ও ঘটনা`, en: `Dates & Events` },
+        { id: 'figures', bn: `ব্যক্তিত্ব`, en: `Figures` },
+        { id: 'units', bn: `সামরিক ইউনিট`, en: `Military Units` },
+        { id: 'terms', bn: `রাজনৈতিক পরিভাষা`, en: `Terms` }
+      ];
+
+      if (filterRow) {
+        filterRow.innerHTML = cats.map(function(c) {
+          return `<button type="button" class="chip-btn" aria-pressed="${activeCardFilter === c.id ? 'true' : 'false'}" onclick="setCardFilter('${c.id}')">${isBn ? c.bn : c.en}</button>`;
+        }).join('');
+      }
+
+      const filtered = activeCardFilter === 'all'
+        ? FLIP_CARDS_DATA
+        : FLIP_CARDS_DATA.filter(function(c) { return c.cat === activeCardFilter; });
+
+      if (grid) {
+        grid.innerHTML = filtered.map(function(card) {
+          const isRev = reviewedCards.includes(card.id);
+          return `<div class="flip-card-wrap">
+            <div class="flip-card-inner" id="inner-${card.id}" tabindex="0" role="button" aria-pressed="false" onclick="flipCard('${card.id}')" onkeydown="handleCardKey(event, '${card.id}')">
+              <div class="flip-face flip-front">
+                <span class="flip-cat-tag">${isBn ? card.catBn : card.catEn}</span>
+                <div>
+                  <h3 class="flip-front-title">${isBn ? card.frontBn : card.frontEn}</h3>
+                  <p class="flip-front-sub">${isBn ? card.subBn : card.subEn}</p>
+                </div>
+                <div class="flip-footer">
+                  <span>${isBn ? 'ট্যাপ করে বিস্তারিত দেখুন' : 'Tap to flip'}</span>
+                  <button type="button" class="mark-read-btn ${isRev ? 'reviewed' : ''}" onclick="toggleReviewed(event, '${card.id}')">
+                    ${isRev ? (isBn ? 'পঠিত' : 'Reviewed') : (isBn ? 'পঠিত চিহ্নিত করুন' : 'Mark Read')}
+                  </button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <span class="flip-cat-tag">${isBn ? card.frontBn : card.frontEn}</span>
+                <p class="flip-back-text">${isBn ? card.backBn : card.backEn}</p>
+                <div class="flip-footer">
+                  <span>${isBn ? 'আবার উল্টাতে ক্লিক করুন' : 'Click to flip back'}</span>
+                  <button type="button" class="mark-read-btn ${isRev ? 'reviewed' : ''}" onclick="toggleReviewed(event, '${card.id}')">
+                    ${isRev ? (isBn ? 'পঠিত' : 'Reviewed') : (isBn ? 'পঠিত চিহ্নিত করুন' : 'Mark Read')}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+      }
+      updateHeroStats();
+    }
+
+    function setCardFilter(cat) {
+      activeCardFilter = cat;
+      renderFlipCards();
+    }
+
+    function flipCard(id) {
+      const el = document.getElementById(`inner-${id}`);
+      if (!el) return;
+      const flipped = el.classList.toggle('is-flipped');
+      el.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+    }
+
+    function handleCardKey(e, id) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        if (e.target && e.target.tagName === 'BUTTON') return;
+        e.preventDefault();
+        flipCard(id);
+      }
+    }
+
+    function toggleReviewed(e, id) {
+      e.stopPropagation();
+      const idx = reviewedCards.indexOf(id);
+      if (idx === -1) reviewedCards.push(id);
+      else reviewedCards.splice(idx, 1);
+      renderFlipCards();
+      persistAppState();
+    }
+
+    function renderExamSummary() {
+      const grid = document.getElementById('exam-summary-grid');
+      if (!grid) return;
+      const isBn = currentLang === 'bn';
+      grid.innerHTML = EXAM_SUMMARY_DATA.map(function(card) {
+        const items = isBn ? card.itemsBn : card.itemsEn;
+        const lis = items.map(function(it) { return `<li>${it}</li>`; }).join('');
+        return `<article class="summary-card">
+          <h3>${isBn ? card.titleBn : card.titleEn}</h3>
+          <ul>${lis}</ul>
+        </article>`;
+      }).join('');
+    }
+
+    function updateHeroStats() {
+      const isBn = currentLang === 'bn';
+      const cardsEl = document.getElementById('stat-cards-progress');
+      if (cardsEl) {
+        cardsEl.textContent = isBn ? `${toBnDigits(reviewedCards.length)}/১৬` : `${reviewedCards.length}/16`;
+      }
+    }
+
+    function toBnDigits(num) {
+      const map = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(num).replace(/\d/g, function(d) { return map[Number(d)]; });
+    }
+
+    function renderAll() {
+      applyStaticI18n();
+      renderPhases();
+      renderDiagram();
+      renderComparisonTable();
+      renderFlipCards();
+      renderExamSummary();
+      updateHeroStats();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    async function persistAppState() {
+      if (!window.notebookAppApi || !window.notebookAppApi.setAppState) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          lang: currentLang,
+          theme: currentTheme,
+          reviewedCards: reviewedCards
+        });
+      } catch (e) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && window.notebookAppApi.getAppState) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (saved.lang === 'en' || saved.lang === 'bn') currentLang = saved.lang;
+            if (['vintage', 'dark', 'classic'].includes(saved.theme)) currentTheme = saved.theme;
+            if (Array.isArray(saved.reviewedCards)) reviewedCards = saved.reviewedCards;
+          }
+        } catch (e) {
+          // Proceed with defaults
+        }
+      }
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.setAttribute('data-theme', currentTheme);
+
+      const bnBtn = document.getElementById('lang-bn-btn');
+      const enBtn = document.getElementById('lang-en-btn');
+      if (bnBtn) bnBtn.setAttribute('aria-pressed', currentLang === 'bn' ? 'true' : 'false');
+      if (enBtn) enBtn.setAttribute('aria-pressed', currentLang === 'en' ? 'true' : 'false');
+
+      const vBtn = document.getElementById('theme-vintage-btn');
+      const dBtn = document.getElementById('theme-dark-btn');
+      const cBtn = document.getElementById('theme-classic-btn');
+      if (vBtn) vBtn.setAttribute('aria-pressed', currentTheme === 'vintage' ? 'true' : 'false');
+      if (dBtn) dBtn.setAttribute('aria-pressed', currentTheme === 'dark' ? 'true' : 'false');
+      if (cBtn) cBtn.setAttribute('aria-pressed', currentTheme === 'classic' ? 'true' : 'false');
+
+      renderAll();
+
+      if (window.notebookAppApi && window.notebookAppApi.notifyAppReady) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+
+<style id="rifat-footer-style">
+.rifat-footer {
+  position: relative;
+  margin: 48px 0 0;
+  padding: 22px 20px 24px;
+  background: var(--surface-container, #ebe0c9);
+  border-top: 3px double var(--outline, #7c6554);
+  color: var(--on-surface-variant, #59473c);
+  font-family: var(--font-body, inherit);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  text-align: center;
+  box-sizing: border-box;
+  width: 100%;
+}
+.rifat-footer .rifat-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 14px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.rifat-footer strong { color: var(--on-surface, #231914); font-weight: 700; }
+.rifat-footer .rifat-sep { color: var(--primary, #8c231c); font-weight: 700; }
+@media (max-width: 560px) {
+  .rifat-footer .rifat-sep { display: none; }
+  .rifat-footer .rifat-footer-inner { flex-direction: column; gap: 4px; }
+}
+</style>
+
+<footer class="rifat-footer" role="contentinfo">
+  <div class="rifat-footer-inner">
+    <span>Prepared by <strong>Rifat</strong></span>
+    <span class="rifat-sep">·</span>
+    <span>Revision data stays in this browser</span>
+    <span class="rifat-sep">·</span>
+    <span>No accounts, no tracking</span>
+  </div>
+</footer>
+</body>
+</html>
