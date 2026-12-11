@@ -1,7 +1,6 @@
-link:https://rifat440.github.io/htmlviewer/
-
-
 # HTML Viewer
+
+Live site: https://rifat440.github.io/htmlviewer/
 
 A minimal, dependency-free **HTML file viewer** — a single static page you can host for free on **GitHub Pages**.
 
@@ -22,13 +21,11 @@ Open local `.html` files via the file picker or drag & drop, browse bundled exam
 
 ```
 ├── .github/workflows/
-│   └── update-manifest.yml   # auto-syncs manifest.json when examples/ changes
+│   ├── static.yml            # deploys the site to GitHub Pages
+│   └── update-manifest.yml   # auto-syncs manifest.json when content folders change
 ├── index.html          # the viewer (everything is in here)
-├── manifest.json       # list of bundled example pages
-├── examples/
-│   ├── welcome.html
-│   ├── interactive-demo.html
-│   └── css-animations.html
+├── manifest.json       # list of bundled pages
+├── examples/  books/  pdf/  others/   # content folders
 └── README.md
 ```
 

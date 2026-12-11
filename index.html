@@ -568,7 +568,7 @@
   /* ---------------- Passcode lock ---------------- */
   var AUTH = {
     enabled: true,
-    // SHA-256 of the passcode. Current passcode: 000000
+    // SHA-256 of the passcode (see README to generate a new one).
     // This client-side gate is for convenience, not strong security.
     hash: '91b4d142823f7d20c5f08df69122de43f35f057a988d9619f6d3138485c9a203',
     rememberDays: 30,
@@ -1003,8 +1003,17 @@
           })).then(function(groups){ return [].concat.apply([], groups); });
         });
     }
-    return Promise.all(['examples','books','pdf','others'].map(scanFolder))
-      .then(function(groups){ return [].concat.apply([], groups); })
+    var missing = 0, folders = ['examples','books','pdf','others'];
+    return Promise.all(folders.map(function(folder){
+        return scanFolder(folder).catch(function(e){
+          if (e && e.message === 'notfound'){ missing++; return []; }
+          throw e;
+        });
+      }))
+      .then(function(groups){
+        if (missing === folders.length) throw new Error('notfound');
+        return [].concat.apply([], groups);
+      })
       .then(function(entries){
         var added = 0;
         entries.forEach(function(entry){
