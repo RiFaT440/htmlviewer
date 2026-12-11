@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML Viewer · Bento Grid Edition</title>
+<meta name="description" content="A modular Bento Grid HTML file viewer. Open local .html files or browse bundled examples. Ready for GitHub Pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7' rx='1.5'/><rect x='14' y='3' width='7' height='7' rx='1.5'/><rect x='14' y='14' width='7' height='7' rx='1.5'/><rect x='3' y='14' width='7' height='7' rx='1.5'/></svg>">
+<style>
+  /* ---------- Bento Grid Design Tokens ---------- */
+  :root {
+    --canvas: #f2f4f7;
+    --tile: #ffffff;
+    --tile-subtle: #f8fafc;
+    --tile-muted: #f1f5f9;
+    --ink: #0f172a;
+    --ink-secondary: #475569;
+    --ink-muted: #94a3b8;
+    --border: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.14);
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --emerald: #059669;
+    --emerald-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --gap: 14px;
+    --radius-xl: 22px;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 9px;
+    --shadow-tile: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px -4px rgba(15, 23, 42, 0.04);
+    --shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 12px 28px -6px rgba(15, 23, 42, 0.08);
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--canvas);
+    background-image: radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--ink);
+    font-size: 13.5px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  /* Custom Subtle Scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(15, 23, 42, 0.14);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(15, 23, 42, 0.25);
+  }
+
+  /* ---------- Bento App Shell ---------- */
+  .bento-app {
+    height: 100vh;
+    padding: var(--gap);
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--gap);
+    max-width: 1920px;
+    margin: 0 auto;
+  }
+
+  /* ---------- Top Bento Header Tile ---------- */
+  .topbar {
+    background: var(--tile);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-tile);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    z-index: 20;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    flex: none;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+  }
+
+  .brand-text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand h1 {
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+
+  .brand .tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(37, 99, 235, 0.15);
+    border-radius: 99px;
+    padding: 2px 10px;
+    white-space: nowrap;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+
+  /* ---------- Bento Pill & Tile Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--tile);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--tile-subtle);
+    border-color: rgba(15, 23, 42, 0.24);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .btn.primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+  }
+
+  .btn.primary:hover:not(:disabled) {
+    background: #1e293b;
+    border-color: #1e293b;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+  }
+
+  .btn.ghost {
+    height: 28px;
+    padding: 0 9px;
+    font-size: 12px;
+    border-color: transparent;
+    background: var(--tile-muted);
+    color: var(--ink-secondary);
+    border-radius: var(--radius-sm);
+  }
+
+  .btn.ghost:hover:not(:disabled) {
+    background: #e2e8f0;
+    color: var(--ink);
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn.icon-only {
+    width: 36px;
+    padding: 0;
+  }
+
+  .btn svg {
+    flex: none;
+  }
+
+  /* ---------- Main Bento Grid Workspace ---------- */
+  .layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: var(--gap);
+    min-height: 0;
+    transition: grid-template-columns 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body.sidebar-collapsed .layout {
+    grid-template-columns: 0px 1fr;
+    gap: 0px;
+  }
+
+  body.sidebar-collapsed .sidebar {
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  body.sidebar-collapsed .viewer {
+    margin-left: 0;
+  }
+
+  /* ---------- Left Sidebar Bento Stack ---------- */
+  .sidebar {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--gap);
+    min-height: 0;
+    transition: opacity 0.18s ease;
+  }
+
+  .bento-card {
+    background: var(--tile);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-tile);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex: none;
+  }
+
+  .card-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-kicker {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-secondary);
+  }
+
+  .count-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 99px;
+    background: var(--tile-muted);
+    color: var(--ink-secondary);
+  }
+
+  .library-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .folder-refresh-btn {
+    width: 28px;
+    padding: 0;
+  }
+
+  /* ---------- Bento 2x2 Folder Mini-Tiles ---------- */
+  .folder-groups {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    overflow-y: auto;
+    max-height: 310px;
+    padding-right: 2px;
+  }
+
+  .folder-group {
+    grid-column: span 1;
+    background: var(--tile-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all 0.16s ease;
+  }
+
+  .folder-group.is-open {
+    grid-column: 1 / -1;
+    background: var(--tile);
+    border-color: var(--border-strong);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+
+  .folder-toggle {
+    width: 100%;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+    transition: background 0.14s ease;
+  }
+
+  .folder-group.is-open .folder-toggle {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .folder-toggle:hover {
+    background: var(--tile-muted);
+  }
+
+  .folder-top-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .folder-group.is-open .folder-top-row {
+    width: auto;
+    gap: 8px;
+  }
+
+  .folder-badge-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  .folder-group[data-folder="examples"] .folder-badge-icon { background: var(--accent-soft); color: var(--accent); }
+  .folder-group[data-folder="books"] .folder-badge-icon { background: var(--amber-soft); color: var(--amber); }
+  .folder-group[data-folder="pdf"] .folder-badge-icon { background: var(--rose-soft); color: var(--rose); }
+  .folder-group[data-folder="others"] .folder-badge-icon { background: var(--purple-soft); color: var(--purple); }
+
+  .folder-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .folder-group.is-open .folder-meta {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .folder-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .folder-sub {
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .folder-caret {
+    font-size: 10px;
+    color: var(--ink-muted);
+    transition: transform 0.18s ease;
+  }
+
+  .folder-toggle[aria-expanded="true"] .folder-caret {
+    transform: rotate(180deg);
+    color: var(--ink);
+  }
+
+  .folder-content {
+    padding: 6px;
+  }
+
+  .folder-content ul {
+    display: grid;
+    gap: 3px;
+  }
+
+  .folder-empty {
+    padding: 8px 10px;
+    color: var(--ink-muted);
+    font-size: 12px;
+  }
+
+  #exampleSection[hidden] {
+    display: none !important;
+  }
+
+  /* ---------- Local Files Bento Card ---------- */
+  .local-card {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .local-scroll {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+    padding-right: 2px;
+  }
+
+  .file-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: var(--radius-md);
+    text-align: left;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.12s ease;
+    position: relative;
+  }
+
+  .file-item:hover {
+    background: var(--tile-muted);
+  }
+
+  .file-item.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .file-item .ficon {
+    flex: none;
+    color: var(--ink-muted);
+  }
+
+  .file-item.active .ficon {
+    color: var(--accent);
+  }
+
+  .file-item .fname {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .file-item .fsize {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--ink-muted);
+    flex: none;
+  }
+
+  .file-item.active .fsize {
+    color: var(--accent);
+  }
+
+  .file-item .del {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    display: none;
+    place-items: center;
+    color: var(--ink-secondary);
+  }
+
+  .file-item:hover .del {
+    display: grid;
+  }
+
+  .file-item .del:hover {
+    background: var(--rose-soft);
+    color: var(--rose);
+  }
+
+  .file-item:hover .fsize:has(+ .del) {
+    display: none;
+  }
+
+  .empty-list {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    padding: 6px 4px;
+  }
+
+  .bento-drop-hint {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: var(--radius-lg);
+    background: var(--tile-subtle);
+    border: 1.5px dashed var(--border-strong);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+    flex: none;
+  }
+
+  .bento-drop-hint strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Reopen Sidebar Pill */
+  .sidebar-reopen {
+    position: fixed;
+    z-index: 35;
+    left: var(--gap);
+    top: 84px;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tile);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-hover);
+    color: var(--ink);
+    transition: transform 0.15s ease;
+  }
+
+  .sidebar-reopen:hover {
+    transform: translateX(2px);
+    background: var(--tile-subtle);
+  }
+
+  .sidebar-reopen[hidden] {
+    display: none !important;
+  }
+
+  /* ---------- Right Bento Stage Column ---------- */
+  .viewer {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--gap);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* Top Stage Toolbar Tile */
+  .toolbar {
+    background: var(--tile);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-tile);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .file-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .file-title-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--tile-muted);
+    color: var(--ink-secondary);
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  .file-title .name {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 99px;
+    flex: none;
+    background: var(--tile-muted);
+    color: var(--ink-secondary);
+  }
+
+  .badge.local {
+    background: var(--emerald-soft);
+    color: var(--emerald);
+  }
+
+  .badge.example {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+
+  /* Segmented Control Pill */
+  .seg {
+    display: flex;
+    background: var(--tile-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .seg button {
+    height: 28px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.14s ease;
+  }
+
+  .seg button:hover:not(:disabled) {
+    color: var(--ink);
+  }
+
+  .seg button.on {
+    background: var(--tile);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  }
+
+  .seg button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Hero Preview Canvas Tile */
+  .stage {
+    position: relative;
+    min-height: 0;
+    background: var(--tile);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-tile);
+    overflow: hidden;
+  }
+
+  #preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #ffffff;
+    display: block;
+  }
+
+  .source {
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    background: #0f172a;
+    padding: 22px 26px;
+    font-size: 13px;
+    line-height: 1.65;
+    font-family: var(--font-mono);
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #e2e8f0;
+  }
+
+  /* Clean Syntax Highlighting */
+  .tok-tag { color: #38bdf8; font-weight: 500; }
+  .tok-attr { color: #a78bfa; }
+  .tok-str { color: #34d399; }
+  .tok-com { color: #64748b; font-style: italic; }
+
+  /* Bento Empty State */
+  .empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.04) 0%, transparent 45%),
+      radial-gradient(circle at 80% 80%, rgba(124, 58, 237, 0.04) 0%, transparent 45%),
+      var(--tile);
+  }
+
+  .empty-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 480px;
+    width: 100%;
+  }
+
+  .empty-hero {
+    grid-column: 1 / -1;
+    background: var(--tile-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 28px 26px;
+    text-align: center;
+  }
+
+  .empty-hero .big-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 14px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+  }
+
+  .empty-hero h3 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+
+  .empty-hero p {
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+
+  .empty-hero .row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .empty-sub-tile {
+    background: var(--tile-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+  }
+
+  .empty-sub-tile .mini-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--tile);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    flex: none;
+  }
+
+  .kbd {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--tile);
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 1px 6px;
+    color: var(--ink);
+  }
+
+  /* Bottom Bento Telemetry Row */
+  .status-bento {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--gap);
+  }
+
+  .status-tile {
+    background: var(--tile);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-tile);
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    min-width: 0;
+  }
+
+  .status-tile span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 0 3px var(--emerald-soft);
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  /* ---------- Drop Overlay ---------- */
+  .drop-overlay {
+    position: fixed;
+    inset: var(--gap);
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(242, 244, 247, 0.82);
+    backdrop-filter: blur(8px);
+    border: 2px dashed var(--accent);
+    border-radius: var(--radius-xl);
+  }
+
+  .drop-overlay.show {
+    display: flex;
+  }
+
+  .drop-overlay .drop-msg {
+    background: var(--tile);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-xl);
+    padding: 24px 36px;
+    box-shadow: var(--shadow-hover);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* ---------- Floating Pill Toast ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%);
+    z-index: 60;
+    background: var(--ink);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 18px;
+    border-radius: 99px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+    max-width: 85vw;
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-4px);
+  }
+
+  /* ---------- Bento Lock Screen ---------- */
+  .lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: var(--canvas);
+    background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  body.locked .lock-screen {
+    display: flex;
+  }
+
+  body.locked .bento-app {
+    display: none;
+  }
+
+  .lock-bento-wrap {
+    width: 100%;
+    max-width: 400px;
+    display: grid;
+    gap: var(--gap);
+  }
+
+  .lock-card {
+    background: var(--tile);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 36px 32px 28px;
+    text-align: center;
+    box-shadow: var(--shadow-hover);
+  }
+
+  .lock-card.shake {
+    animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  }
+
+  @keyframes shake {
+    10%, 90% { transform: translateX(-2px); }
+    20%, 80% { transform: translateX(4px); }
+    30%, 50%, 70% { transform: translateX(-6px); }
+    40%, 60% { transform: translateX(6px); }
+  }
+
+  .lock-icon {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 16px;
+    border-radius: 15px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+  }
+
+  .lock-card h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .lock-sub {
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+    margin: 6px 0 22px;
+    line-height: 1.5;
+  }
+
+  .pass-wrap {
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .pass-wrap input {
+    width: 100%;
+    height: 44px;
+    padding: 0 44px 0 14px;
+    font: inherit;
+    font-size: 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--tile-subtle);
+    color: var(--ink);
+    outline: none;
+    transition: all 0.15s ease;
+  }
+
+  .pass-wrap input:focus {
+    border-color: var(--accent);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+
+  .pass-wrap .eye {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    color: var(--ink-muted);
+  }
+
+  .pass-wrap .eye:hover {
+    background: var(--tile-muted);
+    color: var(--ink);
+  }
+
+  .remember {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    margin: 4px 0 16px;
+    cursor: pointer;
+  }
+
+  .remember input {
+    accent-color: var(--accent);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+  }
+
+  .lock-error {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--rose);
+    background: var(--rose-soft);
+    border: 1px solid rgba(225, 29, 72, 0.15);
+    border-radius: var(--radius-md);
+    padding: 8px 12px;
+    margin-bottom: 14px;
+  }
+
+  .btn.big {
+    width: 100%;
+    height: 42px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .lock-foot-tile {
+    background: var(--tile);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 10px 14px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Responsive Mobile Bento ---------- */
+  @media (max-width: 820px) {
+    body {
+      overflow: auto;
+    }
+    .bento-app {
+      height: auto;
+      min-height: 100vh;
+      padding: 10px;
+      gap: 10px;
+    }
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .sidebar {
+      grid-template-rows: auto auto;
+      gap: 10px;
+    }
+    .folder-groups {
+      max-height: none;
+    }
+    .viewer {
+      min-height: 70vh;
+    }
+    .brand .tag {
+      display: none;
+    }
+    .btn .label {
+      display: none;
+    }
+    .btn {
+      padding: 0 10px;
+    }
+    .toolbar {
+      flex-wrap: wrap;
+    }
+    .empty-bento-grid {
+      grid-template-columns: 1fr;
+    }
+    .status-bento {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- Bento Lock Screen -->
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-bento-wrap">
+    <div class="lock-card" id="lockCard">
+      <div class="lock-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h1>HTML Viewer</h1>
+      <p class="lock-sub">This workspace is protected. Enter your passcode to continue.</p>
+      <form id="unlockForm" autocomplete="off">
+        <div class="pass-wrap">
+          <input type="password" id="passInput" placeholder="Enter passcode" autocomplete="off" aria-label="Passcode">
+          <button type="button" class="eye" id="togglePass" aria-label="Show passcode" title="Show / hide passcode">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <label class="remember"><input type="checkbox" id="rememberPass" checked> Keep unlocked on this device (30 days)</label>
+        <div class="lock-error" id="lockError" hidden></div>
+        <button class="btn primary big" id="unlockBtn" type="submit">Unlock Workspace</button>
+      </form>
+    </div>
+    <div class="lock-foot-tile">Client-side lock · See README to customize passcode</div>
+  </div>
+</div>
+
+<!-- Main Bento Workspace -->
+<div class="bento-app">
+  <!-- Top Header Tile -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1>HTML Viewer</h1>
+        <span class="tag">Bento Workspace</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn" id="newFileBtn" title="Create a blank HTML file">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span class="label">New file</span>
+      </button>
+      <button class="btn primary" id="openBtn" title="Open .html files from your computer">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span class="label">Open files…</span>
+      </button>
+      <button class="btn" id="lockBtn" title="Lock the viewer">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span class="label">Lock</span>
+      </button>
+      <input type="file" id="fileInput" hidden multiple accept=".html,.htm,text/html">
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Left Sidebar Bento Column -->
+    <aside class="sidebar" id="sidebar">
+      <!-- Tile 1: Library Bento Grid -->
+      <section class="bento-card" id="exampleSection" hidden>
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-kicker">Library</span>
+            <span class="count-pill" id="libraryCount">0</span>
+          </div>
+          <div class="library-actions">
+            <button type="button" class="btn ghost" id="toggleFoldersBtn" aria-controls="sidebar" aria-expanded="true">Hide</button>
+            <button type="button" class="btn ghost folder-refresh-btn" id="refreshExamplesBtn" title="Re-scan content folders" aria-label="Refresh folders">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="exampleGroups" class="folder-groups"></div>
+      </section>
+
+      <!-- Tile 2: Local Files Bento Card -->
+      <section class="bento-card local-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-kicker">Your Files</span>
+            <span class="count-pill" id="localCount">0</span>
+          </div>
+          <button class="btn ghost" id="clearAllBtn" hidden>Clear</button>
+        </div>
+        <div class="local-scroll">
+          <ul id="localList"></ul>
+          <p class="empty-list" id="localEmpty">No local files added yet.</p>
+        </div>
+        <div class="bento-drop-hint">
+          Drop <strong>.html</strong> files anywhere on this grid, or click <strong>Open files…</strong>. Files stay private in your browser.
+        </div>
+      </section>
+    </aside>
+
+    <button type="button" class="sidebar-reopen" id="showFoldersBtn" aria-label="Show sidebar" title="Show sidebar" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <!-- Right Stage Bento Column -->
+    <main class="viewer">
+      <!-- Stage Toolbar Tile -->
+      <div class="toolbar">
+        <div class="file-title">
+          <div class="file-title-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <span class="name" id="fileName">No file selected</span>
+          <span class="badge" id="fileBadge" hidden></span>
+        </div>
+        <div class="toolbar-actions">
+          <div class="seg" role="group" aria-label="View mode">
+            <button id="viewRenderBtn" class="on" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              Preview
+            </button>
+            <button id="viewSourceBtn" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              Source
+            </button>
+          </div>
+          <button class="btn icon-only" id="reloadBtn" title="Reload preview" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+          <button class="btn icon-only" id="newTabBtn" title="Open preview in a new tab" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </button>
+          <button class="btn icon-only" id="downloadBtn" title="Download this file" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Preview Stage Tile -->
+      <div class="stage" id="stage">
+        <div class="empty" id="emptyState">
+          <div class="empty-bento-grid">
+            <div class="empty-hero">
+              <div class="big-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <h3>Open an HTML file to preview</h3>
+              <p>Drag &amp; drop a <span class="kbd">.html</span> file anywhere onto the workspace, click <em>Open files…</em>, or choose an item from the Library.</p>
+              <div class="row">
+                <button class="btn primary" id="emptyOpenBtn">Open files…</button>
+                <button class="btn" id="emptyNewBtn">New blank file</button>
+              </div>
+            </div>
+            <div class="empty-sub-tile">
+              <div class="mini-dot">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <span>Isolated sandbox iframe</span>
+            </div>
+            <div class="empty-sub-tile">
+              <div class="mini-dot">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <span>Instant source inspector</span>
+            </div>
+          </div>
+        </div>
+        <iframe id="preview" title="Rendered HTML preview" sandbox="allow-scripts allow-modals allow-forms allow-popups allow-pointer-lock" hidden></iframe>
+        <pre class="source" id="sourceView" hidden><code id="sourceCode"></code></pre>
+      </div>
+
+      <!-- Bottom Telemetry Bento Row -->
+      <footer class="status-bento">
+        <div class="status-tile">
+          <span id="statusLeft"><span class="dot"></span>Ready</span>
+        </div>
+        <div class="status-tile">
+          <span id="statusRight">Sandboxed environment</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<div class="drop-overlay" id="dropOverlay">
+  <div class="drop-msg">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    Drop .html files to open
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------------- State ---------------- */
+  var LS_KEY = 'htmlviewer.files.v1';
+  var MAX_FILE_BYTES = 5 * 1024 * 1024;
+  var MAX_TOTAL_CHARS = 4 * 1024 * 1024;
+
+  var state = {
+    files: [],
+    currentId: null,
+    view: 'render',
+    objectUrl: null
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var preview = $('preview'), sourceView = $('sourceView'), sourceCode = $('sourceCode');
+  var emptyState = $('emptyState');
+  var fileNameEl = $('fileName'), fileBadge = $('fileBadge');
+  var exampleGroups = $('exampleGroups'), localList = $('localList'), localEmpty = $('localEmpty');
+  var folderOpen = {};
+  var dropOverlay = $('dropOverlay'), toastEl = $('toast');
+  var statusLeft = $('statusLeft'), statusRight = $('statusRight');
+  var clearAllBtn = $('clearAllBtn');
+
+  function uid(){ return 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+  function current(){ for (var i=0;i<state.files.length;i++) if (state.files[i].id===state.currentId) return state.files[i]; return null; }
+  function byId(id){ for (var i=0;i<state.files.length;i++) if (state.files[i].id===id) return state.files[i]; return null; }
+
+  function formatSize(n){
+    if (n < 1024) return n + ' B';
+    if (n < 1024*1024) return (n/1024).toFixed(n < 10240 ? 1 : 0) + ' KB';
+    return (n/(1024*1024)).toFixed(1) + ' MB';
+  }
+  function bytes(text){ return new Blob([text]).size; }
+
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------------- Passcode lock ---------------- */
+  var AUTH = {
+    enabled: true,
+    hash: '91b4d142823f7d20c5f08df69122de43f35f057a988d9619f6d3138485c9a203',
+    rememberDays: 30,
+    KEY: 'htmlviewer.unlocked.v1'
+  };
+  var unlocked = !AUTH.enabled;
+  var failCount = 0, throttleUntil = 0;
+
+  function sha256hex(str){
+    if (!(window.crypto && window.crypto.subtle && window.crypto.subtle.digest)){
+      return Promise.reject(new Error('insecure-context'));
+    }
+    return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf), function(b){
+        return ('00' + b.toString(16)).slice(-2);
+      }).join('');
+    });
+  }
+
+  function sessionValid(){
+    if (!AUTH.enabled) return true;
+    try {
+      if (sessionStorage.getItem(AUTH.KEY) === '1') return true;
+    } catch(e){}
+    try {
+      var raw = localStorage.getItem(AUTH.KEY);
+      if (!raw) return false;
+      var d = JSON.parse(raw);
+      return !!(d && d.t && (Date.now() - d.t) < AUTH.rememberDays * 864e5);
+    } catch(e){ return false; }
+  }
+
+  function applyLockState(){
+    document.body.classList.toggle('locked', !unlocked);
+    if (!unlocked){
+      setTimeout(function(){ var p = $('passInput'); if (p) p.focus(); }, 60);
+    }
+  }
+
+  function unlock(remember){
+    unlocked = true;
+    failCount = 0;
+    try { sessionStorage.setItem(AUTH.KEY, '1'); } catch(e){}
+    try {
+      if (remember) localStorage.setItem(AUTH.KEY, JSON.stringify({t: Date.now()}));
+      else localStorage.removeItem(AUTH.KEY);
+    } catch(e){}
+    var p = $('passInput'); if (p) p.value = '';
+    applyLockState();
+    toast('Unlocked — welcome back');
+  }
+
+  function lock(){
+    unlocked = false;
+    try { sessionStorage.removeItem(AUTH.KEY); localStorage.removeItem(AUTH.KEY); } catch(e){}
+    var p = $('passInput'); if (p) p.value = '';
+    $('lockError').hidden = true;
+    applyLockState();
+  }
+
+  function gate(){
+    if (unlocked) return true;
+    toast('Enter the passcode first');
+    return false;
+  }
+
+  /* ---------------- Persistence (local files) ---------------- */
+  function loadStored(){
+    try { return JSON.parse(localStorage.getItem(LS_KEY)) || []; }
+    catch(e){ return []; }
+  }
+  function saveStored(){
+    var locals = state.files.filter(function(f){ return f.source === 'local'; });
+    var total = locals.reduce(function(s,f){ return s + f.text.length; }, 0);
+    if (total > MAX_TOTAL_CHARS) return;
+    try { localStorage.setItem(LS_KEY, JSON.stringify(locals)); }
+    catch(e){}
+  }
+
+  /* ---------------- Rendering the lists ---------------- */
+  var ICON_FILE = '<svg class="ficon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+  var ICON_TRASH = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
+
+  var FOLDER_ICONS = {
+    examples: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+    books: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    pdf: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+    others: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>'
+  };
+
+  function itemHtml(f, withDelete, displayName){
+    var active = f.id === state.currentId ? ' active' : '';
+    var size = f.text ? '<span class="fsize">' + formatSize(bytes(f.text)) + '</span>' : '';
+    var del = withDelete ? '<span class="del" role="button" data-del="' + f.id + '" title="Remove" aria-label="Remove ' + escapeAttr(f.name) + '">' + ICON_TRASH + '</span>' : '';
+    return '<li><button class="file-item' + active + '" data-id="' + f.id + '" title="' + escapeAttr(f.name) + '">' +
+      ICON_FILE + '<span class="fname">' + escapeHtml(displayName || f.name) + '</span>' + size + del + '</button></li>';
+  }
+
+  function renderLists(){
+    var examples = state.files.filter(function(f){ return f.source === 'example'; })
+      .sort(function(a,b){ return a.name.localeCompare(b.name); });
+    var locals = state.files.filter(function(f){ return f.source === 'local'; });
+    var grouped = {};
+    examples.forEach(function(f){
+      var path = f.path || f.name;
+      var parts = path.split('/');
+      var key = parts.length > 1 ? parts[0] : 'examples';
+      (grouped[key] || (grouped[key] = [])).push(f);
+    });
+    var keys = ['examples','books','pdf','others'];
+    Object.keys(grouped).forEach(function(k){ if(keys.indexOf(k) < 0) keys.push(k); });
+    var labels = {examples:'Examples',books:'Books',pdf:'PDF',others:'Others'};
+
+    exampleGroups.innerHTML = keys.map(function(key){
+      var files = grouped[key] || [];
+      var label = labels[key] || key.replace(/[-_]/g,' ').replace(/\b\w/g,function(ch){return ch.toUpperCase();});
+      var open = folderOpen[key] === true;
+      var icon = FOLDER_ICONS[key] || FOLDER_ICONS.others;
+      var countLabel = key === 'pdf' ? 'Soon' : (files.length + (files.length === 1 ? ' item' : ' items'));
+      var items = files.map(function(f){
+        var path = f.path || f.name;
+        var display = path.indexOf(key + '/') === 0 ? path.slice(key.length + 1) : f.name;
+        return itemHtml(f,false,display);
+      }).join('');
+      var empty = files.length ? '' : '<p class="folder-empty">' +
+        (key === 'pdf' ? 'PDF preview is not supported yet.' : 'No HTML files yet.') + '</p>';
+      return '<div class="folder-group' + (open ? ' is-open' : '') + '" data-folder="' + escapeAttr(key) + '">' +
+        '<button type="button" class="folder-toggle" data-folder-toggle="' + escapeAttr(key) + '" aria-expanded="' + open + '">' +
+          '<div class="folder-top-row">' +
+            '<span class="folder-badge-icon">' + icon + '</span>' +
+            (open ? '' : '<span class="folder-caret" aria-hidden="true">▼</span>') +
+          '</div>' +
+          '<div class="folder-meta">' +
+            '<span class="folder-title">' + escapeHtml(label) + '</span>' +
+            '<span class="folder-sub">' + escapeHtml(countLabel) + '</span>' +
+          '</div>' +
+          (open ? '<span class="folder-caret" aria-hidden="true">▼</span>' : '') +
+        '</button>' +
+        '<div class="folder-content"' + (open ? '' : ' hidden') + '><ul>' + items + '</ul>' + empty + '</div>' +
+      '</div>';
+    }).join('');
+
+    localList.innerHTML = locals.map(function(f){ return itemHtml(f,true); }).join('');
+
+    $('exampleSection').hidden = false;
+    $('libraryCount').textContent = examples.length;
+    $('localCount').textContent = locals.length;
+    localEmpty.hidden = locals.length > 0;
+    clearAllBtn.hidden = locals.length === 0;
+  }
+
+  function countExamples(){
+    return state.files.filter(function(f){ return f.source === 'example'; }).length;
+  }
+
+  function renderChrome(){
+    var f = current();
+    var has = !!f;
+    ['reloadBtn','newTabBtn','downloadBtn'].forEach(function(id){ $(id).disabled = !has; });
+    $('viewRenderBtn').disabled = !has;
+    $('viewSourceBtn').disabled = !has;
+
+    if (!has){
+      fileNameEl.textContent = 'No file selected';
+      fileBadge.hidden = true;
+      emptyState.hidden = false;
+      preview.hidden = true;
+      sourceView.hidden = true;
+      statusLeft.innerHTML = '<span class="dot"></span>Ready';
+      statusRight.textContent = 'Sandboxed environment';
+      return;
+    }
+    fileNameEl.textContent = f.name;
+    fileBadge.hidden = false;
+    fileBadge.textContent = f.source === 'local' ? 'Local' : 'Example';
+    fileBadge.className = 'badge ' + f.source;
+    emptyState.hidden = true;
+
+    var isRender = state.view === 'render';
+    $('viewRenderBtn').classList.toggle('on', isRender);
+    $('viewSourceBtn').classList.toggle('on', !isRender);
+    preview.hidden = !isRender;
+    sourceView.hidden = isRender;
+    emptyState.hidden = true;
+
+    statusLeft.innerHTML = '<span class="dot"></span>' + escapeHtml(f.name) + ' · ' + formatSize(bytes(f.text));
+    statusRight.textContent = isRender ? 'Sandboxed preview' : 'Source · Read-only';
+  }
+
+  function render(){ renderLists(); renderChrome(); }
+
+  /* ---------------- Viewing ---------------- */
+  function revokeUrl(){
+    if (state.objectUrl){ URL.revokeObjectURL(state.objectUrl); state.objectUrl = null; }
+  }
+
+  function makeUrl(text){
+    return URL.createObjectURL(new Blob([text], {type: 'text/html;charset=utf-8'}));
+  }
+
+  function showFile(id, opts){
+    var f = byId(id);
+    if (!f) return;
+    if (opts && opts.view) state.view = opts.view;
+    state.currentId = id;
+
+    if (f.source === 'example' && f.text == null){
+      fetch(f.path)
+        .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        .then(function(t){
+          f.text = t;
+          paint(f);
+        })
+        .catch(function(){
+          toast('Could not load example: ' + f.name);
+          state.currentId = null;
+          render();
+        });
+      renderLists();
+      statusLeft.innerHTML = '<span class="dot"></span>Loading ' + escapeHtml(f.name) + '…';
+      return;
+    }
+    paint(f);
+  }
+
+  function paint(f){
+    revokeUrl();
+    if (state.view === 'render'){
+      state.objectUrl = makeUrl(f.text);
+      preview.src = state.objectUrl;
+    } else {
+      sourceCode.innerHTML = highlight(f.text);
+    }
+    render();
+  }
+
+  function setView(v){
+    var f = current();
+    if (!f || state.view === v) return;
+    state.view = v;
+    if (v === 'render'){
+      revokeUrl();
+      state.objectUrl = makeUrl(f.text);
+      preview.src = state.objectUrl;
+    } else {
+      sourceCode.innerHTML = highlight(f.text);
+    }
+    render();
+  }
+
+  function reload(){
+    var f = current();
+    if (!f || state.view !== 'render') return;
+    revokeUrl();
+    state.objectUrl = makeUrl(f.text);
+    preview.src = state.objectUrl;
+    toast('Preview reloaded');
+  }
+
+  function openInNewTab(){
+    var f = current();
+    if (!f) return;
+    var url = makeUrl(f.text);
+    window.open(url, '_blank', 'noopener');
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+  }
+
+  function download(){
+    var f = current();
+    if (!f) return;
+    var url = makeUrl(f.text);
+    var a = document.createElement('a');
+    a.href = url; a.download = f.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 10000);
+    toast('Downloading ' + f.name);
+  }
+
+  /* ---------------- Adding files ---------------- */
+  function addLocalFiles(fileList){
+    if (!gate()) return;
+    var files = Array.prototype.slice.call(fileList);
+    if (!files.length) return;
+    var added = 0, rejected = 0, firstId = null, done = 0;
+
+    function finish(){
+      if (done !== files.length) return;
+      if (added){
+        showFile(firstId);
+        toast(added + ' file' + (added>1?'s':'') + ' opened' + (rejected ? ', ' + rejected + ' skipped' : ''));
+      } else {
+        toast('Only .html files up to 5 MB are supported');
+      }
+    }
+
+    files.forEach(function(file){
+      var isHtml = /\.html?$/i.test(file.name) || file.type === 'text/html';
+      if (!isHtml || file.size > MAX_FILE_BYTES){ rejected++; done++; finish(); return; }
+
+      var reader = new FileReader();
+      reader.onload = function(){
+        var text = String(reader.result);
+        var existing = null;
+        for (var i=0;i<state.files.length;i++){
+          if (state.files[i].source==='local' && state.files[i].name===file.name){ existing = state.files[i]; break; }
+        }
+        var f;
+        if (existing){
+          existing.text = text;
+          f = existing;
+        } else {
+          f = { id: uid(), name: file.name, text: text, source: 'local' };
+          state.files.push(f);
+        }
+        if (!firstId) firstId = f.id;
+        added++; done++;
+        saveStored();
+        finish();
+      };
+      reader.onerror = function(){ rejected++; done++; toast('Could not read ' + file.name); finish(); };
+      reader.readAsText(file);
+    });
+  }
+
+  function newBlankFile(){
+    var n = 1, name;
+    do { name = 'untitled' + (n>1 ? '-'+n : '') + '.html'; n++; }
+    while (state.files.some(function(f){ return f.source==='local' && f.name===name; }));
+
+    var text = '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>' + name + '</title>\n  <style>\n    body { font-family: system-ui, sans-serif; padding: 2.5rem; color: #0f172a; background: #f8fafc; }\n    .card { max-width: 520px; background: #fff; padding: 2rem; border-radius: 16px; border: 1px solid #e2e8f0; }\n  </style>\n</head>\n<body>\n  <div class="card">\n    <h1>Hello Bento!</h1>\n    <p>Edit this file in your editor, then reopen it here.</p>\n  </div>\n</body>\n</html>\n';
+    var f = { id: uid(), name: name, text: text, source: 'local' };
+    state.files.push(f);
+    saveStored();
+    showFile(f.id);
+    toast('Created ' + name);
+  }
+
+  function removeFile(id){
+    var f = byId(id);
+    if (!f || f.source !== 'local') return;
+    state.files = state.files.filter(function(x){ return x.id !== id; });
+    if (state.currentId === id){
+      state.currentId = null;
+      revokeUrl();
+      preview.removeAttribute('src');
+    }
+    saveStored();
+    render();
+    toast('Removed ' + f.name);
+  }
+
+  function clearAll(){
+    state.files = state.files.filter(function(f){ return f.source !== 'local'; });
+    var c = current();
+    if (c && c.source === 'local'){
+      state.currentId = null; revokeUrl(); preview.removeAttribute('src');
+    }
+    saveStored();
+    render();
+    toast('Local files cleared');
+  }
+
+  /* ---------------- Source highlighting ---------------- */
+  function escapeHtml(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function escapeAttr(s){
+    return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function highlight(src){
+    var esc = escapeHtml(src);
+    return esc.replace(
+      /(&lt;!--[\s\S]*?--&gt;)|(&lt;\/?)([A-Za-z][\w:.-]*)|("[^"\n]*"|'[^'\n]*')|(\s+[A-Za-z][\w:-]*)(?==)/g,
+      function(m, comment, open, tag, str, attr){
+        if (comment) return '<span class="tok-com">' + comment + '</span>';
+        if (tag)     return open + '<span class="tok-tag">' + tag + '</span>';
+        if (str)     return '<span class="tok-str">' + str + '</span>';
+        if (attr)    return '<span class="tok-attr">' + attr + '</span>';
+        return m;
+      }
+    );
+  }
+
+  /* ---------------- Examples (manifest.json) ---------------- */
+  function loadExamples(){
+    return fetch('manifest.json', {cache:'no-cache'})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(data){
+        var list = (data && data.examples) || [];
+        list.forEach(function(ex){
+          if (!ex || !ex.name || !ex.path) return;
+          var dup = state.files.some(function(f){ return f.source === 'example' && f.name === ex.name; });
+          if (dup) return;
+          state.files.push({ id: uid(), name: ex.name, path: ex.path, text: null, source: 'example' });
+        });
+        render();
+      })
+      .catch(function(){});
+  }
+
+  /* ---------------- Live example discovery (GitHub API) ---------------- */
+  var SITE = { owner: '', repo: '' };
+
+  function detectRepo(){
+    if (SITE.owner && SITE.repo) return { owner: SITE.owner, repo: SITE.repo };
+    var host = location.hostname;
+    if (/\.github\.io$/.test(host)){
+      var owner = host.split('.')[0];
+      var seg = location.pathname.split('/').filter(Boolean);
+      return { owner: owner, repo: seg.length ? seg[0] : host };
+    }
+    return null;
+  }
+
+  function discoverExamples(verbose){
+    var repo = detectRepo();
+    if (!repo){
+      return Promise.resolve(verbose ?
+        { msg: 'Not on *.github.io — manifest.json is the source of truth' } : null);
+    }
+    var base = 'https://api.github.com/repos/' + encodeURIComponent(repo.owner) + '/' +
+               encodeURIComponent(repo.repo) + '/contents/';
+    function scanFolder(folder){
+      var url = base + folder.split('/').map(encodeURIComponent).join('/');
+      return fetch(url, { headers: { 'Accept': 'application/vnd.github+json' } })
+        .then(function(r){
+          if (r.status === 403 || r.status === 429) throw new Error('rate');
+          if (r.status === 404) throw new Error('notfound');
+          if (!r.ok) throw new Error('http');
+          return r.json();
+        })
+        .then(function(data){
+          if (!Array.isArray(data)) return [];
+          return Promise.all(data.map(function(entry){
+            if (!entry) return [];
+            if (entry.type === 'dir') return scanFolder(entry.path);
+            if (entry.type === 'file' && /\.html?$/i.test(entry.name || '')){
+              return [{ name: entry.path, path: entry.path }];
+            }
+            return [];
+          })).then(function(groups){ return [].concat.apply([], groups); });
+        });
+    }
+    var missing = 0, folders = ['examples','books','pdf','others'];
+    return Promise.all(folders.map(function(folder){
+        return scanFolder(folder).catch(function(e){
+          if (e && e.message === 'notfound'){ missing++; return []; }
+          throw e;
+        });
+      }))
+      .then(function(groups){
+        if (missing === folders.length) throw new Error('notfound');
+        return [].concat.apply([], groups);
+      })
+      .then(function(entries){
+        var added = 0;
+        entries.forEach(function(entry){
+          var dup = state.files.some(function(f){ return f.source === 'example' && f.path === entry.path; });
+          if (dup) return;
+          state.files.push({ id: uid(), name: entry.name, path: entry.path, text: null, source: 'example' });
+          added++;
+        });
+        if (added) render();
+        return verbose ? { msg: 'Live GitHub scan: ' + added + ' new' } : null;
+      })
+      .catch(function(e){
+        if (!verbose) return null;
+        if (e && e.message === 'rate')     return { msg: 'GitHub API rate-limited — wait ~1h' };
+        if (e && e.message === 'notfound') return { msg: 'Repo not found — set SITE in index.html' };
+        return { msg: 'GitHub API unreachable — using manifest.json' };
+      });
+  }
+
+  /* ---------------- Events ---------------- */
+  document.addEventListener('click', function(e){
+    var folderToggle = e.target.closest('[data-folder-toggle]');
+    if (folderToggle){
+      var folderKey = folderToggle.getAttribute('data-folder-toggle');
+      folderOpen[folderKey] = folderToggle.getAttribute('aria-expanded') !== 'true';
+      renderLists();
+      return;
+    }
+    var del = e.target.closest('[data-del]');
+    if (del){ e.stopPropagation(); removeFile(del.getAttribute('data-del')); return; }
+    var item = e.target.closest('.file-item');
+    if (item){ showFile(item.getAttribute('data-id')); }
+  });
+
+  $('openBtn').addEventListener('click', function(){ if (gate()) $('fileInput').click(); });
+  $('emptyOpenBtn').addEventListener('click', function(){ if (gate()) $('fileInput').click(); });
+  $('newFileBtn').addEventListener('click', function(){ if (gate()) newBlankFile(); });
+  $('emptyNewBtn').addEventListener('click', function(){ if (gate()) newBlankFile(); });
+  $('fileInput').addEventListener('change', function(e){ addLocalFiles(e.target.files); e.target.value = ''; });
+  $('viewRenderBtn').addEventListener('click', function(){ setView('render'); });
+  $('viewSourceBtn').addEventListener('click', function(){ setView('source'); });
+  $('reloadBtn').addEventListener('click', reload);
+  $('newTabBtn').addEventListener('click', openInNewTab);
+  $('downloadBtn').addEventListener('click', download);
+  clearAllBtn.addEventListener('click', clearAll);
+  $('lockBtn').addEventListener('click', lock);
+
+  $('toggleFoldersBtn').addEventListener('click', function(){
+    document.body.classList.add('sidebar-collapsed');
+    this.setAttribute('aria-expanded', 'false');
+    $('showFoldersBtn').hidden = false;
+  });
+  $('showFoldersBtn').addEventListener('click', function(){
+    document.body.classList.remove('sidebar-collapsed');
+    $('toggleFoldersBtn').setAttribute('aria-expanded', 'true');
+    this.hidden = true;
+  });
+
+  $('refreshExamplesBtn').addEventListener('click', function(){
+    var btn = this;
+    btn.disabled = true;
+    Promise.all([loadExamples(), discoverExamples(true)]).then(function(res){
+      btn.disabled = false;
+      var base = (res[1] && res[1].msg) ? res[1].msg : 'Scan complete';
+      var total = countExamples();
+      toast(base + ' · ' + total + ' item' + (total === 1 ? '' : 's') + ' listed');
+    }).catch(function(){ btn.disabled = false; });
+  });
+
+  // Lock screen
+  $('unlockForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (Date.now() < throttleUntil) return;
+    var pass = $('passInput').value;
+    if (!pass) return;
+    var btn = $('unlockBtn'), err = $('lockError');
+    btn.disabled = true; btn.textContent = 'Checking…';
+    sha256hex(pass).then(function(h){
+      if (h === AUTH.hash){
+        unlock($('rememberPass').checked);
+      } else {
+        failCount++;
+        $('passInput').value = '';
+        $('passInput').focus();
+        var card = $('lockCard');
+        card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+        err.hidden = false;
+        if (failCount >= 5){
+          throttleUntil = Date.now() + 10000;
+          var left = 10;
+          err.textContent = 'Too many attempts — wait ' + left + 's…';
+          var iv = setInterval(function(){
+            left--;
+            if (left <= 0){
+              clearInterval(iv); failCount = 0; err.hidden = true;
+            } else {
+              err.textContent = 'Too many attempts — wait ' + left + 's…';
+            }
+          }, 1000);
+        } else {
+          err.textContent = 'Incorrect passcode. Try again.';
+        }
+      }
+    }).catch(function(){
+      err.hidden = false;
+      err.textContent = 'Secure context required — serve over HTTPS.';
+    }).then(function(){
+      btn.disabled = false; btn.textContent = 'Unlock Workspace';
+    });
+  });
+  $('togglePass').addEventListener('click', function(){
+    var p = $('passInput');
+    var show = p.type === 'password';
+    p.type = show ? 'text' : 'password';
+    this.setAttribute('aria-label', show ? 'Hide passcode' : 'Show passcode');
+  });
+
+  // Drag & drop (only while unlocked)
+  var dragDepth = 0;
+  window.addEventListener('dragenter', function(e){
+    if (!unlocked) return;
+    if (!e.dataTransfer || Array.prototype.indexOf.call(e.dataTransfer.types||[], 'Files') === -1) return;
+    e.preventDefault(); dragDepth++; dropOverlay.classList.add('show');
+  });
+  window.addEventListener('dragover', function(e){ e.preventDefault(); });
+  window.addEventListener('dragleave', function(){
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (!dragDepth) dropOverlay.classList.remove('show');
+  });
+  window.addEventListener('drop', function(e){
+    e.preventDefault(); dragDepth = 0; dropOverlay.classList.remove('show');
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) addLocalFiles(e.dataTransfer.files);
+  });
+
+  window.addEventListener('beforeunload', revokeUrl);
+
+  /* ---------------- Boot ---------------- */
+  (function boot(){
+    var stored = loadStored();
+    stored.forEach(function(f){
+      if (f && f.name && typeof f.text === 'string'){
+        state.files.push({ id: uid(), name: f.name, text: f.text, source: 'local' });
+      }
+    });
+    render();
+    loadExamples();
+    discoverExamples();
+    unlocked = sessionValid();
+    applyLockState();
+  })();
+})();
+</script>
+</body>
+</html>

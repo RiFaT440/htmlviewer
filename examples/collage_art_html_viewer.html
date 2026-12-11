@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML Viewer · Collage Studio</title>
+<meta name="description" content="A tactile, mixed-media collage HTML file viewer. Open local .html files or browse bundled examples.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d94e34' stroke='%231e1b18' stroke-width='2'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><polyline points='14 2 14 8 20 8'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Collage Mixed-Media Palette */
+    --desk-bg: #e7dfd1;
+    --paper-cream: #fbf7ef;
+    --paper-newsprint: #f2ebe0;
+    --paper-kraft: #dfceb4;
+    --ink: #1f1c18;
+    --ink-muted: #5c5449;
+    --ink-faint: #877d6f;
+    --scrap-terracotta: #d95d39;
+    --scrap-terracotta-hover: #c24b28;
+    --scrap-mustard: #eab64d;
+    --scrap-sage: #8da68e;
+    --scrap-cobalt: #4b729f;
+    --scrap-blush: #ebafa3;
+    --tape-tint: rgba(247, 238, 198, 0.72);
+    --tape-border: rgba(190, 176, 130, 0.55);
+    --cut-shadow: 0 3px 0 rgba(31, 28, 24, 0.16), 0 8px 18px rgba(31, 28, 24, 0.09);
+    --cut-shadow-sm: 2px 3px 0 rgba(31, 28, 24, 0.18);
+    --border-ink: 1.5px solid #1f1c18;
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Courier Prime', ui-monospace, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    /* Tactile cutting-mat & archival paper grain desk background */
+    background-color: var(--desk-bg);
+    background-image:
+      radial-gradient(rgba(31, 28, 24, 0.08) 1px, transparent 0),
+      linear-gradient(to right, rgba(31, 28, 24, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(31, 28, 24, 0.04) 1px, transparent 1px);
+    background-size: 18px 18px, 36px 36px, 36px 36px;
+    overflow: hidden;
+  }
+
+  /* Subtle paper grain overlay across the entire workspace */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.28;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.35'/%3E%3C/svg%3E");
+  }
+
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+  ul { list-style: none; }
+  [hidden] { display: none !important; }
+
+  /* ---------- Washi Tape Decorative Utility ---------- */
+  .washi-tape {
+    position: absolute;
+    height: 18px;
+    background: var(--tape-tint);
+    border-left: 1px dashed var(--tape-border);
+    border-right: 1px dashed var(--tape-border);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    pointer-events: none;
+    z-index: 5;
+    backdrop-filter: blur(1px);
+  }
+
+  /* ---------- Top Header Bar (Magazine Masthead Strip) ---------- */
+  .topbar {
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 20px;
+    background: var(--paper-cream);
+    border-bottom: 2px solid var(--ink);
+    box-shadow: 0 4px 12px rgba(31, 28, 24, 0.08);
+    position: relative;
+    z-index: 25;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    position: relative;
+  }
+
+  /* Cut-out stamp emblem */
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--scrap-terracotta);
+    color: var(--paper-cream);
+    border: var(--border-ink);
+    border-radius: 3px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    transform: rotate(-3.5deg);
+    box-shadow: var(--cut-shadow-sm);
+    transition: transform 0.2s ease;
+  }
+  .brand:hover .brand-mark {
+    transform: rotate(0deg) scale(1.04);
+  }
+
+  /* Magazine cut-out title */
+  .brand h1 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  /* Pasted label tag */
+  .brand .tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    background: var(--scrap-mustard);
+    border: 1.5px solid var(--ink);
+    padding: 2px 9px;
+    transform: rotate(1.5deg);
+    box-shadow: 2px 2px 0 rgba(31, 28, 24, 0.2);
+    white-space: nowrap;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+  }
+
+  /* ---------- Collage Cut-Out Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 13px;
+    border: var(--border-ink);
+    border-radius: 2px;
+    background: var(--paper-cream);
+    box-shadow: var(--cut-shadow-sm);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    white-space: nowrap;
+    position: relative;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--paper-newsprint);
+    transform: translate(-1px, -2px) rotate(-0.6deg);
+    box-shadow: 3px 5px 0 rgba(31, 28, 24, 0.22);
+  }
+  .btn:active:not(:disabled) {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 rgba(31, 28, 24, 0.2);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .btn.primary {
+    background: var(--scrap-terracotta);
+    color: #fffdf9;
+    transform: rotate(0.7deg);
+  }
+  .btn.primary:hover:not(:disabled) {
+    background: var(--scrap-terracotta-hover);
+    transform: translate(-1px, -2px) rotate(0deg);
+  }
+
+  .btn.ghost {
+    border: 1px dashed var(--ink-faint);
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.45);
+    color: var(--ink-muted);
+  }
+  .btn.ghost:hover:not(:disabled) {
+    border-style: solid;
+    border-color: var(--ink);
+    background: var(--scrap-mustard);
+    color: var(--ink);
+    transform: translateY(-1px);
+  }
+  .btn svg { flex: none; }
+
+  /* ---------- Main Workspace Layout ---------- */
+  .layout {
+    display: flex;
+    height: calc(100vh - 62px);
+    padding: 12px;
+    gap: 14px;
+  }
+
+  /* ---------- Sidebar (Scrapbook Index Binder) ---------- */
+  .sidebar {
+    width: 280px;
+    flex: none;
+    background: var(--paper-newsprint);
+    border: var(--border-ink);
+    border-radius: 3px;
+    box-shadow: var(--cut-shadow);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 16px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: relative;
+    transition: width 0.22s ease, padding 0.22s ease, opacity 0.2s ease;
+    /* Subtle notebook ruled lines */
+    background-image: repeating-linear-gradient(
+      transparent,
+      transparent 27px,
+      rgba(75, 114, 159, 0.08) 28px
+    );
+  }
+
+  /* Decorative corner tape on sidebar */
+  .sidebar::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    width: 78px;
+    height: 16px;
+    background: var(--tape-tint);
+    border-left: 1px dashed var(--tape-border);
+    border-right: 1px dashed var(--tape-border);
+    pointer-events: none;
+  }
+
+  body.sidebar-collapsed .sidebar {
+    width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    border-width: 0;
+    opacity: 0;
+    margin-right: -14px;
+  }
+
+  .sidebar-reopen {
+    position: fixed;
+    z-index: 35;
+    left: 0;
+    top: 82px;
+    width: 34px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--scrap-mustard);
+    border: var(--border-ink);
+    border-left: 0;
+    border-radius: 0 4px 4px 0;
+    box-shadow: var(--cut-shadow-sm);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .sidebar-reopen:hover {
+    background: var(--scrap-blush);
+    transform: translateX(3px);
+  }
+  .sidebar-reopen[hidden] { display: none !important; }
+
+  .library-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px 8px;
+    border-bottom: 1.5px dashed var(--ink-faint);
+    margin-bottom: 10px;
+  }
+  .library-tools span {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    background: var(--paper-cream);
+    padding: 1px 6px;
+    border: 1px solid var(--ink);
+    transform: rotate(-1deg);
+  }
+  .library-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .folder-hide-btn {
+    height: 24px;
+    padding: 0 8px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .folder-refresh-btn {
+    width: 26px;
+    height: 24px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  /* Folder Accordion Tabs (Manila & Colored Index Cards) */
+  .folder-groups {
+    display: grid;
+    gap: 11px;
+  }
+  .folder-group { min-width: 0; }
+
+  .folder-toggle {
+    width: 100%;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 11px;
+    background: var(--paper-kraft);
+    border: var(--border-ink);
+    border-radius: 2px 8px 2px 2px;
+    box-shadow: var(--cut-shadow-sm);
+    text-align: left;
+    transition: transform 0.14s ease, background 0.14s ease;
+    position: relative;
+  }
+  /* Alternate scrap colors for folder tabs */
+  .folder-group:nth-child(1) .folder-toggle { background: #e8cfa6; transform: rotate(-0.6deg); }
+  .folder-group:nth-child(2) .folder-toggle { background: #c5d6c3; transform: rotate(0.5deg); }
+  .folder-group:nth-child(3) .folder-toggle { background: #ecc2b8; transform: rotate(-0.4deg); }
+  .folder-group:nth-child(4) .folder-toggle { background: #c3d4e6; transform: rotate(0.6deg); }
+
+  .folder-toggle:hover {
+    transform: translateY(-1px) rotate(0deg) !important;
+    filter: brightness(1.03);
+  }
+  .folder-title {
+    font-family: var(--font-display);
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .folder-caret {
+    font-size: 12px;
+    color: var(--ink);
+    transition: transform 0.18s ease;
+  }
+  .folder-toggle[aria-expanded="true"] .folder-caret {
+    transform: rotate(180deg);
+  }
+
+  .folder-content {
+    padding: 8px 2px 2px 10px;
+    border-left: 1.5px dashed var(--ink-faint);
+    margin-left: 8px;
+    margin-top: 4px;
+  }
+  .folder-content ul {
+    display: grid;
+    gap: 5px;
+  }
+  .folder-empty {
+    padding: 6px 4px 2px;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+  }
+
+  .side-sep {
+    height: 0;
+    border-top: 2px dashed var(--ink-faint);
+    margin: 2px 4px;
+  }
+
+  .side-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px 8px;
+  }
+  .side-head h2 {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    background: var(--scrap-blush);
+    padding: 1px 7px;
+    border: 1px solid var(--ink);
+    transform: rotate(0.8deg);
+  }
+
+  /* File Clipping Items */
+  .file-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    text-align: left;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.12s ease;
+    position: relative;
+    background: rgba(251, 247, 239, 0.55);
+  }
+  .file-item:hover {
+    background: var(--paper-cream);
+    border-color: var(--ink);
+    transform: translateX(2px);
+    box-shadow: 2px 2px 0 rgba(31, 28, 24, 0.14);
+  }
+  .file-item.active {
+    background: var(--scrap-mustard);
+    color: var(--ink);
+    border: var(--border-ink);
+    box-shadow: var(--cut-shadow-sm);
+    font-weight: 800;
+    transform: rotate(-0.5deg);
+  }
+  .file-item .ficon {
+    flex: none;
+    color: var(--ink-muted);
+  }
+  .file-item.active .ficon {
+    color: var(--ink);
+  }
+  .file-item .fname {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .file-item .fsize {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    flex: none;
+  }
+  .file-item .del {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 2px;
+    display: none;
+    place-items: center;
+    color: var(--ink);
+    border: 1px solid transparent;
+  }
+  .file-item:hover .del { display: grid; }
+  .file-item .del:hover {
+    background: var(--scrap-terracotta);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .file-item:hover .fsize:has(+ .del) { display: none; }
+
+  .empty-list {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+    padding: 4px 4px;
+  }
+  .hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    background: var(--paper-cream);
+    border: 1px dashed var(--ink-faint);
+    padding: 9px 10px;
+    border-radius: 2px;
+    line-height: 1.5;
+    transform: rotate(0.4deg);
+  }
+
+  /* ---------- Viewer Canvas Sheet ---------- */
+  .viewer {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper-cream);
+    border: var(--border-ink);
+    border-radius: 3px;
+    box-shadow: var(--cut-shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Top right washi tape on viewer canvas */
+  .viewer::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    right: 36px;
+    width: 84px;
+    height: 17px;
+    background: rgba(217, 93, 57, 0.28);
+    border-left: 1px dashed rgba(31, 28, 24, 0.25);
+    border-right: 1px dashed rgba(31, 28, 24, 0.25);
+    transform: rotate(2.5deg);
+    z-index: 15;
+    pointer-events: none;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 16px;
+    background: var(--paper-newsprint);
+    border-bottom: 1.5px solid var(--ink);
+    flex: none;
+  }
+  .file-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .file-title .name {
+    font-family: var(--font-display);
+    font-size: 15.5px;
+    font-weight: 800;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+
+  /* Rubber-stamp badges */
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border-radius: 2px;
+    flex: none;
+    border: 1.5px solid var(--ink);
+    transform: rotate(-1.5deg);
+  }
+  .badge.local {
+    background: var(--scrap-sage);
+    color: var(--ink);
+  }
+  .badge.example {
+    background: var(--scrap-cobalt);
+    color: #fffdf9;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+
+  /* Segmented Tab Cut-Outs */
+  .seg {
+    display: flex;
+    background: var(--paper-kraft);
+    border: var(--border-ink);
+    border-radius: 2px;
+    padding: 2px;
+    gap: 3px;
+  }
+  .seg button {
+    height: 27px;
+    padding: 0 11px;
+    border-radius: 1px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.12s ease;
+  }
+  .seg button:hover:not(:disabled) {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.45);
+  }
+  .seg button.on {
+    background: var(--scrap-mustard);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+  .seg button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* ---------- Stage & Polaroid/Artboard Empty State ---------- */
+  .stage {
+    flex: 1;
+    position: relative;
+    min-height: 0;
+    background: #fff;
+  }
+
+  #preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #fff;
+    display: block;
+  }
+
+  .source {
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    background: var(--paper-cream);
+    padding: 22px 26px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    font-family: var(--font-mono);
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--ink);
+  }
+  .tok-tag { color: #b83d1e; font-weight: 700; }
+  .tok-attr { color: #365c87; }
+  .tok-str { color: #3c6e47; }
+  .tok-com { color: #8a7f70; font-style: italic; }
+
+  /* Collage Artboard Empty State */
+  .empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: var(--paper-cream);
+    background-image:
+      radial-gradient(rgba(31, 28, 24, 0.12) 1px, transparent 0);
+    background-size: 16px 16px;
+    overflow: hidden;
+  }
+
+  /* Decorative geometric collage scraps floating behind the empty card */
+  .empty::before {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 220px;
+    background: var(--scrap-sage);
+    border: var(--border-ink);
+    transform: rotate(-6deg) translate(-35px, -18px);
+    box-shadow: var(--cut-shadow);
+    opacity: 0.75;
+  }
+  .empty::after {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 210px;
+    background: var(--scrap-blush);
+    border: var(--border-ink);
+    transform: rotate(5deg) translate(38px, 22px);
+    box-shadow: var(--cut-shadow);
+    opacity: 0.8;
+  }
+
+  .empty-card {
+    position: relative;
+    z-index: 2;
+    background: var(--paper-cream);
+    border: 2px solid var(--ink);
+    border-radius: 2px;
+    padding: 36px 40px 32px;
+    max-width: 440px;
+    text-align: center;
+    box-shadow: 6px 7px 0 rgba(31, 28, 24, 0.22);
+    transform: rotate(-0.8deg);
+  }
+
+  /* Washi tape across top of empty card */
+  .empty-card::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(1.5deg);
+    width: 110px;
+    height: 22px;
+    background: var(--tape-tint);
+    border-left: 1px dashed var(--tape-border);
+    border-right: 1px dashed var(--tape-border);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .empty-card .big-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 14px;
+    background: var(--scrap-mustard);
+    color: var(--ink);
+    border: var(--border-ink);
+    border-radius: 3px;
+    display: grid;
+    place-items: center;
+    transform: rotate(4deg);
+    box-shadow: var(--cut-shadow-sm);
+  }
+
+  .empty-card h3 {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .empty-card p {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  .empty-card .row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .kbd {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    background: var(--paper-newsprint);
+    border: 1.5px solid var(--ink);
+    border-bottom-width: 2.5px;
+    border-radius: 2px;
+    padding: 1px 6px;
+    color: var(--ink);
+  }
+
+  /* ---------- Status Bar (Typewriter Footer Strip) ---------- */
+  .statusbar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 16px;
+    background: var(--paper-newsprint);
+    border-top: 1.5px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+  .statusbar span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--scrap-terracotta);
+    border: 1.5px solid var(--ink);
+    margin-right: 7px;
+    vertical-align: middle;
+  }
+
+  /* ---------- Drag & Drop Overlay ---------- */
+  .drop-overlay {
+    position: fixed;
+    inset: 14px;
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(234, 182, 77, 0.35);
+    backdrop-filter: blur(2px);
+    border: 3px dashed var(--ink);
+    border-radius: 4px;
+  }
+  .drop-overlay.show { display: flex; }
+  .drop-overlay .drop-msg {
+    background: var(--paper-cream);
+    border: 2px solid var(--ink);
+    border-radius: 2px;
+    padding: 24px 36px;
+    box-shadow: 6px 6px 0 var(--ink);
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transform: rotate(-1.2deg);
+  }
+
+  /* ---------- Toast Notification (Pasted Ticket) ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%) rotate(-0.8deg);
+    z-index: 70;
+    background: var(--ink);
+    color: var(--paper-cream);
+    border: 1.5px solid var(--paper-cream);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 2px;
+    box-shadow: 4px 4px 0 var(--scrap-terracotta);
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+    max-width: 85vw;
+    text-align: center;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-4px) rotate(-0.8deg);
+  }
+
+  /* ---------- Lock Screen (Archival Portfolio Gate) ---------- */
+  .lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: var(--desk-bg);
+    background-image:
+      radial-gradient(rgba(31, 28, 24, 0.1) 1px, transparent 0),
+      linear-gradient(to right, rgba(31, 28, 24, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(31, 28, 24, 0.04) 1px, transparent 1px);
+    background-size: 18px 18px, 36px 36px, 36px 36px;
+  }
+  body.locked .lock-screen { display: flex; }
+  body.locked .topbar, body.locked .layout { display: none; }
+
+  /* Layered paper scraps behind lock card */
+  .lock-stage {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+  }
+  .lock-scrap-1 {
+    position: absolute;
+    inset: -8px;
+    background: var(--scrap-mustard);
+    border: var(--border-ink);
+    transform: rotate(-3.2deg);
+    box-shadow: var(--cut-shadow);
+  }
+  .lock-scrap-2 {
+    position: absolute;
+    inset: -6px;
+    background: var(--scrap-cobalt);
+    border: var(--border-ink);
+    transform: rotate(2.4deg);
+  }
+
+  .lock-card {
+    position: relative;
+    width: 100%;
+    background: var(--paper-cream);
+    border: 2px solid var(--ink);
+    border-radius: 2px;
+    padding: 40px 34px 28px;
+    text-align: center;
+    box-shadow: 6px 8px 0 rgba(31, 28, 24, 0.24);
+  }
+  /* Tape strip on lock card */
+  .lock-card::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    width: 118px;
+    height: 22px;
+    background: var(--tape-tint);
+    border-left: 1px dashed var(--tape-border);
+    border-right: 1px dashed var(--tape-border);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  }
+
+  .lock-card.shake { animation: shake 0.5s cubic-bezier(.36, .07, .19, .97); }
+  @keyframes shake {
+    10%, 90% { transform: translateX(-2px); }
+    20%, 80% { transform: translateX(4px); }
+    30%, 50%, 70% { transform: translateX(-7px); }
+    40%, 60% { transform: translateX(7px); }
+  }
+
+  .lock-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 14px;
+    border-radius: 3px;
+    background: var(--scrap-terracotta);
+    color: #fffdf9;
+    border: var(--border-ink);
+    display: grid;
+    place-items: center;
+    transform: rotate(-3deg);
+    box-shadow: var(--cut-shadow-sm);
+  }
+  .lock-card h1 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .lock-sub {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    margin: 6px 0 22px;
+    line-height: 1.55;
+  }
+  .pass-wrap {
+    position: relative;
+    margin-bottom: 12px;
+  }
+  .pass-wrap input {
+    width: 100%;
+    height: 44px;
+    padding: 0 42px 0 14px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    border: 2px solid var(--ink);
+    border-radius: 2px;
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+    transition: box-shadow 0.12s;
+  }
+  .pass-wrap input:focus {
+    box-shadow: 4px 4px 0 var(--scrap-mustard);
+  }
+  .pass-wrap .eye {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 2px;
+    display: grid;
+    place-items: center;
+    color: var(--ink-muted);
+  }
+  .pass-wrap .eye:hover {
+    background: var(--paper-newsprint);
+    color: var(--ink);
+  }
+  .remember {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin: 4px 0 16px;
+    cursor: pointer;
+  }
+  .remember input {
+    accent-color: var(--scrap-terracotta);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+  }
+  .lock-error {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: #7d1d0c;
+    background: #f8d8d0;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    padding: 8px 10px;
+    margin-bottom: 14px;
+  }
+  .btn.big {
+    width: 100%;
+    height: 42px;
+    justify-content: center;
+    font-size: 14.5px;
+  }
+  .lock-foot {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-top: 18px;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 2px dashed var(--ink);
+    outline-offset: 3px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 780px) {
+    .layout {
+      flex-direction: column;
+      height: calc(100vh - 62px);
+      padding: 8px;
+      gap: 10px;
+    }
+    .sidebar {
+      width: 100%;
+      flex: none;
+      flex-direction: row;
+      gap: 12px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 10px;
+      align-items: center;
+    }
+    .sidebar::before { display: none; }
+    .sidebar .side-sep { display: none; }
+    .sidebar section {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+    }
+    .sidebar #exampleSection {
+      display: block;
+      min-width: 240px;
+      max-width: 280px;
+    }
+    .folder-groups {
+      display: flex;
+      gap: 8px;
+    }
+    .folder-group {
+      width: 210px;
+      flex: none;
+    }
+    .side-head { padding: 0; flex: none; }
+    .sidebar ul { display: flex; gap: 6px; }
+    .file-item {
+      width: auto;
+      border: 1px solid var(--ink);
+      padding: 5px 10px;
+      white-space: nowrap;
+    }
+    .hint, .brand .tag, .btn .label { display: none; }
+    .btn { padding: 0 9px; }
+    .toolbar { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-stage">
+    <div class="lock-scrap-1" aria-hidden="true"></div>
+    <div class="lock-scrap-2" aria-hidden="true"></div>
+    <div class="lock-card" id="lockCard">
+      <div class="lock-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h1>HTML Viewer</h1>
+      <p class="lock-sub">This folio is locked. Enter the passcode to open the workspace.</p>
+      <form id="unlockForm" autocomplete="off">
+        <div class="pass-wrap">
+          <input type="password" id="passInput" placeholder="Passcode" autocomplete="off" aria-label="Passcode">
+          <button type="button" class="eye" id="togglePass" aria-label="Show passcode" title="Show / hide passcode">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <label class="remember"><input type="checkbox" id="rememberPass" checked> Keep me unlocked on this device (30 days)</label>
+        <div class="lock-error" id="lockError" hidden></div>
+        <button class="btn primary big" id="unlockBtn" type="submit">Unlock Folio</button>
+      </form>
+      <div class="lock-foot">Client-side lock · see README to change or remove the passcode</div>
+    </div>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    </div>
+    <h1>HTML Viewer<span class="tag">collage · static</span></h1>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn" id="newFileBtn" title="Create a blank HTML file">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <span class="label">New scrap</span>
+    </button>
+    <button class="btn primary" id="openBtn" title="Open .html files from your computer">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <span class="label">Open files…</span>
+    </button>
+    <button class="btn" id="lockBtn" title="Lock the viewer">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span class="label">Lock</span>
+    </button>
+    <input type="file" id="fileInput" hidden multiple accept=".html,.htm,text/html">
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <section id="exampleSection" hidden>
+      <div class="library-tools">
+        <span>Folders</span>
+        <div class="library-actions">
+          <button type="button" class="btn ghost folder-hide-btn" id="toggleFoldersBtn" aria-controls="sidebar" aria-expanded="true">Hide</button>
+          <button type="button" class="btn ghost folder-refresh-btn" id="refreshExamplesBtn" title="Re-scan content folders" aria-label="Refresh folders">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="exampleGroups" class="folder-groups"></div>
+    </section>
+    <div class="side-sep" id="sideSep" hidden></div>
+    <section>
+      <div class="side-head">
+        <h2>Your Clippings</h2>
+        <button class="btn ghost" id="clearAllBtn" style="height:22px;padding:0 6px;font-size:11px" hidden>Clear</button>
+      </div>
+      <ul id="localList"></ul>
+      <p class="empty-list" id="localEmpty">No local clippings yet.</p>
+      <p class="hint">Paste or drop <strong>.html</strong> sheets anywhere on the cutting mat, or click “Open files…”.</p>
+    </section>
+  </aside>
+  <button type="button" class="sidebar-reopen" id="showFoldersBtn" aria-label="Show folders" title="Show folders" hidden>›</button>
+
+  <main class="viewer">
+    <div class="toolbar">
+      <div class="file-title">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span class="name" id="fileName">No sheet selected</span>
+        <span class="badge" id="fileBadge" hidden></span>
+      </div>
+      <div class="toolbar-actions">
+        <div class="seg" role="group" aria-label="View mode">
+          <button id="viewRenderBtn" class="on" disabled>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            Preview
+          </button>
+          <button id="viewSourceBtn" disabled>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Source
+          </button>
+        </div>
+        <button class="btn" id="reloadBtn" title="Reload preview" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+        <button class="btn" id="newTabBtn" title="Open preview in a new tab" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </button>
+        <button class="btn" id="downloadBtn" title="Download this file" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="empty" id="emptyState">
+        <div class="empty-card">
+          <div class="big-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <h3>Pin an HTML sheet to the board</h3>
+          <p>Drag &amp; drop a <span class="kbd">.html</span> clipping anywhere, click <em>Open files…</em>, or pick a folder from the index.</p>
+          <div class="row">
+            <button class="btn primary" id="emptyOpenBtn">Open files…</button>
+            <button class="btn" id="emptyNewBtn">New blank scrap</button>
+          </div>
+        </div>
+      </div>
+      <iframe id="preview" title="Rendered HTML preview" sandbox="allow-scripts allow-modals allow-forms allow-popups allow-pointer-lock" hidden></iframe>
+      <pre class="source" id="sourceView" hidden><code id="sourceCode"></code></pre>
+    </div>
+
+    <footer class="statusbar">
+      <span id="statusLeft"><span class="dot"></span>Ready on cutting mat</span>
+      <span id="statusRight">Sandboxed artboard</span>
+    </footer>
+  </main>
+</div>
+
+<div class="drop-overlay" id="dropOverlay">
+  <div class="drop-msg">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    Drop .html clippings onto the board
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------------- State ---------------- */
+  var LS_KEY = 'htmlviewer.files.v1';
+  var MAX_FILE_BYTES = 5 * 1024 * 1024;
+  var MAX_TOTAL_CHARS = 4 * 1024 * 1024;
+
+  var state = {
+    files: [],
+    currentId: null,
+    view: 'render',
+    objectUrl: null
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var preview = $('preview'), sourceView = $('sourceView'), sourceCode = $('sourceCode');
+  var emptyState = $('emptyState');
+  var fileNameEl = $('fileName'), fileBadge = $('fileBadge');
+  var exampleGroups = $('exampleGroups'), localList = $('localList'), localEmpty = $('localEmpty');
+  var folderOpen = {};
+  var dropOverlay = $('dropOverlay'), toastEl = $('toast');
+  var statusLeft = $('statusLeft'), statusRight = $('statusRight');
+  var clearAllBtn = $('clearAllBtn');
+
+  function uid(){ return 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+  function current(){ for (var i=0;i<state.files.length;i++) if (state.files[i].id===state.currentId) return state.files[i]; return null; }
+  function byId(id){ for (var i=0;i<state.files.length;i++) if (state.files[i].id===id) return state.files[i]; return null; }
+
+  function formatSize(n){
+    if (n < 1024) return n + ' B';
+    if (n < 1024*1024) return (n/1024).toFixed(n < 10240 ? 1 : 0) + ' KB';
+    return (n/(1024*1024)).toFixed(1) + ' MB';
+  }
+  function bytes(text){ return new Blob([text]).size; }
+
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------------- Passcode lock ---------------- */
+  var AUTH = {
+    enabled: true,
+    hash: '91b4d142823f7d20c5f08df69122de43f35f057a988d9619f6d3138485c9a203',
+    rememberDays: 30,
+    KEY: 'htmlviewer.unlocked.v1'
+  };
+  var unlocked = !AUTH.enabled;
+  var failCount = 0, throttleUntil = 0;
+
+  function sha256hex(str){
+    if (!(window.crypto && window.crypto.subtle && window.crypto.subtle.digest)){
+      return Promise.reject(new Error('insecure-context'));
+    }
+    return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf), function(b){
+        return ('00' + b.toString(16)).slice(-2);
+      }).join('');
+    });
+  }
+
+  function sessionValid(){
+    if (!AUTH.enabled) return true;
+    try {
+      if (sessionStorage.getItem(AUTH.KEY) === '1') return true;
+    } catch(e){}
+    try {
+      var raw = localStorage.getItem(AUTH.KEY);
+      if (!raw) return false;
+      var d = JSON.parse(raw);
+      return !!(d && d.t && (Date.now() - d.t) < AUTH.rememberDays * 864e5);
+    } catch(e){ return false; }
+  }
+
+  function applyLockState(){
+    document.body.classList.toggle('locked', !unlocked);
+    if (!unlocked){
+      setTimeout(function(){ var p = $('passInput'); if (p) p.focus(); }, 60);
+    }
+  }
+
+  function unlock(remember){
+    unlocked = true;
+    failCount = 0;
+    try { sessionStorage.setItem(AUTH.KEY, '1'); } catch(e){}
+    try {
+      if (remember) localStorage.setItem(AUTH.KEY, JSON.stringify({t: Date.now()}));
+      else localStorage.removeItem(AUTH.KEY);
+    } catch(e){}
+    var p = $('passInput'); if (p) p.value = '';
+    applyLockState();
+    toast('Unlocked — welcome to the studio');
+  }
+
+  function lock(){
+    unlocked = false;
+    try { sessionStorage.removeItem(AUTH.KEY); localStorage.removeItem(AUTH.KEY); } catch(e){}
+    var p = $('passInput'); if (p) p.value = '';
+    $('lockError').hidden = true;
+    applyLockState();
+  }
+
+  function gate(){
+    if (unlocked) return true;
+    toast('Enter the passcode first');
+    return false;
+  }
+
+  /* ---------------- Persistence (local files) ---------------- */
+  function loadStored(){
+    try { return JSON.parse(localStorage.getItem(LS_KEY)) || []; }
+    catch(e){ return []; }
+  }
+  function saveStored(){
+    var locals = state.files.filter(function(f){ return f.source === 'local'; });
+    var total = locals.reduce(function(s,f){ return s + f.text.length; }, 0);
+    if (total > MAX_TOTAL_CHARS) return;
+    try { localStorage.setItem(LS_KEY, JSON.stringify(locals)); }
+    catch(e){}
+  }
+
+  /* ---------------- Rendering the lists ---------------- */
+  var ICON_FILE = '<svg class="ficon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+  var ICON_TRASH = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
+
+  function itemHtml(f, withDelete, displayName){
+    var active = f.id === state.currentId ? ' active' : '';
+    var size = f.text ? '<span class="fsize">' + formatSize(bytes(f.text)) + '</span>' : '';
+    var del = withDelete ? '<span class="del" role="button" data-del="' + f.id + '" title="Remove" aria-label="Remove ' + escapeAttr(f.name) + '">' + ICON_TRASH + '</span>' : '';
+    return '<li><button class="file-item' + active + '" data-id="' + f.id + '" title="' + escapeAttr(f.name) + '">' +
+      ICON_FILE + '<span class="fname">' + escapeHtml(displayName || f.name) + '</span>' + size + del + '</button></li>';
+  }
+
+  function renderLists(){
+    var examples = state.files.filter(function(f){ return f.source === 'example'; })
+      .sort(function(a,b){ return a.name.localeCompare(b.name); });
+    var locals = state.files.filter(function(f){ return f.source === 'local'; });
+    var grouped = {};
+    examples.forEach(function(f){
+      var path = f.path || f.name;
+      var parts = path.split('/');
+      var key = parts.length > 1 ? parts[0] : 'examples';
+      (grouped[key] || (grouped[key] = [])).push(f);
+    });
+    var keys = ['examples','books','pdf','others'];
+    Object.keys(grouped).forEach(function(k){ if(keys.indexOf(k) < 0) keys.push(k); });
+    var labels = {examples:'Examples',books:'Books',pdf:'PDF',others:'Others'};
+    exampleGroups.innerHTML = keys.map(function(key){
+      var files = grouped[key] || [];
+      var label = labels[key] || key.replace(/[-_]/g,' ').replace(/\b\w/g,function(ch){return ch.toUpperCase();});
+      var open = folderOpen[key] === true;
+      var items = files.map(function(f){
+        var path = f.path || f.name;
+        var display = path.indexOf(key + '/') === 0 ? path.slice(key.length + 1) : f.name;
+        return itemHtml(f,false,display);
+      }).join('');
+      var empty = files.length ? '' : '<p class="folder-empty">' +
+        (key === 'pdf' ? 'PDF preview is not supported yet.' : 'No HTML sheets yet.') + '</p>';
+      return '<div class="folder-group">' +
+        '<button type="button" class="folder-toggle" data-folder-toggle="' + escapeAttr(key) + '" aria-expanded="' + open + '">' +
+          '<span class="folder-title">' + escapeHtml(label) + '</span>' +
+          '<span class="folder-caret" aria-hidden="true">▼</span>' +
+        '</button>' +
+        '<div class="folder-content"' + (open ? '' : ' hidden') + '><ul>' + items + '</ul>' + empty + '</div>' +
+      '</div>';
+    }).join('');
+    localList.innerHTML = locals.map(function(f){ return itemHtml(f,true); }).join('');
+
+    $('exampleSection').hidden = false;
+    $('sideSep').hidden = false;
+    localEmpty.hidden = locals.length > 0;
+    clearAllBtn.hidden = locals.length === 0;
+  }
+
+  function countExamples(){
+    return state.files.filter(function(f){ return f.source === 'example'; }).length;
+  }
+
+  function renderChrome(){
+    var f = current();
+    var has = !!f;
+    ['reloadBtn','newTabBtn','downloadBtn'].forEach(function(id){ $(id).disabled = !has; });
+    $('viewRenderBtn').disabled = !has;
+    $('viewSourceBtn').disabled = !has;
+
+    if (!has){
+      fileNameEl.textContent = 'No sheet selected';
+      fileBadge.hidden = true;
+      emptyState.hidden = false;
+      preview.hidden = true;
+      sourceView.hidden = true;
+      statusLeft.innerHTML = '<span class="dot"></span>Ready on cutting mat';
+      statusRight.textContent = 'Sandboxed artboard';
+      return;
+    }
+    fileNameEl.textContent = f.name;
+    fileBadge.hidden = false;
+    fileBadge.textContent = f.source === 'local' ? 'clipping' : 'archive';
+    fileBadge.className = 'badge ' + f.source;
+    emptyState.hidden = true;
+
+    var isRender = state.view === 'render';
+    $('viewRenderBtn').classList.toggle('on', isRender);
+    $('viewSourceBtn').classList.toggle('on', !isRender);
+    preview.hidden = !isRender;
+    sourceView.hidden = isRender;
+    emptyState.hidden = true;
+
+    statusLeft.innerHTML = '<span class="dot"></span>' + escapeHtml(f.name) + ' · ' + formatSize(bytes(f.text));
+    statusRight.textContent = isRender ? 'Sandboxed preview' : 'Source · read-only';
+  }
+
+  function render(){ renderLists(); renderChrome(); }
+
+  /* ---------------- Viewing ---------------- */
+  function revokeUrl(){
+    if (state.objectUrl){ URL.revokeObjectURL(state.objectUrl); state.objectUrl = null; }
+  }
+
+  function makeUrl(text){
+    return URL.createObjectURL(new Blob([text], {type: 'text/html;charset=utf-8'}));
+  }
+
+  function showFile(id, opts){
+    var f = byId(id);
+    if (!f) return;
+    if (opts && opts.view) state.view = opts.view;
+    state.currentId = id;
+
+    if (f.source === 'example' && f.text == null){
+      fetch(f.path)
+        .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        .then(function(t){
+          f.text = t;
+          paint(f);
+        })
+        .catch(function(){
+          toast('Could not load example: ' + f.name);
+          state.currentId = null;
+          render();
+        });
+      renderLists();
+      statusLeft.innerHTML = '<span class="dot"></span>Loading ' + escapeHtml(f.name) + '…';
+      return;
+    }
+    paint(f);
+  }
+
+  function paint(f){
+    revokeUrl();
+    if (state.view === 'render'){
+      state.objectUrl = makeUrl(f.text);
+      preview.src = state.objectUrl;
+    } else {
+      sourceCode.innerHTML = highlight(f.text);
+    }
+    render();
+  }
+
+  function setView(v){
+    var f = current();
+    if (!f || state.view === v) return;
+    state.view = v;
+    if (v === 'render'){
+      revokeUrl();
+      state.objectUrl = makeUrl(f.text);
+      preview.src = state.objectUrl;
+    } else {
+      sourceCode.innerHTML = highlight(f.text);
+    }
+    render();
+  }
+
+  function reload(){
+    var f = current();
+    if (!f || state.view !== 'render') return;
+    revokeUrl();
+    state.objectUrl = makeUrl(f.text);
+    preview.src = state.objectUrl;
+    toast('Preview reloaded');
+  }
+
+  function openInNewTab(){
+    var f = current();
+    if (!f) return;
+    var url = makeUrl(f.text);
+    window.open(url, '_blank', 'noopener');
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+  }
+
+  function download(){
+    var f = current();
+    if (!f) return;
+    var url = makeUrl(f.text);
+    var a = document.createElement('a');
+    a.href = url; a.download = f.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 10000);
+    toast('Downloading ' + f.name);
+  }
+
+  /* ---------------- Adding files ---------------- */
+  function addLocalFiles(fileList){
+    if (!gate()) return;
+    var files = Array.prototype.slice.call(fileList);
+    if (!files.length) return;
+    var added = 0, rejected = 0, firstId = null, done = 0;
+
+    function finish(){
+      if (done !== files.length) return;
+      if (added){
+        showFile(firstId);
+        toast(added + ' clipping' + (added>1?'s':'') + ' added' + (rejected ? ', ' + rejected + ' skipped (non-HTML or >5 MB)' : ''));
+      } else {
+        toast('Only .html files up to 5 MB are supported');
+      }
+    }
+
+    files.forEach(function(file){
+      var isHtml = /\.html?$/i.test(file.name) || file.type === 'text/html';
+      if (!isHtml || file.size > MAX_FILE_BYTES){ rejected++; done++; finish(); return; }
+
+      var reader = new FileReader();
+      reader.onload = function(){
+        var text = String(reader.result);
+        var existing = null;
+        for (var i=0;i<state.files.length;i++){
+          if (state.files[i].source==='local' && state.files[i].name===file.name){ existing = state.files[i]; break; }
+        }
+        var f;
+        if (existing){
+          existing.text = text;
+          f = existing;
+        } else {
+          f = { id: uid(), name: file.name, text: text, source: 'local' };
+          state.files.push(f);
+        }
+        if (!firstId) firstId = f.id;
+        added++; done++;
+        saveStored();
+        finish();
+      };
+      reader.onerror = function(){ rejected++; done++; toast('Could not read ' + file.name); finish(); };
+      reader.readAsText(file);
+    });
+  }
+
+  function newBlankFile(){
+    var n = 1, name;
+    do { name = 'untitled' + (n>1 ? '-'+n : '') + '.html'; n++; }
+    while (state.files.some(function(f){ return f.source==='local' && f.name===name; }));
+
+    var text = '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>' + name + '</title>\n  <style>\n    body { font-family: Georgia, serif; padding: 2.5rem; background: #fbf7ef; color: #1f1c18; }\n    h1 { border-bottom: 2px solid #d95d39; display: inline-block; padding-bottom: 4px; }\n  </style>\n</head>\n<body>\n  <h1>Fresh Scrap</h1>\n  <p>Edit this HTML file in your editor, then drop it back onto the board.</p>\n</body>\n</html>\n';
+    var f = { id: uid(), name: name, text: text, source: 'local' };
+    state.files.push(f);
+    saveStored();
+    showFile(f.id);
+    toast('Created ' + name);
+  }
+
+  function removeFile(id){
+    var f = byId(id);
+    if (!f || f.source !== 'local') return;
+    state.files = state.files.filter(function(x){ return x.id !== id; });
+    if (state.currentId === id){
+      state.currentId = null;
+      revokeUrl();
+      preview.removeAttribute('src');
+    }
+    saveStored();
+    render();
+    toast('Removed ' + f.name);
+  }
+
+  function clearAll(){
+    state.files = state.files.filter(function(f){ return f.source !== 'local'; });
+    var c = current();
+    if (c && c.source === 'local'){
+      state.currentId = null; revokeUrl(); preview.removeAttribute('src');
+    }
+    saveStored();
+    render();
+    toast('Local clippings cleared');
+  }
+
+  /* ---------------- Source highlighting ---------------- */
+  function escapeHtml(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function escapeAttr(s){
+    return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function highlight(src){
+    var esc = escapeHtml(src);
+    return esc.replace(
+      /(&lt;!--[\s\S]*?--&gt;)|(&lt;\/?)([A-Za-z][\w:.-]*)|("[^"\n]*"|'[^'\n]*')|(\s+[A-Za-z][\w:-]*)(?==)/g,
+      function(m, comment, open, tag, str, attr){
+        if (comment) return '<span class="tok-com">' + comment + '</span>';
+        if (tag)     return open + '<span class="tok-tag">' + tag + '</span>';
+        if (str)     return '<span class="tok-str">' + str + '</span>';
+        if (attr)    return '<span class="tok-attr">' + attr + '</span>';
+        return m;
+      }
+    );
+  }
+
+  /* ---------------- Examples (manifest.json) ---------------- */
+  function loadExamples(){
+    return fetch('manifest.json', {cache:'no-cache'})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(data){
+        var list = (data && data.examples) || [];
+        list.forEach(function(ex){
+          if (!ex || !ex.name || !ex.path) return;
+          var dup = state.files.some(function(f){ return f.source === 'example' && f.name === ex.name; });
+          if (dup) return;
+          state.files.push({ id: uid(), name: ex.name, path: ex.path, text: null, source: 'example' });
+        });
+        render();
+      })
+      .catch(function(){});
+  }
+
+  /* ---------------- Live example discovery (GitHub API) ---------------- */
+  var SITE = { owner: '', repo: '' };
+
+  function detectRepo(){
+    if (SITE.owner && SITE.repo) return { owner: SITE.owner, repo: SITE.repo };
+    var host = location.hostname;
+    if (/\.github\.io$/.test(host)){
+      var owner = host.split('.')[0];
+      var seg = location.pathname.split('/').filter(Boolean);
+      return { owner: owner, repo: seg.length ? seg[0] : host };
+    }
+    return null;
+  }
+
+  function discoverExamples(verbose){
+    var repo = detectRepo();
+    if (!repo){
+      return Promise.resolve(verbose ?
+        { msg: 'Not on *.github.io — manifest.json is the source of truth' } : null);
+    }
+    var base = 'https://api.github.com/repos/' + encodeURIComponent(repo.owner) + '/' +
+               encodeURIComponent(repo.repo) + '/contents/';
+    function scanFolder(folder){
+      var url = base + folder.split('/').map(encodeURIComponent).join('/');
+      return fetch(url, { headers: { 'Accept': 'application/vnd.github+json' } })
+        .then(function(r){
+          if (r.status === 403 || r.status === 429) throw new Error('rate');
+          if (r.status === 404) throw new Error('notfound');
+          if (!r.ok) throw new Error('http');
+          return r.json();
+        })
+        .then(function(data){
+          if (!Array.isArray(data)) return [];
+          return Promise.all(data.map(function(entry){
+            if (!entry) return [];
+            if (entry.type === 'dir') return scanFolder(entry.path);
+            if (entry.type === 'file' && /\.html?$/i.test(entry.name || '')){
+              return [{ name: entry.path, path: entry.path }];
+            }
+            return [];
+          })).then(function(groups){ return [].concat.apply([], groups); });
+        });
+    }
+    var missing = 0, folders = ['examples','books','pdf','others'];
+    return Promise.all(folders.map(function(folder){
+        return scanFolder(folder).catch(function(e){
+          if (e && e.message === 'notfound'){ missing++; return []; }
+          throw e;
+        });
+      }))
+      .then(function(groups){
+        if (missing === folders.length) throw new Error('notfound');
+        return [].concat.apply([], groups);
+      })
+      .then(function(entries){
+        var added = 0;
+        entries.forEach(function(entry){
+          var dup = state.files.some(function(f){ return f.source === 'example' && f.path === entry.path; });
+          if (dup) return;
+          state.files.push({ id: uid(), name: entry.name, path: entry.path, text: null, source: 'example' });
+          added++;
+        });
+        if (added) render();
+        return verbose ? { msg: 'Live GitHub scan: ' + added + ' new' } : null;
+      })
+      .catch(function(e){
+        if (!verbose) return null;
+        if (e && e.message === 'rate')     return { msg: 'GitHub API rate-limited — wait ~1h (manifest still works)' };
+        if (e && e.message === 'notfound') return { msg: 'GitHub repo/examples/ not found — private repo? Set SITE in index.html' };
+        return { msg: 'GitHub API unreachable — using manifest.json only' };
+      });
+  }
+
+  /* ---------------- Events ---------------- */
+  document.addEventListener('click', function(e){
+    var folderToggle = e.target.closest('[data-folder-toggle]');
+    if (folderToggle){
+      var folderKey = folderToggle.getAttribute('data-folder-toggle');
+      folderOpen[folderKey] = folderToggle.getAttribute('aria-expanded') !== 'true';
+      renderLists();
+      return;
+    }
+    var del = e.target.closest('[data-del]');
+    if (del){ e.stopPropagation(); removeFile(del.getAttribute('data-del')); return; }
+    var item = e.target.closest('.file-item');
+    if (item){ showFile(item.getAttribute('data-id')); }
+  });
+
+  $('openBtn').addEventListener('click', function(){ if (gate()) $('fileInput').click(); });
+  $('emptyOpenBtn').addEventListener('click', function(){ if (gate()) $('fileInput').click(); });
+  $('newFileBtn').addEventListener('click', function(){ if (gate()) newBlankFile(); });
+  $('emptyNewBtn').addEventListener('click', function(){ if (gate()) newBlankFile(); });
+  $('fileInput').addEventListener('change', function(e){ addLocalFiles(e.target.files); e.target.value = ''; });
+  $('viewRenderBtn').addEventListener('click', function(){ setView('render'); });
+  $('viewSourceBtn').addEventListener('click', function(){ setView('source'); });
+  $('reloadBtn').addEventListener('click', reload);
+  $('newTabBtn').addEventListener('click', openInNewTab);
+  $('downloadBtn').addEventListener('click', download);
+  clearAllBtn.addEventListener('click', clearAll);
+  $('lockBtn').addEventListener('click', lock);
+
+  $('toggleFoldersBtn').addEventListener('click', function(){
+    document.body.classList.add('sidebar-collapsed');
+    this.setAttribute('aria-expanded', 'false');
+    $('showFoldersBtn').hidden = false;
+  });
+  $('showFoldersBtn').addEventListener('click', function(){
+    document.body.classList.remove('sidebar-collapsed');
+    $('toggleFoldersBtn').setAttribute('aria-expanded', 'true');
+    this.hidden = true;
+  });
+
+  $('refreshExamplesBtn').addEventListener('click', function(){
+    var btn = this;
+    btn.disabled = true;
+    Promise.all([loadExamples(), discoverExamples(true)]).then(function(res){
+      btn.disabled = false;
+      var base = (res[1] && res[1].msg) ? res[1].msg : 'Scan complete';
+      var total = countExamples();
+      toast(base + ' · ' + total + ' example' + (total === 1 ? '' : 's') + ' listed');
+    }).catch(function(){ btn.disabled = false; });
+  });
+
+  // Lock screen
+  $('unlockForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (Date.now() < throttleUntil) return;
+    var pass = $('passInput').value;
+    if (!pass) return;
+    var btn = $('unlockBtn'), err = $('lockError');
+    btn.disabled = true; btn.textContent = 'Checking…';
+    sha256hex(pass).then(function(h){
+      if (h === AUTH.hash){
+        unlock($('rememberPass').checked);
+      } else {
+        failCount++;
+        $('passInput').value = '';
+        $('passInput').focus();
+        var card = $('lockCard');
+        card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+        err.hidden = false;
+        if (failCount >= 5){
+          throttleUntil = Date.now() + 10000;
+          var left = 10;
+          err.textContent = 'Too many attempts — wait ' + left + 's…';
+          var iv = setInterval(function(){
+            left--;
+            if (left <= 0){
+              clearInterval(iv); failCount = 0; err.hidden = true;
+            } else {
+              err.textContent = 'Too many attempts — wait ' + left + 's…';
+            }
+          }, 1000);
+        } else {
+          err.textContent = 'Incorrect passcode. Try again.';
+        }
+      }
+    }).catch(function(){
+      err.hidden = false;
+      err.textContent = 'Secure context required — serve this page over HTTPS.';
+    }).then(function(){
+      btn.disabled = false; btn.textContent = 'Unlock Folio';
+    });
+  });
+  $('togglePass').addEventListener('click', function(){
+    var p = $('passInput');
+    var show = p.type === 'password';
+    p.type = show ? 'text' : 'password';
+    this.setAttribute('aria-label', show ? 'Hide passcode' : 'Show passcode');
+  });
+
+  // Drag & drop (only while unlocked)
+  var dragDepth = 0;
+  window.addEventListener('dragenter', function(e){
+    if (!unlocked) return;
+    if (!e.dataTransfer || Array.prototype.indexOf.call(e.dataTransfer.types||[], 'Files') === -1) return;
+    e.preventDefault(); dragDepth++; dropOverlay.classList.add('show');
+  });
+  window.addEventListener('dragover', function(e){ e.preventDefault(); });
+  window.addEventListener('dragleave', function(){
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (!dragDepth) dropOverlay.classList.remove('show');
+  });
+  window.addEventListener('drop', function(e){
+    e.preventDefault(); dragDepth = 0; dropOverlay.classList.remove('show');
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) addLocalFiles(e.dataTransfer.files);
+  });
+
+  window.addEventListener('beforeunload', revokeUrl);
+
+  /* ---------------- Boot ---------------- */
+  (function boot(){
+    var stored = loadStored();
+    stored.forEach(function(f){
+      if (f && f.name && typeof f.text === 'string'){
+        state.files.push({ id: uid(), name: f.name, text: f.text, source: 'local' });
+      }
+    });
+    render();
+    loadExamples();
+    discoverExamples();
+    unlocked = sessionValid();
+    applyLockState();
+  })();
+})();
+</script>
+</body>
+</html>
