@@ -32,6 +32,7 @@
   }
   button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   ul{list-style:none}
+  [hidden]{display:none!important}
 
   /* ---------- Top bar ---------- */
   .topbar{
@@ -654,7 +655,7 @@
   function itemHtml(f, withDelete, displayName){
     var active = f.id === state.currentId ? ' active' : '';
     var size = f.text ? '<span class="fsize">' + formatSize(bytes(f.text)) + '</span>' : '';
-    var del = withDelete ? '<button class="del" data-del="' + f.id + '" title="Remove" aria-label="Remove ' + escapeAttr(f.name) + '">' + ICON_TRASH + '</button>' : '';
+    var del = withDelete ? '<span class="del" role="button" data-del="' + f.id + '" title="Remove" aria-label="Remove ' + escapeAttr(f.name) + '">' + ICON_TRASH + '</span>' : '';
     return '<li><button class="file-item' + active + '" data-id="' + f.id + '" title="' + escapeAttr(f.name) + '">' +
       ICON_FILE + '<span class="fname">' + escapeHtml(displayName || f.name) + '</span>' + size + del + '</button></li>';
   }
@@ -832,12 +833,21 @@
     if (!gate()) return;
     var files = Array.prototype.slice.call(fileList);
     if (!files.length) return;
-    var added = 0, rejected = 0, firstId = null;
+    var added = 0, rejected = 0, firstId = null, done = 0;
+
+    function finish(){
+      if (done !== files.length) return;
+      if (added){
+        showFile(firstId);
+        toast(added + ' file' + (added>1?'s':'') + ' opened' + (rejected ? ', ' + rejected + ' skipped (non-HTML or >5 MB)' : ''));
+      } else {
+        toast('Only .html files up to 5 MB are supported');
+      }
+    }
 
     files.forEach(function(file){
       var isHtml = /\.html?$/i.test(file.name) || file.type === 'text/html';
-      if (!isHtml){ rejected++; return; }
-      if (file.size > MAX_FILE_BYTES){ rejected++; return; }
+      if (!isHtml || file.size > MAX_FILE_BYTES){ rejected++; done++; finish(); return; }
 
       var reader = new FileReader();
       reader.onload = function(){
@@ -855,18 +865,11 @@
           state.files.push(f);
         }
         if (!firstId) firstId = f.id;
-        added++;
+        added++; done++;
         saveStored();
-        if (added + rejected === files.length){
-          if (added){
-            showFile(firstId);
-            toast(added + ' file' + (added>1?'s':'') + ' opened' + (rejected ? ', ' + rejected + ' skipped (non-HTML or >5 MB)' : ''));
-          } else {
-            toast('Only .html files up to 5 MB are supported');
-          }
-        }
+        finish();
       };
-      reader.onerror = function(){ rejected++; toast('Could not read ' + file.name); };
+      reader.onerror = function(){ rejected++; done++; toast('Could not read ' + file.name); finish(); };
       reader.readAsText(file);
     });
   }
