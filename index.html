@@ -341,6 +341,11 @@
   .library-actions{display:flex;align-items:center;gap:5px}
   .folder-hide-btn{height:22px;padding:0 7px;font-size:11px;box-shadow:2px 2px 0 #171717}
   .folder-refresh-btn{width:24px;height:22px;padding:0;display:grid;place-items:center;box-shadow:2px 2px 0 #171717}
+  .sidebar{transition:width .22s ease,padding .22s ease,border-color .22s ease;overflow-x:hidden}
+  body.sidebar-collapsed .sidebar{width:0;padding-left:0;padding-right:0;border-right-width:0;gap:0;overflow:hidden}
+  .sidebar-reopen{position:fixed;z-index:35;left:0;top:72px;width:32px;height:42px;display:flex;align-items:center;justify-content:center;background:#5bd9dd;border:3px solid #171717;border-left:0;border-radius:0 3px 3px 0;box-shadow:4px 4px 0 #171717;color:#171717;font:900 27px/1 system-ui,sans-serif;cursor:pointer}
+  .sidebar-reopen:hover{background:#49cdd2;transform:translateX(2px)}
+  .sidebar-reopen[hidden]{display:none!important}
   .folder-toggle{border-color:#171717;box-shadow:5px 5px 0 #171717}
   .folder-toggle:hover{background:#49cdd2}
   .folder-title{font-family:inherit;font-size:16px;font-weight:900;letter-spacing:0;color:#171717;text-shadow:none}
@@ -424,12 +429,12 @@
 </header>
 
 <div class="layout">
-  <aside class="sidebar">
+  <aside class="sidebar" id="sidebar">
     <section id="exampleSection" hidden>
       <div class="library-tools">
         <span>Folders</span>
         <div class="library-actions">
-          <button type="button" class="btn ghost folder-hide-btn" id="toggleFoldersBtn" aria-controls="exampleGroups" aria-expanded="true">Hide</button>
+          <button type="button" class="btn ghost folder-hide-btn" id="toggleFoldersBtn" aria-controls="sidebar" aria-expanded="true">Hide</button>
           <button type="button" class="btn ghost folder-refresh-btn" id="refreshExamplesBtn" title="Re-scan content folders" aria-label="Refresh folders">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           </button>
@@ -448,6 +453,7 @@
       <p class="hint">Drop <strong>.html</strong> files anywhere on this page, or use “Open files…”. Your files stay in your browser.</p>
     </section>
   </aside>
+  <button type="button" class="sidebar-reopen" id="showFoldersBtn" aria-label="Show folders" title="Show folders" hidden>›</button>
 
   <main class="viewer">
     <div class="toolbar">
@@ -1044,10 +1050,14 @@
   $('lockBtn').addEventListener('click', lock);
 
   $('toggleFoldersBtn').addEventListener('click', function(){
-    var expanded = this.getAttribute('aria-expanded') === 'true';
-    exampleGroups.hidden = expanded;
-    this.setAttribute('aria-expanded', String(!expanded));
-    this.textContent = expanded ? 'Show' : 'Hide';
+    document.body.classList.add('sidebar-collapsed');
+    this.setAttribute('aria-expanded', 'false');
+    $('showFoldersBtn').hidden = false;
+  });
+  $('showFoldersBtn').addEventListener('click', function(){
+    document.body.classList.remove('sidebar-collapsed');
+    $('toggleFoldersBtn').setAttribute('aria-expanded', 'true');
+    this.hidden = true;
   });
 
   $('refreshExamplesBtn').addEventListener('click', function(){
@@ -1144,6 +1154,6 @@
   })();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a682410d58bd8b86',t:'MTc5Njk2ODY3MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a682410d58bd8b86',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a68243232c67b42c',t:'MTc5Njk2ODc1NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a68243232c67b42c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
