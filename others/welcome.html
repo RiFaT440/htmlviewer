@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome · HTML Viewer Example</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:linear-gradient(180deg,#f8fafc,#eef2ff);
+    color:#1f2328;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    padding:32px;
+  }
+  .card{
+    background:#fff;border:1px solid #e5e7eb;border-radius:16px;
+    padding:40px 44px;max-width:560px;box-shadow:0 10px 40px rgba(30,41,59,.08);
+  }
+  .pill{
+    display:inline-block;font-size:12px;font-weight:600;color:#2563eb;
+    background:#eff6ff;border:1px solid #dbeafe;border-radius:99px;padding:3px 12px;
+    margin-bottom:16px;letter-spacing:.03em;
+  }
+  h1{font-size:28px;letter-spacing:-.02em;margin-bottom:10px}
+  p{color:#4b5563;line-height:1.65;margin-bottom:10px;font-size:15px}
+  ul{margin:14px 0 20px 20px;color:#4b5563;line-height:1.8;font-size:14.5px}
+  li::marker{color:#2563eb}
+  code{
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;
+    background:#f3f4f6;border:1px solid #e5e7eb;border-radius:5px;padding:1px 6px;
+  }
+  .foot{margin-top:22px;padding-top:18px;border-top:1px dashed #e5e7eb;font-size:13px;color:#9ca3af}
+</style>
+</head>
+<body>
+  <div class="card">
+    <span class="pill">EXAMPLE PAGE</span>
+    <h1>You're viewing rendered HTML 🎉</h1>
+    <p>This page is a plain, static <code>.html</code> file bundled with the viewer. It was loaded from the <code>examples/</code> folder and rendered inside a sandboxed iframe.</p>
+    <ul>
+      <li><strong>Preview</strong> — see the page rendered exactly as a browser would</li>
+      <li><strong>Source</strong> — inspect the raw HTML with syntax highlighting</li>
+      <li><strong>Open files…</strong> — load any <code>.html</code> file from your computer</li>
+      <li><strong>Drag &amp; drop</strong> — drop files anywhere on the viewer</li>
+    </ul>
+    <p>Your own files never leave the browser: they're read locally and kept in <code>localStorage</code>.</p>
+    <div class="foot">Part of the HTML Viewer · a zero-dependency static site for GitHub Pages</div>
+  </div>
+</body>
+</html>
