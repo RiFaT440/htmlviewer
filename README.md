@@ -73,7 +73,6 @@ That's it — the site is fully static, so any static host (Netlify, Cloudflare 
 
 The whole viewer sits behind a passcode gate, designed to work on static GitHub Pages (no server):
 
-- **Current passcode:** `000000`
 - Only a **SHA-256 hash** of the passcode ships in the page — the passcode itself never appears in the source
 - **Keep me unlocked** (checked by default) remembers you for **30 days**; unchecking it unlocks only until the tab is closed
 - The **Lock** button in the top bar locks the viewer immediately
