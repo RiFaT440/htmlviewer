@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BCS Quotes — Graffiti Wall Archive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Hind+Siliguri:wght@400;500;600;700&family=Permanent+Marker&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Street-art Graffiti UI tokens with concrete wall texture & spray accents */
+    :root {
+      --wall-bg: #f4efe6;
+      --wall-panel: #fffdf8;
+      --wall-recess: #ebe3d5;
+      --ink-main: #121316;
+      --ink-muted: #454a54;
+      --spray-pink: #ff2a85;
+      --spray-cyan: #00d2ff;
+      --spray-lime: #a3ff12;
+      --spray-amber: #ffbe0b;
+      --hard-shadow: 6px 6px 0px #121316;
+      --hard-shadow-lg: 10px 10px 0px #121316;
+      --hard-shadow-sm: 4px 4px 0px #121316;
+    }
+
+    html.dark {
+      --wall-bg: #101216;
+      --wall-panel: #181c22;
+      --wall-recess: #12151a;
+      --ink-main: #f8fafc;
+      --ink-muted: #a1a9b8;
+      --spray-pink: #ff2e93;
+      --spray-cyan: #00e5ff;
+      --spray-lime: #b8ff2c;
+      --spray-amber: #ffd000;
+      --hard-shadow: 6px 6px 0px #000000;
+      --hard-shadow-lg: 10px 10px 0px #000000;
+      --hard-shadow-sm: 4px 4px 0px #000000;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--wall-bg);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 42, 133, 0.12) 0%, transparent 26%),
+        radial-gradient(circle at 88% 14%, rgba(0, 210, 255, 0.13) 0%, transparent 28%),
+        radial-gradient(circle at 82% 84%, rgba(163, 255, 18, 0.11) 0%, transparent 26%),
+        radial-gradient(rgba(18, 19, 22, 0.08) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+      color: var(--ink-main);
+      font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    html.dark body {
+      background-image:
+        radial-gradient(circle at 14% 16%, rgba(255, 46, 147, 0.16) 0%, transparent 28%),
+        radial-gradient(circle at 86% 18%, rgba(0, 229, 255, 0.14) 0%, transparent 30%),
+        radial-gradient(circle at 78% 85%, rgba(184, 255, 44, 0.11) 0%, transparent 28%),
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+    }
+
+    .font-graffiti {
+      font-family: 'Bangers', 'Permanent Marker', 'Hind Siliguri', cursive;
+      letter-spacing: 0.04em;
+    }
+
+    .font-marker {
+      font-family: 'Permanent Marker', 'Hind Siliguri', cursive;
+    }
+
+    /* Graffiti sticker / concrete slab surfaces */
+    .graf-panel {
+      position: relative;
+      background: var(--wall-panel);
+      border: 3px solid var(--ink-main);
+      box-shadow: var(--hard-shadow-lg);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.25s ease;
+    }
+
+    .graf-card {
+      position: relative;
+      background: var(--wall-panel);
+      border: 3px solid var(--ink-main);
+      box-shadow: var(--hard-shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.25s ease;
+    }
+
+    .graf-card:hover {
+      transform: translate(-2px, -3px) rotate(-0.4deg);
+      box-shadow: 9px 10px 0px var(--ink-main);
+    }
+
+    .graf-card:nth-child(3n+2):hover {
+      transform: translate(-2px, -3px) rotate(0.45deg);
+    }
+
+    /* Spray-paint drip corner accent */
+    .graf-card::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      right: 18px;
+      width: 12px;
+      height: 16px;
+      background: var(--spray-pink);
+      border-left: 2px solid var(--ink-main);
+      border-right: 2px solid var(--ink-main);
+      border-bottom: 2px solid var(--ink-main);
+      border-bottom-left-radius: 999px;
+      border-bottom-right-radius: 999px;
+      pointer-events: none;
+    }
+
+    .graf-card:nth-child(3n+2)::after {
+      background: var(--spray-cyan);
+      height: 22px;
+    }
+
+    .graf-card:nth-child(3n)::after {
+      background: var(--spray-lime);
+      height: 14px;
+    }
+
+    .graf-well {
+      background: var(--wall-recess);
+      border: 2.5px solid var(--ink-main);
+      box-shadow: inset 3px 3px 0px rgba(0, 0, 0, 0.14);
+    }
+
+    /* Tactile street-sticker buttons */
+    .graf-btn {
+      background: var(--wall-panel);
+      color: var(--ink-main);
+      border: 2.5px solid var(--ink-main);
+      box-shadow: var(--hard-shadow-sm);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .graf-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px var(--ink-main);
+      background: var(--spray-amber);
+      color: #121316;
+    }
+
+    .graf-btn:active,
+    .graf-btn.is-active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--ink-main);
+      background: var(--spray-pink);
+      color: #ffffff;
+    }
+
+    .spray-title-stroke {
+      text-shadow: 3px 3px 0px var(--spray-pink), 6px 6px 0px var(--ink-main);
+    }
+
+    .text-graf-main {
+      color: var(--ink-main);
+    }
+
+    .text-graf-muted {
+      color: var(--ink-muted);
+    }
+
+    /* Custom street scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--wall-bg);
+      border-left: 2px solid var(--ink-main);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--spray-pink);
+      border: 2px solid var(--ink-main);
+    }
+  </style>
+</head>
+<body class="p-4 sm:p-6 md:p-8">
+  <!-- Main container -->
+  <div class="max-w-7xl mx-auto space-y-6 sm:space-y-8">
+    <!-- Top Graffiti Wall Header -->
+    <header class="graf-panel rounded-2xl p-5 sm:p-7">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="space-y-2">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider border-2 border-[var(--ink-main)] bg-[var(--spray-lime)] text-[#121316] shadow-[3px_3px_0px_var(--ink-main)] -rotate-1">
+              STREET ARCHIVE // BCS-QUOTES/1
+            </span>
+            <span id="total-count-badge" class="px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider border-2 border-[var(--ink-main)] bg-[var(--spray-cyan)] text-[#121316] shadow-[3px_3px_0px_var(--ink-main)] rotate-1">
+              0 Quotes
+            </span>
+          </div>
+          <h1 class="font-graffiti text-4xl sm:text-5xl md:text-6xl tracking-wide text-graf-main spray-title-stroke">
+            LITERARY &amp; HISTORICAL GRAFFITI
+          </h1>
+          <p class="text-sm sm:text-base text-graf-muted max-w-2xl font-medium">
+            Raw Bangla &amp; English literary lines, historical declarations, and sharp philosophical tags painted across a bold street-art wall.
+          </p>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="random-quote-btn"
+            type="button"
+            class="graf-btn rounded-xl px-4 py-3 text-sm font-bold uppercase tracking-wide flex items-center gap-2"
+            aria-label="Spotlight Random Quote"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Spray Spotlight</span>
+          </button>
+
+          <button
+            id="saved-filter-btn"
+            type="button"
+            class="graf-btn rounded-xl px-4 py-3 text-sm font-bold uppercase tracking-wide flex items-center gap-2"
+            aria-pressed="false"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+            </svg>
+            <span>Stashed (<span id="saved-count">0</span>)</span>
+          </button>
+
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            class="graf-btn rounded-xl p-3 text-sm font-bold flex items-center justify-center"
+            aria-label="Toggle Day Brick or Night Alley Theme"
+            title="Toggle Wall Theme"
+          >
+            <svg id="sun-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="moon-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Spotlight Mural Well -->
+      <div id="spotlight-box" class="mt-6 graf-well rounded-xl p-4 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-2 flex-1">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider">
+              <span class="px-2.5 py-0.5 rounded bg-[var(--spray-pink)] text-white border-2 border-[var(--ink-main)]">
+                Centerpiece Mural
+              </span>
+              <span id="spotlight-topic" class="px-2.5 py-0.5 rounded bg-[var(--spray-amber)] text-[#121316] border-2 border-[var(--ink-main)]"></span>
+            </div>
+            <p id="spotlight-text" class="text-lg sm:text-2xl font-bold leading-relaxed text-graf-main"></p>
+            <p id="spotlight-meaning" class="text-sm text-graf-muted hidden font-medium"></p>
+            <p id="spotlight-author" class="font-marker text-base sm:text-lg text-graf-main"></p>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button
+              id="spotlight-copy-btn"
+              type="button"
+              class="graf-btn rounded-xl px-3.5 py-2.5 text-xs font-bold uppercase tracking-wide flex items-center gap-1.5"
+            >
+              <span>Copy Tag</span>
+            </button>
+            <button
+              id="spotlight-next-btn"
+              type="button"
+              class="graf-btn rounded-xl px-3.5 py-2.5 text-xs font-bold uppercase tracking-wide flex items-center gap-1.5"
+            >
+              <span>Next Wall</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Search & Filter Bar -->
+    <section class="graf-panel rounded-2xl p-4 sm:p-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <!-- Recessed Search Input -->
+        <div class="md:col-span-6 relative">
+          <div class="graf-well rounded-xl flex items-center px-4 py-3 gap-3">
+            <svg class="w-5 h-5 text-graf-main shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Scan quotes, meanings, writers, or works..."
+              class="w-full bg-transparent text-sm sm:text-base font-medium text-graf-main placeholder:text-graf-muted focus:outline-none"
+            />
+            <button
+              id="clear-search-btn"
+              type="button"
+              class="text-xs font-bold uppercase hidden px-2.5 py-1 rounded-lg graf-btn"
+              aria-label="Clear search"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Author Filter -->
+        <div class="md:col-span-3">
+          <div class="graf-well rounded-xl px-3.5 py-2">
+            <label for="author-select" class="block text-[11px] font-bold uppercase tracking-wider text-graf-muted mb-0.5">
+              Writer Tag
+            </label>
+            <select
+              id="author-select"
+              class="w-full bg-transparent text-sm font-bold text-graf-main focus:outline-none cursor-pointer"
+            >
+              <option value="ALL">All Writers</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Topic / Work Filter -->
+        <div class="md:col-span-3">
+          <div class="graf-well rounded-xl px-3.5 py-2">
+            <label for="topic-select" class="block text-[11px] font-bold uppercase tracking-wider text-graf-muted mb-0.5">
+              Crew / Literary Work
+            </label>
+            <select
+              id="topic-select"
+              class="w-full bg-transparent text-sm font-bold text-graf-main focus:outline-none cursor-pointer"
+            >
+              <option value="ALL">All Topics &amp; Works</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Status & Reset -->
+      <div class="mt-4 pt-4 border-t-2 border-dashed border-[var(--ink-main)]/25 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-semibold text-graf-muted">
+        <div id="results-summary">Showing 0 quotes</div>
+        <button
+          id="reset-filters-btn"
+          type="button"
+          class="graf-btn rounded-xl px-3.5 py-2 text-xs font-bold uppercase tracking-wide"
+        >
+          Wipe Wall Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- Quotes Grid -->
+    <main>
+      <div id="quotes-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden graf-panel rounded-2xl p-10 text-center space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-xl graf-well flex items-center justify-center text-graf-main">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h2 class="font-graffiti text-2xl sm:text-3xl text-graf-main">BLANK WALL — NO MATCHES</h2>
+        <p class="text-sm text-graf-muted max-w-md mx-auto font-medium">
+          Try clearing your search tag, switching the writer or literary work filter, or leaving Stashed mode.
+        </p>
+      </div>
+    </main>
+
+    <!-- Load More / Pagination Bar -->
+    <footer id="pagination-footer" class="pt-2 pb-8 flex flex-col items-center gap-3">
+      <button
+        id="load-more-btn"
+        type="button"
+        class="graf-btn rounded-xl px-6 py-3.5 text-sm font-bold uppercase tracking-wide"
+      >
+        Load More Street Tags
+      </button>
+      <p class="text-xs font-semibold text-graf-muted">
+        Graffiti Street Wall UI • All quotes embedded from <code class="font-mono">quotes.json</code>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Non-blocking Graffiti Toast Notification -->
+  <div
+    id="toast-banner"
+    class="fixed bottom-5 right-5 z-50 graf-panel rounded-xl px-4 py-3 text-xs sm:text-sm font-bold text-graf-main opacity-0 pointer-events-none translate-y-3 transition-all duration-200 flex items-center gap-2.5"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="w-3 h-3 rounded-full bg-[var(--spray-lime)] border-2 border-[var(--ink-main)]"></span>
+    <span id="toast-message">Tag copied to clipboard</span>
+  </div>
+
+  <script>
+    /**
+     * Embedded dataset from quotes.json (schema: "bcs-quotes/1")
+     */
+    const QUOTES_DATA = {
+      "schema": "bcs-quotes/1",
+      "quotes": [
+        {
+          "id": "cq-84086ecefe9f",
+          "text": "\"আজ আমি প্রথমবারের মতো পৃথিবীর একমাত্র বিশ্ববিদ্যালয়ে দাঁড়িয়ে কথা বলছি, যেখানে জীবিতের চেয়ে শহীদের সংখ্যা বেশি।\"",
+          "meaning": "",
+          "author": "অদ্রে মারলো",
+          "topic": "1971 সালের ঐতিহাসিক সফর। বঙ্গবন্ধু শেখ মুজিবুর রহমানের ব্যক্তিগত আমন্ত্রণে অঁদ্রে মালরো 1973 সালের 21 এপ্রিল পাঁচ দিনের সফরে স্বাধীন বাংলাদেশে আসেন। এই সফরে তিনি ঢাকা, চট্টগ্রাম ও রাজশাহী ভ্রমণ করেন এবং আহত মুক্তিযোদ্ধা ও শিক্ষার্থীদের সাথে মতবিনিময় করেন।",
+          "addedAt": "2026-12-06T19:31:55.084963+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-fba52d7ae248",
+          "text": "ক্লান্ত, তবু ক্লান্তিহীন",
+          "meaning": "",
+          "author": "জীবনানন্দ দাস",
+          "topic": "",
+          "addedAt": "2026-12-06T19:31:55.251739+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-66b269a4db41",
+          "text": "Man is by nature a political animal",
+          "meaning": "",
+          "author": "Aristotle",
+          "topic": "",
+          "addedAt": "2026-12-06T19:31:55.407388+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-4632d13dfcce",
+          "text": "Speak softly and carry a big stick",
+          "meaning": "Negotiating calmly and politely while keeping real power or leverage in reserve in case talks fail",
+          "author": "Theodore Roosevelt",
+          "topic": "কুটনীতি",
+          "addedAt": "2026-12-06T19:31:55.562186+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-28bc1b1c6c2b",
+          "text": "Liberty, Equality, Fraternity",
+          "meaning": "স্বাধীনতা, সাম্য, ভ্রাতৃত্ব",
+          "author": "1789 French Revolution Slogan",
+          "topic": "",
+          "addedAt": "2026-12-06T19:31:55.731951+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-e52c38532fd5",
+          "text": "The unexamined life is not worth living",
+          "meaning": "means that going through life on autopilot without questioning your choices, beliefs, and purpose wastes your human potential.",
+          "author": "Socrates",
+          "topic": "",
+          "addedAt": "2026-12-06T19:31:55.897849+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-1bda0f74c605",
+          "text": "Workers of the world, unite!",
+          "meaning": "",
+          "author": "Karl Marx",
+          "topic": "",
+          "addedAt": "2026-12-06T19:31:56.064355+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-eec0943cd4fd",
+          "text": "That government is best which governs less.",
+          "meaning": "",
+          "author": "Henry David Thoreau",
+          "topic": "",
+          "addedAt": "2026-12-06T19:31:56.22458+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-56518be41216",
+          "text": "A thing of beauty is joy forever.",
+          "meaning": "",
+          "author": "John Keats",
+          "topic": "",
+          "addedAt": "2026-12-06T19:31:56.396687+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-4595ebe4207b",
+          "text": "Time is Money",
+          "meaning": "",
+          "author": "Benjamin Franklin",
+          "topic": "",
+          "addedAt": "2026-12-06T19:31:56.551865+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-e52c8a089feb",
+          "text": "ক্ষমতা মানুষকে নীতিগ্রস্ত করে কিন্তু চরম ক্ষমতা মানুষকে চরমভাবে দুর্নীতিগ্রস্ত করে",
+          "meaning": "",
+          "author": "বার্ট্রান্ড রাসেল",
+          "topic": "",
+          "addedAt": "2026-12-06T19:31:56.722868+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-42663c8181dc",
+          "text": "Justice delayed is Justice denied",
+          "meaning": "",
+          "author": "Gladstone",
+          "topic": "",
+          "addedAt": "2026-12-06T19:31:56.891082+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-3e39806f370d",
+          "text": "সাম্রাজ্যবাদ পুঁজিবাদের সর্বশেষ পর্যায়",
+          "meaning": "",
+          "author": "লেনিন",
+          "topic": "",
+          "addedAt": "2026-12-06T19:31:57.047671+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-bbd16310905d",
+          "text": "To be, or not to be, that is the question.",
+          "meaning": "",
+          "author": "William Shakespeare",
+          "topic": "Hamlet",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-3c025fc1e66e",
+          "text": "Frailty, thy name is woman!",
+          "meaning": "চাতুরতা, তোমার আরেক নাম নারী",
+          "author": "William Shakespeare",
+          "topic": "Hamlet",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-f3d4c1be5e02",
+          "text": "Brevity is the soul of wit.",
+          "meaning": "সংক্ষিপ্ততা রসিকতার প্রাণ",
+          "author": "William Shakespeare",
+          "topic": "Hamlet",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-126c6cf54de9",
+          "text": "When sorrows come, they come not single spies, but in battalions.",
+          "meaning": "",
+          "author": "William Shakespeare",
+          "topic": "Hamlet",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-c3aeb4edb0b7",
+          "text": "There is nothing either good or bad, but thinking makes it so.",
+          "meaning": "ভালো বা মন্দ বলতে পৃথিবীতে কিছুই নেই, চিন্তাই কোন কিছুকে ভালো বা মন্দ বানায়।",
+          "author": "William Shakespeare",
+          "topic": "Hamlet",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-d20ca37a498c",
+          "text": "All the world's a stage, and all the men and women merely players.",
+          "meaning": "সমগ্র পৃথিবীটাই রঙ্গমঞ্চ এবং সকল নর-নারী এ মঞ্চের অভিনেতা-অভিনেত্রী",
+          "author": "William Shakespeare",
+          "topic": "As You Like It",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-7ed99e5d1f11",
+          "text": "Sweet are the uses of adversity.",
+          "meaning": "দুঃখের প্রয়োজনীয়তা মধুর।",
+          "author": "William Shakespeare",
+          "topic": "As You Like It",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-f769ea419993",
+          "text": "And every fair from fair sometime declines / By chance, or nature's changing course, untrimmed;",
+          "meaning": "আর প্রতিটি সৌন্দর্যই একসময় ধসে যায় প্রিয়তমা, দূর্ঘটনাক্রমে কিংবা প্রকৃতির অমোঘ নিয়মে।",
+          "author": "William Shakespeare",
+          "topic": "Sonnet 18",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-502ac3a9ef6a",
+          "text": "All the perfumes of Arabia will not sweeten this little hand.",
+          "meaning": "",
+          "author": "William Shakespeare",
+          "topic": "Macbeth",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-a4d5406e6334",
+          "text": "Life's but a walking shadow, a poor player, / That struts and frets his hour upon the stage,",
+          "meaning": "",
+          "author": "William Shakespeare",
+          "topic": "Macbeth",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-b1d00cc90939",
+          "text": "What's in a name? That which we call a rose / By any other name would smell as sweet.",
+          "meaning": "",
+          "author": "William Shakespeare",
+          "topic": "Romeo and Juliet",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-14b8482c0351",
+          "text": "All that glitters is not gold.",
+          "meaning": "",
+          "author": "William Shakespeare",
+          "topic": "The Merchant of Venice",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-ca733deaa924",
+          "text": "The quality of mercy is not strain'd, / It droppeth as the gentle rain from heaven.",
+          "meaning": "",
+          "author": "William Shakespeare",
+          "topic": "The Merchant of Venice",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-8c8539561711",
+          "text": "Who would have thought Shylock was so unkind",
+          "meaning": "",
+          "author": "William Shakespeare",
+          "topic": "The Merchant of Venice",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-18ad7fc95a53",
+          "text": "O, beware, my lord, of jealousy; / It is the green-eyed monster which doth mock / The meat it feeds on.",
+          "meaning": "",
+          "author": "William Shakespeare",
+          "topic": "Othello",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-e975f3ff1207",
+          "text": "Men in rage strike those that wish them best.",
+          "meaning": "",
+          "author": "William Shakespeare",
+          "topic": "Othello",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-41b7dcd06659",
+          "text": "The robbed that smiles, steals something from the thief.",
+          "meaning": "",
+          "author": "William Shakespeare",
+          "topic": "Othello",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-1bb496a52ab9",
+          "text": "I am a man, more sinned against than sinning.",
+          "meaning": "আমি যতটা অন্যায় করেছি তার চেয়ে বেশি অন্যায় আমার সাথে করা হয়েছে",
+          "author": "William Shakespeare",
+          "topic": "King Lear",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-02d780c76d5b",
+          "text": "Many a true word hath been spoken in jest.",
+          "meaning": "",
+          "author": "William Shakespeare",
+          "topic": "King Lear",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-542b6cb959ba",
+          "text": "My love is richer than my tongue.",
+          "meaning": "আমার ভালোবাসা মুখে বোঝানো সম্ভব নয়।",
+          "author": "William Shakespeare",
+          "topic": "King Lear",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-0b8af9217c02",
+          "text": "How sharper than a serpent's tooth it is to have a thankless child!",
+          "meaning": "",
+          "author": "William Shakespeare",
+          "topic": "King Lear",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-b486fc99c2b3",
+          "text": "Cowards die many times before their deaths;",
+          "meaning": "ভীরুরা মরার আগে বার বার মরে কিন্তু সাহসীরা মরে একবার।",
+          "author": "William Shakespeare",
+          "topic": "Julius Caesar",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-32f88129d4cd",
+          "text": "Et tu, Brute? Then fall, Caesar!",
+          "meaning": "",
+          "author": "William Shakespeare",
+          "topic": "Julius Caesar",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-60ecae40509b",
+          "text": "Veni, Vidi, Vici.",
+          "meaning": "আসলাম, দেখলাম, জয় করলাম",
+          "author": "William Shakespeare",
+          "topic": "Julius Caesar",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-13824b421edd",
+          "text": "Uneasy lies the head that wears a crown",
+          "meaning": "মুকুট পরিহিত ব্যক্তি শান্তিতে ঘুমাতে পারে না",
+          "author": "William Shakespeare",
+          "topic": "King Henry-4",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-4ca399e04456",
+          "text": "Some are born great, some achieve greatness, and some have greatness thrust upon 'em.",
+          "meaning": "কেউ কেউ খ্যাতিমান হয়ে জন্মায়, কেউ কেউ খ্যাতি অর্জন করে এবং কারো কারো উপর খ্যাতি চাপিয়ে দেয়া হয়।",
+          "author": "William Shakespeare",
+          "topic": "Twelfth Night",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-096d93e2c10a",
+          "text": "The better part of Valour, is Discretion.",
+          "meaning": "",
+          "author": "William Shakespeare",
+          "topic": "Henry IV, Part 1",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-10cfd6f2a11e",
+          "text": "Age cannot wither her, nor custom stale her infinite variety.",
+          "meaning": "",
+          "author": "William Shakespeare",
+          "topic": "Antony and Cleopatra",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-bd4a6a870c9f",
+          "text": "The miserable have no other medicine but only hope.",
+          "meaning": "কেবল আশা করা ছাড়া হতভাগ্যদের আর কোন ঔষুধ নাই।",
+          "author": "William Shakespeare",
+          "topic": "Measure for Measure",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-b9e097665739",
+          "text": "I wandered lonely as a cloud / That floats on high o'er vales and hills, / When all at once I saw a crowd, / A host, of golden daffodils.",
+          "meaning": "",
+          "author": "William Wordsworth",
+          "topic": "I Wandered Lonely as a Cloud",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-5e191558ac7e",
+          "text": "The child is father of the man.",
+          "meaning": "",
+          "author": "William Wordsworth",
+          "topic": "My Heart Leaps Up",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-13075cb19ce3",
+          "text": "A thing of beauty is a joy forever: / Its loveliness increases; it will never pass into nothingness.",
+          "meaning": "সুন্দর জিনিস চিরকালই আনন্দায়ক",
+          "author": "John Keats",
+          "topic": "Endymion",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-4a27b2f303af",
+          "text": "Heard melodies are sweet, but those unheard are sweeter.",
+          "meaning": "যাকে কভু দেখিনি, সে বড় সুন্দরি",
+          "author": "John Keats",
+          "topic": "Ode on a Grecian Urn",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-17235e7f2111",
+          "text": "Beauty is truth, truth beauty.",
+          "meaning": "",
+          "author": "John Keats",
+          "topic": "Ode on a Grecian Urn",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-0b2d1eef4996",
+          "text": "Where are the songs of spring? Aye, where are they? / Think not of them, thou hast thy music too.",
+          "meaning": "",
+          "author": "John Keats",
+          "topic": "To Autumn",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-ccf010b41a12",
+          "text": "If winter comes, can spring be far behind?",
+          "meaning": "শীত যদি আসে, বসন্ত কি দূরে থাকতে পারে?",
+          "author": "Percy Bysshe Shelley",
+          "topic": "Ode to the West Wind",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-efc204f12272",
+          "text": "Oh, lift me as a wave, a leaf, a cloud! / I fall upon the thorns of life! / I bleed!",
+          "meaning": "",
+          "author": "Percy Bysshe Shelley",
+          "topic": "Ode to the West Wind",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-3194675a3101",
+          "text": "My name is Ozymandias, king of kings: / Look on my works, ye Mighty, and despair!",
+          "meaning": "",
+          "author": "Percy Bysshe Shelley",
+          "topic": "Ozymandias",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-019be78fbe63",
+          "text": "Our sweetest songs are those that tell of saddest thought.",
+          "meaning": "বিরহের গানই হলো মধুর গান",
+          "author": "Percy Bysshe Shelley",
+          "topic": "To a Skylark",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-664b10bcec13",
+          "text": "Poets are the unacknowledged legislators of the world.",
+          "meaning": "",
+          "author": "Percy Bysshe Shelley",
+          "topic": "A Defence of Poetry",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-035c809fdb0b",
+          "text": "Water, water, every where, / And all the boards did shrink; / Water, water, every where, / Nor any drop to drink.",
+          "meaning": "",
+          "author": "Samuel Taylor Coleridge",
+          "topic": "The Rime of the Ancient Mariner",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-74ac1e484416",
+          "text": "Alone, alone, all, all alone, / Alone on a wide, wide sea...",
+          "meaning": "",
+          "author": "Samuel Taylor Coleridge",
+          "topic": "The Rime of the Ancient Mariner",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-37cd427bc87e",
+          "text": "He prayeth best, who loveth best / All things both great and small.",
+          "meaning": "জীবে প্রেম করে যেইজন, সেইজন সেবিছে ঈশ্বর।",
+          "author": "Samuel Taylor Coleridge",
+          "topic": "The Rime of the Ancient Mariner",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-00b0c2882eaf",
+          "text": "Man's love is of man's life a thing apart, / 'Tis woman's whole existence.",
+          "meaning": "",
+          "author": "Lord Byron",
+          "topic": "Don Juan",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-b2d058156d0d",
+          "text": "She walks in beauty, like the night / of cloudless climes and starry skies.",
+          "meaning": "",
+          "author": "Lord Byron",
+          "topic": "Hebrew Melodies",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-6bd76087bf00",
+          "text": "The old order changeth, yielding place to new.",
+          "meaning": "",
+          "author": "Alfred, Lord Tennyson",
+          "topic": "Morte d'Arthur",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-d1ea53b31148",
+          "text": "Into the valley of death rode the six hundred.",
+          "meaning": "",
+          "author": "Alfred, Lord Tennyson",
+          "topic": "The Charge of the Light Brigade",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-cca7ceee9315",
+          "text": "Made weak by time and fate, but strong in will / To strive, to seek, to find, and not to yield.",
+          "meaning": "",
+          "author": "Alfred, Lord Tennyson",
+          "topic": "Ulysses",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-837c7127c088",
+          "text": "The mirror crack'd from side to side; / 'The curse is come upon me,' cried / The Lady of Shalott.",
+          "meaning": "",
+          "author": "Alfred, Lord Tennyson",
+          "topic": "The Lady of Shalott",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-d91e64614752",
+          "text": "Tears, idle tears, I know not what they mean, / Tears from the depth of some divine despair.",
+          "meaning": "",
+          "author": "Alfred, Lord Tennyson",
+          "topic": "The Princess",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-4b245151fce5",
+          "text": "For God's sake hold your tongue, and let me love.",
+          "meaning": "\"দোহাই তোদের, একটুকু চুপ কর, ভালবাসিবারে দে মোরে অবসর\"",
+          "author": "John Donne",
+          "topic": "The Canonization",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-5e093c6ca9bc",
+          "text": "Full many a flower is born to blush unseen, / and waste its sweetness on desert air.",
+          "meaning": "পথের ধারে নাম না জানা শত ফুল যে ফুটে।",
+          "author": "Thomas Gray",
+          "topic": "Elegy Written in a Country Churchyard",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-970f8f26d5ce",
+          "text": "Where ignorance is bliss, it is folly to be wise",
+          "meaning": "",
+          "author": "Thomas Gray",
+          "topic": "Ode on a Grecian Urn",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-c017e554d567",
+          "text": "For there is no friend like a sister, / In calm or stormy weather.",
+          "meaning": "",
+          "author": "Christina Rossetti",
+          "topic": "Goblin Market",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-4ec69de6282c",
+          "text": "Remember me when I am gone away, / Gone far away into the silent land.",
+          "meaning": "",
+          "author": "Christina Rossetti",
+          "topic": "Remember",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-475bdfdb3e44",
+          "text": "All changed, changed utterly: / A terrible beauty is born.",
+          "meaning": "",
+          "author": "W.B. Yeats",
+          "topic": "Easter 1916",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-219e64c4c2f5",
+          "text": "April is the cruellest month, breeding lilacs out of the dead land, mixing...",
+          "meaning": "",
+          "author": "T.S. Eliot",
+          "topic": "The Waste Land",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-28e73225e8bf",
+          "text": "This is the way the world ends, / Not with a bang but a whimper.",
+          "meaning": "",
+          "author": "T.S. Eliot",
+          "topic": "The Hollow Men",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-3e433dfb580b",
+          "text": "Two roads diverged in a wood, and I—I took the one less traveled by, / And that has made all the difference.",
+          "meaning": "",
+          "author": "Robert Frost",
+          "topic": "The Road Not Taken",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-ef5b6d6bc962",
+          "text": "Time held me green and dying / Though I sang in my chains like the sea.",
+          "meaning": "",
+          "author": "Dylan Thomas",
+          "topic": "Fern Hill",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-0f3613a8148d",
+          "text": "Sweet Helen, make me immortal with a kiss.",
+          "meaning": "",
+          "author": "Christopher Marlowe",
+          "topic": "Doctor Faustus",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-865d9f8fd083",
+          "text": "Was this the face that launch'd a thousand ships, / And burnt the topless towers of Ilium?",
+          "meaning": "",
+          "author": "Christopher Marlowe",
+          "topic": "Doctor Faustus",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-aeb207e607d2",
+          "text": "Better to reign in Hell, than serve in Heaven.",
+          "meaning": "",
+          "author": "John Milton",
+          "topic": "Paradise Lost",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-6d2d3c9b3301",
+          "text": "The mind is its own place, and in itself can make a heaven of hell, a hell of heaven.",
+          "meaning": "",
+          "author": "John Milton",
+          "topic": "Paradise Lost",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-e2a2bf36cac4",
+          "text": "The childhood shows the man, as morning shows the day.",
+          "meaning": "যারে নয়ে হয় না, তারে নব্বইয়েও হয় না",
+          "author": "John Milton",
+          "topic": "Paradise Regained",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-c89a3e95b1ba",
+          "text": "To err is human, to forgive is divine.",
+          "meaning": "মানুষ মাত্রই ভুলের অধীন; আর ক্ষমা স্বর্গীয়।",
+          "author": "Alexander Pope",
+          "topic": "An Essay on Criticism",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-08d511450e4d",
+          "text": "Fools rush in where angels fear to tread.",
+          "meaning": "কত হাতি গেল তল, মশা বলে কত জল",
+          "author": "Alexander Pope",
+          "topic": "An Essay on Criticism",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-660ae36d5872",
+          "text": "A little learning is a dangerous thing",
+          "meaning": "অল্পবিদ্যা ভয়ংকর",
+          "author": "Alexander Pope",
+          "topic": "An Essay on Criticism",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-e1b6defaf13c",
+          "text": "What mighty contests rise from trivial things.",
+          "meaning": "",
+          "author": "Alexander Pope",
+          "topic": "The Rape of the Lock",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-2f2147adb5e7",
+          "text": "It is impossible to love and to be wise",
+          "meaning": "জ্ঞানীরা প্রেমে পড়ে না।",
+          "author": "Francis Bacon",
+          "topic": "Of Love",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-a4f9d418ea27",
+          "text": "A good friend is another himself.",
+          "meaning": "একজন ভালো বন্ধু হলো নিজেরই অন্য সত্ত্বা।",
+          "author": "Francis Bacon",
+          "topic": "",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-9fbbe3aa1d10",
+          "text": "Opportunity makes a thief",
+          "meaning": "সুযোগই মানুষকে চোর বানায়",
+          "author": "Francis Bacon",
+          "topic": "",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-bf1c99b4b323",
+          "text": "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.",
+          "meaning": "",
+          "author": "Jane Austen",
+          "topic": "Pride and Prejudice",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-7eb3d4abaf1a",
+          "text": "To wish was to hope, and to hope was to expect.",
+          "meaning": "",
+          "author": "Jane Austen",
+          "topic": "Sense and Sensibility",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-5d5a71b75cba",
+          "text": "It was the best of times, it was the worst of times.",
+          "meaning": "",
+          "author": "Charles Dickens",
+          "topic": "A Tale of Two Cities",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-33da3d85bd15",
+          "text": "I am no bird; and no net ensnares me: I am a free human being with an independent will.",
+          "meaning": "",
+          "author": "Charlotte Brontë",
+          "topic": "Jane Eyre",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-b7983c223c41",
+          "text": "Whatever our souls are made of, his and mine are the same.",
+          "meaning": "",
+          "author": "Emily Brontë",
+          "topic": "Wuthering Heights",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-545c93731d33",
+          "text": "It is never too late to be wise.",
+          "meaning": "",
+          "author": "Daniel Defoe",
+          "topic": "Robinson Crusoe",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-6fd4f74f0828",
+          "text": "Every man desires to live long, but no man wishes to be old.",
+          "meaning": "",
+          "author": "Jonathan Swift",
+          "topic": "Gulliver's Travels",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-0316b0e5ae9e",
+          "text": "Satire is a sort of glass, wherein beholders do generally discover everybody's face but their own.",
+          "meaning": "",
+          "author": "Jonathan Swift",
+          "topic": "Gulliver's Travels",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-0f7a1cbfd283",
+          "text": "The world is full of fools, and he who would not see it should live alone and smash his mirror.",
+          "meaning": "",
+          "author": "Samuel Richardson",
+          "topic": "Clarissa",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-1f8d8011a87d",
+          "text": "To rob the public, indeed, is a crime, but to cheat an individual is only a fashion.",
+          "meaning": "",
+          "author": "Henry Fielding",
+          "topic": "Tom Jones",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-b918411de930",
+          "text": "I ought to be thy Adam, but I am rather the fallen angel.",
+          "meaning": "",
+          "author": "Mary Shelley",
+          "topic": "Frankenstein",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-bb15f8e0b2cf",
+          "text": "It is never too late to be what you might have been.",
+          "meaning": "",
+          "author": "George Eliot",
+          "topic": "Middlemarch",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-c55af0a9dd75",
+          "text": "Our deeds determine us, as much as we determine our deeds.",
+          "meaning": "",
+          "author": "George Eliot",
+          "topic": "Adam Bede",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-8d1f85a90296",
+          "text": "Happiness is but an occasional episode in the general drama of pain.",
+          "meaning": "",
+          "author": "Thomas Hardy",
+          "topic": "The Mayor of Casterbridge",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-f1262d91510b",
+          "text": "The world is a looking glass, and gives back to every man the reflection of his own face.",
+          "meaning": "",
+          "author": "William Makepeace Thackeray",
+          "topic": "Vanity Fair",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-9454bcfa56a7",
+          "text": "All human beings, as we meet them, are commingled out of good and evil.",
+          "meaning": "",
+          "author": "Robert Louis Stevenson",
+          "topic": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-469a5a96cfc7",
+          "text": "We are all in the gutter, but some of us are looking at the stars.",
+          "meaning": "",
+          "author": "Oscar Wilde",
+          "topic": "Lady Windermere's Fan",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-a0817d2ff24d",
+          "text": "Adventures do occur, but not punctually.",
+          "meaning": "",
+          "author": "E.M. Forster",
+          "topic": "A Passage to India",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-781e54ff423c",
+          "text": "Life isn't about finding yourself. Life is about creating yourself.",
+          "meaning": "",
+          "author": "George Bernard Shaw",
+          "topic": "Mrs. Warren's Profession",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-631714f04f55",
+          "text": "It is a funny thing about life; if you refuse to accept anything but the best, you very often get it.",
+          "meaning": "",
+          "author": "W. Somerset Maugham",
+          "topic": "The Razor's Edge",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-731b8d0d97a0",
+          "text": "A woman must have money and a room of her own if she is to write fiction.",
+          "meaning": "",
+          "author": "Virginia Woolf",
+          "topic": "A Room of One's Own",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-60ba4e674334",
+          "text": "He travels the fastest who travels alone.",
+          "meaning": "",
+          "author": "Rudyard Kipling",
+          "topic": "The Second Jungle Book",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-6f2642b85793",
+          "text": "Think you're escaping and run into yourself. Longest way round is the shortest way home.",
+          "meaning": "",
+          "author": "James Joyce",
+          "topic": "Ulysses",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-f28e9e10f2ca",
+          "text": "The world breaks everyone, and afterward, many are strong at the broken places.",
+          "meaning": "",
+          "author": "Ernest Hemingway",
+          "topic": "A Farewell to Arms",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-2300969a4a3a",
+          "text": "Man is not made for defeat. A man can be destroyed but not defeated.",
+          "meaning": "",
+          "author": "Ernest Hemingway",
+          "topic": "The Old Man and the Sea",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-f761fd965ba0",
+          "text": "The creatures outside looked from pig to man, and from man to pig, and from pig to man again; but already it was impossible to say which was which.",
+          "meaning": "",
+          "author": "George Orwell",
+          "topic": "Animal Farm",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-f83bbab4f44c",
+          "text": "All animals are equal, but some animals are more equal than others.",
+          "meaning": "",
+          "author": "George Orwell",
+          "topic": "Animal Farm",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-346362eed4c1",
+          "text": "There are no hard distinctions between what is real and what is unreal, nor between what is true and what is false.",
+          "meaning": "",
+          "author": "Harold Pinter",
+          "topic": "The Birthday Party",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-be70237f9224",
+          "text": "The end of the world? No, the world never ends. It just changes.",
+          "meaning": "",
+          "author": "Doris Lessing",
+          "topic": "",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-6a58eb01fdbf",
+          "text": "It is not true that people stop pursuing dreams because they grow old, they grow old because they stop pursuing dreams.",
+          "meaning": "",
+          "author": "Gabriel García Márquez",
+          "topic": "One Hundred Years of Solitude",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-68d4669bbfe7",
+          "text": "Love is not a consolation. It is light.",
+          "meaning": "",
+          "author": "Gabriel García Márquez",
+          "topic": "Love in the Time of Cholera",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-bc9c93849474",
+          "text": "The white man is very clever. He came quietly and peaceably with his religion. We were amused at his foolishness and allowed him to stay. Now he has won our brothers, and our clan can no longer act like one. He has put a knife on the things that held us together and we have fallen apart.",
+          "meaning": "",
+          "author": "Chinua Achebe",
+          "topic": "Things Fall Apart",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-077d73f28b0c",
+          "text": "You wanna fly, you got to give up the thing that weighs you down.",
+          "meaning": "",
+          "author": "Toni Morrison",
+          "topic": "Song of Solomon",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-ee65adadc4f9",
+          "text": "Better never means better for everyone... It always means worse for some.",
+          "meaning": "",
+          "author": "Margaret Atwood",
+          "topic": "The Handmaid's Tale",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-d2dfdc38c7bf",
+          "text": "Pain is inevitable. Suffering is optional.",
+          "meaning": "",
+          "author": "Haruki Murakami",
+          "topic": "What I Talk About When I Talk About Running",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-c7480ac80153",
+          "text": "There was another life that I might have had, but I am having this one.",
+          "meaning": "",
+          "author": "Kazuo Ishiguro",
+          "topic": "Never Let Me Go",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-cff5ac0805ab",
+          "text": "There's really no such thing as the 'voiceless'. There are only the deliberately silenced, or the preferably unheard.",
+          "meaning": "",
+          "author": "Arundhati Roy",
+          "topic": "The God of Small Things",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-b6e71f4286e3",
+          "text": "Cover her face; mine eyes dazzle: she died young.",
+          "meaning": "",
+          "author": "John Webster",
+          "topic": "The Duchess of Malfi",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-7d62cf56252e",
+          "text": "Whether we fall by ambition, blood or lust, Like diamonds we are cut with our own dust.",
+          "meaning": "",
+          "author": "John Webster",
+          "topic": "",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-14b3e6853254",
+          "text": "What a rare punishment is avarice to itself.",
+          "meaning": "",
+          "author": "Ben Jonson",
+          "topic": "Volpone",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-f26c97be9f36",
+          "text": "A good poet's made, as well as born.",
+          "meaning": "",
+          "author": "Ben Jonson",
+          "topic": "Timber: or, Discoveries",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-4e98d9f44d02",
+          "text": "Know thyself.",
+          "meaning": "নিজেকে জানো",
+          "author": "Socrates",
+          "topic": "",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-0b4e65fd8798",
+          "text": "Charity begins at home, is the voice of the world:",
+          "meaning": "",
+          "author": "Sir Thomas Browne",
+          "topic": "Religio Medici",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-ae3f230e5386",
+          "text": "Justice hurried is justice buried",
+          "meaning": "তাড়াহুড়া করে বিচার করা মানে ন্যায়বিচারকে কবর দেওয়া।",
+          "author": "Gladstone",
+          "topic": "",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-996c9fa16029",
+          "text": "Man's conscience is the oracle of God.",
+          "meaning": "মানুষের বিবেক ঈশ্বরের যাজক",
+          "author": "Samuel Butler",
+          "topic": "",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-a2945e77da54",
+          "text": "Self preservation is the first law of nature.",
+          "meaning": "প্রথমে নিজেকে বাঁচানোই প্রকৃতির প্রথম আইন।",
+          "author": "Rousseau",
+          "topic": "",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-48aaab3ceb24",
+          "text": "Man is born free and everywhere he is in chains",
+          "meaning": "মানুষ স্বাধীন হতে জন্মলাভ করে কিন্তু সর্বত্রই সে শৃঙ্খলাবদ্ধ।",
+          "author": "Rousseau",
+          "topic": "",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-ae715e4ace08",
+          "text": "Pain is the outcome of sin",
+          "meaning": "যন্ত্রণা হলো পাপের ফল",
+          "author": "Gautam Buddha",
+          "topic": "",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-50b594aec074",
+          "text": "I disapprove of what you say, but I will defend to death your right to say it.",
+          "meaning": "আমি তোমার কথা না মানতে পারি কিন্তু আমৃত্যু তোমার কথা বলার অধিকার রক্ষা করব।",
+          "author": "Voltaire",
+          "topic": "",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-c9059a20286f",
+          "text": "Eternal vigilance is the price of liberty.",
+          "meaning": "স্বাধীনতা অর্জনের চেয়ে রক্ষা করা কঠিন।",
+          "author": "Thomas Jefferson",
+          "topic": "",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-1093a95f18cd",
+          "text": "Eureka! Eureka! (I have found it)",
+          "meaning": "",
+          "author": "Archimedes",
+          "topic": "",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-033953bc81d5",
+          "text": "Riches are not the end of life, but an instrument of life.",
+          "meaning": "সম্পদ জীবনের লক্ষ্য নয়, জীবনধারণের উপকরণ মাত্র",
+          "author": "H.W. Beecher",
+          "topic": "",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-726cece754bd",
+          "text": "Government of the people, by the people, for the people",
+          "meaning": "",
+          "author": "Abraham Lincoln",
+          "topic": "",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-58afa3ad57c9",
+          "text": "I have a dream that one day this nation will live out the true meaning of its creed that all men are created equal.",
+          "meaning": "",
+          "author": "Martin Luther King (Jr.)",
+          "topic": "",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        },
+        {
+          "id": "cq-39ba4ed5f55a",
+          "text": "Ignorance is not innocence but sin",
+          "meaning": "",
+          "author": "Robert Browning",
+          "topic": "",
+          "addedAt": "2026-12-07T14:00:00+00:00",
+          "shared": true,
+          "origin": "community"
+        }
+      ]
+    };
+
+    // Application state
+    const state = {
+      quotes: shuffleQuotes(Array.isArray(QUOTES_DATA.quotes) ? QUOTES_DATA.quotes : []),
+      search: "",
+      author: "ALL",
+      topic: "ALL",
+      savedOnly: false,
+      savedIds: new Set(),
+      spotlightQuote: null,
+      visibleCount: 18,
+      pageSize: 18
+    };
+
+    /**
+     * Fisher-Yates shuffle so quote serial order changes on every refresh
+     */
+    function shuffleQuotes(list) {
+      const copy = [...list];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // DOM element references
+    const els = {
+      totalCountBadge: document.getElementById("total-count-badge"),
+      savedCount: document.getElementById("saved-count"),
+      savedFilterBtn: document.getElementById("saved-filter-btn"),
+      randomQuoteBtn: document.getElementById("random-quote-btn"),
+      themeToggleBtn: document.getElementById("theme-toggle-btn"),
+      sunIcon: document.getElementById("sun-icon"),
+      moonIcon: document.getElementById("moon-icon"),
+      spotlightText: document.getElementById("spotlight-text"),
+      spotlightMeaning: document.getElementById("spotlight-meaning"),
+      spotlightAuthor: document.getElementById("spotlight-author"),
+      spotlightTopic: document.getElementById("spotlight-topic"),
+      spotlightCopyBtn: document.getElementById("spotlight-copy-btn"),
+      spotlightNextBtn: document.getElementById("spotlight-next-btn"),
+      searchInput: document.getElementById("search-input"),
+      clearSearchBtn: document.getElementById("clear-search-btn"),
+      authorSelect: document.getElementById("author-select"),
+      topicSelect: document.getElementById("topic-select"),
+      resultsSummary: document.getElementById("results-summary"),
+      resetFiltersBtn: document.getElementById("reset-filters-btn"),
+      quotesGrid: document.getElementById("quotes-grid"),
+      emptyState: document.getElementById("empty-state"),
+      paginationFooter: document.getElementById("pagination-footer"),
+      loadMoreBtn: document.getElementById("load-more-btn"),
+      toastBanner: document.getElementById("toast-banner"),
+      toastMessage: document.getElementById("toast-message")
+    };
+
+    let toastTimer = null;
+
+    /**
+     * Show a non-blocking neumorphic toast notification
+     */
+    function showToast(message) {
+      els.toastMessage.textContent = message;
+      els.toastBanner.classList.remove("opacity-0", "pointer-events-none", "translate-y-3");
+      els.toastBanner.classList.add("opacity-100", "translate-y-0");
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        els.toastBanner.classList.remove("opacity-100", "translate-y-0");
+        els.toastBanner.classList.add("opacity-0", "pointer-events-none", "translate-y-3");
+      }, 2200);
+    }
+
+    /**
+     * Copy text using execCommand fallback for sandboxed iframes
+     */
+    function copyToClipboard(text, label = "Quote copied to clipboard") {
+      try {
+        const tempArea = document.createElement("textarea");
+        tempArea.value = text;
+        tempArea.setAttribute("readonly", "");
+        tempArea.style.position = "fixed";
+        tempArea.style.left = "-9999px";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        const successful = document.execCommand("copy");
+        document.body.removeChild(tempArea);
+        showToast(successful ? label : "Unable to copy in this environment");
+      } catch (err) {
+        showToast("Copy failed");
+      }
+    }
+
+    /**
+     * Safe HTML escaping for dynamic text injection
+     */
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /**
+     * Load persisted saved quote IDs and default to day light theme unless explicitly saved as dark
+     */
+    function loadPreferences() {
+      try {
+        const savedRaw = localStorage.getItem("bcs_neu_saved_ids");
+        if (savedRaw) {
+          const parsed = JSON.parse(savedRaw);
+          if (Array.isArray(parsed)) {
+            state.savedIds = new Set(parsed);
+          }
+        }
+      } catch (e) {
+        state.savedIds = new Set();
+      }
+
+      try {
+        const savedTheme = localStorage.getItem("bcs_neu_theme");
+        applyTheme(savedTheme === "dark");
+      } catch (e) {
+        applyTheme(false);
+      }
+    }
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle("dark", isDark);
+      els.sunIcon.classList.toggle("hidden", !isDark);
+      els.moonIcon.classList.toggle("hidden", isDark);
+      try {
+        localStorage.setItem("bcs_neu_theme", isDark ? "dark" : "light");
+      } catch (e) {
+        // Ignore storage errors in restricted contexts
+      }
+    }
+
+    function persistSavedIds() {
+      try {
+        localStorage.setItem("bcs_neu_saved_ids", JSON.stringify([...state.savedIds]));
+      } catch (e) {
+        // Ignore storage errors in restricted contexts
+      }
+      els.savedCount.textContent = state.savedIds.size;
+    }
+
+    /**
+     * Populate unique Authors and Topics dropdowns
+     */
+    function populateFilters() {
+      const authors = [...new Set(state.quotes.map(q => q.author).filter(Boolean))].sort((a, b) =>
+        a.localeCompare(b, ["en", "bn"])
+      );
+      const topics = [...new Set(state.quotes.map(q => q.topic).filter(Boolean))].sort((a, b) =>
+        a.localeCompare(b, ["en", "bn"])
+      );
+
+      authors.forEach(author => {
+        const opt = document.createElement("option");
+        opt.value = author;
+        opt.textContent = author;
+        els.authorSelect.appendChild(opt);
+      });
+
+      topics.forEach(topic => {
+        const opt = document.createElement("option");
+        opt.value = topic;
+        const shortLabel = topic.length > 52 ? topic.slice(0, 49) + "..." : topic;
+        opt.textContent = shortLabel;
+        opt.title = topic;
+        els.topicSelect.appendChild(opt);
+      });
+    }
+
+    /**
+     * Update Spotlight Quote card
+     */
+    function setSpotlightQuote(quote) {
+      if (!quote) return;
+      state.spotlightQuote = quote;
+      els.spotlightText.textContent = quote.text;
+      els.spotlightAuthor.textContent = `— ${quote.author || "Unknown Author"}`;
+
+      if (quote.meaning && quote.meaning.trim()) {
+        els.spotlightMeaning.textContent = `Meaning / Translation: ${quote.meaning}`;
+        els.spotlightMeaning.classList.remove("hidden");
+      } else {
+        els.spotlightMeaning.textContent = "";
+        els.spotlightMeaning.classList.add("hidden");
+      }
+
+      if (quote.topic && quote.topic.trim()) {
+        const topicBadge = quote.topic.length > 46 ? quote.topic.slice(0, 43) + "..." : quote.topic;
+        els.spotlightTopic.textContent = topicBadge;
+        els.spotlightTopic.title = quote.topic;
+        els.spotlightTopic.classList.remove("hidden");
+      } else {
+        els.spotlightTopic.classList.add("hidden");
+      }
+    }
+
+    function pickRandomSpotlight() {
+      const pool = getFilteredQuotes();
+      const source = pool.length > 0 ? pool : state.quotes;
+      if (source.length === 0) return;
+      const randomIndex = Math.floor(Math.random() * source.length);
+      setSpotlightQuote(source[randomIndex]);
+    }
+
+    /**
+     * Filter quotes based on search, author, topic, and saved status
+     */
+    function getFilteredQuotes() {
+      const q = state.search.trim().toLowerCase();
+
+      return state.quotes.filter(item => {
+        if (state.savedOnly && !state.savedIds.has(item.id)) {
+          return false;
+        }
+        if (state.author !== "ALL" && item.author !== state.author) {
+          return false;
+        }
+        if (state.topic !== "ALL" && item.topic !== state.topic) {
+          return false;
+        }
+        if (q) {
+          const hay = `${item.text || ""} ${item.meaning || ""} ${item.author || ""} ${item.topic || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    /**
+     * Render quote cards and update counters/pagination
+     */
+    function render() {
+      const filtered = getFilteredQuotes();
+      const total = filtered.length;
+      const visibleItems = filtered.slice(0, state.visibleCount);
+
+      els.totalCountBadge.textContent = `${state.quotes.length} Quotes`;
+      els.savedCount.textContent = state.savedIds.size;
+
+      if (total === 0) {
+        els.resultsSummary.textContent = "Showing 0 quotes";
+      } else {
+        els.resultsSummary.textContent = `Showing ${visibleItems.length} of ${total} matching quote${total === 1 ? "" : "s"}`;
+      }
+
+      if (visibleItems.length === 0) {
+        els.quotesGrid.innerHTML = "";
+        els.emptyState.classList.remove("hidden");
+        els.paginationFooter.classList.add("hidden");
+        return;
+      }
+
+      els.emptyState.classList.add("hidden");
+      els.paginationFooter.classList.remove("hidden");
+
+      const tagColors = [
+        "bg-[var(--spray-pink)] text-white",
+        "bg-[var(--spray-cyan)] text-[#121316]",
+        "bg-[var(--spray-lime)] text-[#121316]",
+        "bg-[var(--spray-amber)] text-[#121316]"
+      ];
+
+      els.quotesGrid.innerHTML = visibleItems
+        .map((quote, idx) => {
+          const isSaved = state.savedIds.has(quote.id);
+          const hasMeaning = Boolean(quote.meaning && quote.meaning.trim());
+          const hasTopic = Boolean(quote.topic && quote.topic.trim());
+          const badgeStyle = tagColors[idx % tagColors.length];
+
+          return `
+            <article class="graf-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5" data-id="${escapeHtml(quote.id)}">
+              <div class="space-y-3.5">
+                <div class="flex items-start justify-between gap-3">
+                  <span class="inline-flex items-center px-3 py-1 rounded-md border-2 border-[var(--ink-main)] text-[11px] font-bold uppercase tracking-wider ${badgeStyle}">
+                    ${escapeHtml(quote.origin || "street-tag")}
+                  </span>
+                  <button
+                    type="button"
+                    class="bookmark-btn graf-btn rounded-xl p-2.5 ${isSaved ? "is-active" : ""}"
+                    data-action="bookmark"
+                    data-id="${escapeHtml(quote.id)}"
+                    aria-label="${isSaved ? "Remove from stashed" : "Stash quote"}"
+                    aria-pressed="${isSaved}"
+                    title="${isSaved ? "Stashed" : "Stash quote"}"
+                  >
+                    <svg class="w-4 h-4 ${isSaved ? "fill-current" : ""}" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                    </svg>
+                  </button>
+                </div>
+
+                <blockquote class="text-base sm:text-lg font-bold leading-relaxed text-graf-main">
+                  ${escapeHtml(quote.text)}
+                </blockquote>
+
+                ${
+                  hasMeaning
+                    ? `<div class="graf-well rounded-xl p-3.5 text-xs sm:text-sm text-graf-muted leading-relaxed">
+                        <span class="font-bold uppercase tracking-wider text-graf-main mr-1">Meaning:</span> ${escapeHtml(quote.meaning)}
+                      </div>`
+                    : ""
+                }
+
+                ${
+                  hasTopic
+                    ? `<div class="graf-well rounded-xl px-3.5 py-2.5 text-xs text-graf-muted leading-relaxed">
+                        <span class="font-bold uppercase tracking-wider text-graf-main text-[10px] mr-1.5">Context / Work:</span>
+                        <span>${escapeHtml(quote.topic)}</span>
+                      </div>`
+                    : ""
+                }
+              </div>
+
+              <div class="pt-3 border-t-2 border-dashed border-[var(--ink-main)]/20 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-marker text-sm sm:text-base text-graf-main truncate">
+                    ${escapeHtml(quote.author || "Unknown Writer")}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="copy-btn graf-btn rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-wide shrink-0 flex items-center gap-1.5"
+                  data-action="copy"
+                  data-id="${escapeHtml(quote.id)}"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      if (visibleItems.length < total) {
+        els.loadMoreBtn.classList.remove("hidden");
+        els.loadMoreBtn.textContent = `Load More Street Tags (${total - visibleItems.length} remaining)`;
+      } else {
+        els.loadMoreBtn.classList.add("hidden");
+      }
+    }
+
+    /**
+     * Wire up event listeners
+     */
+    function bindEvents() {
+      els.themeToggleBtn.addEventListener("click", () => {
+        const isCurrentlyDark = document.documentElement.classList.contains("dark");
+        applyTheme(!isCurrentlyDark);
+      });
+
+      els.searchInput.addEventListener("input", e => {
+        state.search = e.target.value;
+        state.visibleCount = state.pageSize;
+        els.clearSearchBtn.classList.toggle("hidden", !state.search.trim());
+        render();
+      });
+
+      els.clearSearchBtn.addEventListener("click", () => {
+        els.searchInput.value = "";
+        state.search = "";
+        state.visibleCount = state.pageSize;
+        els.clearSearchBtn.classList.add("hidden");
+        render();
+      });
+
+      els.authorSelect.addEventListener("change", e => {
+        state.author = e.target.value;
+        state.visibleCount = state.pageSize;
+        render();
+      });
+
+      els.topicSelect.addEventListener("change", e => {
+        state.topic = e.target.value;
+        state.visibleCount = state.pageSize;
+        render();
+      });
+
+      els.savedFilterBtn.addEventListener("click", () => {
+        state.savedOnly = !state.savedOnly;
+        state.visibleCount = state.pageSize;
+        els.savedFilterBtn.classList.toggle("is-active", state.savedOnly);
+        els.savedFilterBtn.setAttribute("aria-pressed", String(state.savedOnly));
+        render();
+      });
+
+      els.resetFiltersBtn.addEventListener("click", () => {
+        state.search = "";
+        state.author = "ALL";
+        state.topic = "ALL";
+        state.savedOnly = false;
+        state.visibleCount = state.pageSize;
+
+        els.searchInput.value = "";
+        els.authorSelect.value = "ALL";
+        els.topicSelect.value = "ALL";
+        els.clearSearchBtn.classList.add("hidden");
+        els.savedFilterBtn.classList.remove("is-active");
+        els.savedFilterBtn.setAttribute("aria-pressed", "false");
+
+        render();
+        showToast("Filters reset");
+      });
+
+      els.randomQuoteBtn.addEventListener("click", () => {
+        pickRandomSpotlight();
+        document.getElementById("spotlight-box").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        showToast("New spotlight quote selected");
+      });
+
+      els.spotlightNextBtn.addEventListener("click", () => {
+        pickRandomSpotlight();
+      });
+
+      els.spotlightCopyBtn.addEventListener("click", () => {
+        if (!state.spotlightQuote) return;
+        const formatted = `${state.spotlightQuote.text}\n— ${state.spotlightQuote.author}`;
+        copyToClipboard(formatted, "Spotlight quote copied");
+      });
+
+      els.loadMoreBtn.addEventListener("click", () => {
+        state.visibleCount += state.pageSize;
+        render();
+      });
+
+      // Event delegation for quote card bookmark and copy buttons
+      els.quotesGrid.addEventListener("click", e => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+
+        const action = btn.getAttribute("data-action");
+        const quoteId = btn.getAttribute("data-id");
+        const quote = state.quotes.find(item => item.id === quoteId);
+        if (!quote) return;
+
+        if (action === "bookmark") {
+          if (state.savedIds.has(quoteId)) {
+            state.savedIds.delete(quoteId);
+            showToast("Removed from saved quotes");
+          } else {
+            state.savedIds.add(quoteId);
+            showToast("Saved quote");
+          }
+          persistSavedIds();
+          render();
+        } else if (action === "copy") {
+          const parts = [quote.text];
+          if (quote.meaning) parts.push(`Meaning: ${quote.meaning}`);
+          parts.push(`— ${quote.author}`);
+          copyToClipboard(parts.join("\n"), "Quote copied to clipboard");
+        }
+      });
+    }
+
+    // Initialize application
+    function init() {
+      loadPreferences();
+      populateFilters();
+      bindEvents();
+      if (state.quotes.length > 0) {
+        setSpotlightQuote(state.quotes[0]);
+      }
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>
