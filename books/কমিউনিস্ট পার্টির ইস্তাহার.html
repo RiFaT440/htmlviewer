@@ -1,324 +1,715 @@
-<!DOCTYPE html>
-<html lang="bn" class="dark">
+<!doctype html>
+<html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>কমিউনিস্ট পার্টির ইস্তাহার — Digital Codex</title>
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Hind Siliguri & Noto Serif Bengali for crisp Bengali typography, Orbitron & JetBrains Mono for futuristic accents -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            crimson: {
-              950: '#160204',
-              900: '#2b0509',
-              800: '#4a0910',
-              700: '#7f101b',
-              600: '#b91c1c',
-              500: '#ef4444',
-              400: '#f87171',
-            },
-            obsidian: '#090304',
-            cyberred: '#ff1e38',
-            goldaccent: '#eab308'
-          },
-          fontFamily: {
-            bengaliSans: ['"Hind Siliguri"', 'sans-serif'],
-            bengaliSerif: ['"Noto Serif Bengali"', 'serif'],
-            hud: ['"Orbitron"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          boxShadow: {
-            'neon-red': '0 0 15px rgba(239, 68, 68, 0.35), inset 0 0 10px rgba(239, 68, 68, 0.15)',
-            'neon-strong': '0 0 25px rgba(255, 30, 56, 0.55)',
-          }
-        }
-      }
-    }
-  </script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="কার্ল মার্কস ও ফ্রিডরিখ এঙ্গেলসের কমিউনিস্ট পার্টির ইস্তাহারের সম্পূর্ণ বাংলা ডিজিটাল পাঠ।">
+  <title>কমিউনিস্ট পার্টির ইস্তাহার — ডিজিটাল পাঠ</title>
   <style>
-    /* Custom Futuristic Scrollbar & HUD Effects */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0d0304;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #7f101b;
-      border-radius: 3px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #ef4444;
+    :root {
+      color-scheme: light;
+      --paper: #f7f5f0;
+      --surface: #fffefa;
+      --ink: #292722;
+      --muted: #77736c;
+      --soft-muted: #a09b92;
+      --line: #e7e2d9;
+      --accent: #a34232;
+      --accent-dark: #843528;
+      --accent-soft: #f5e9e4;
+      --focus: #c46a55;
+      --sans: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", system-ui, sans-serif;
+      --serif: "Noto Serif Bengali", "Noto Serif", "SolaimanLipi", Georgia, serif;
+      --header-height: 76px;
+      --reader-size: 19px;
     }
 
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: #090304;
-      background-image: 
-        radial-gradient(circle at 15% 20%, rgba(185, 28, 28, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(127, 16, 27, 0.18) 0%, transparent 50%),
-        linear-gradient(rgba(239, 68, 68, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(239, 68, 68, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      margin: 0;
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-
-    .hud-border {
-      border: 1px solid rgba(239, 68, 68, 0.28);
-      position: relative;
+    body.drawer-open { overflow: hidden; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--focus) 65%, transparent);
+      outline-offset: 3px;
     }
+    [hidden] { display: none !important; }
+    ::selection { color: #fff; background: var(--accent); }
 
-    .hud-corner::before,
-    .hud-corner::after {
-      content: '';
+    .sr-only {
       position: absolute;
-      width: 10px;
-      height: 10px;
-      border-color: #ef4444;
-      border-style: solid;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 10px;
+      left: 10px;
+      transform: translateY(-160%);
+      padding: 10px 14px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--accent-dark);
+      text-decoration: none;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .topbar {
+      position: sticky;
+      z-index: 40;
+      top: 0;
+      background: rgb(247 245 240 / 94%);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .topbar-inner {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(240px, 420px) auto;
+      grid-template-areas: "brand search actions";
+      align-items: center;
+      gap: 24px;
+      width: min(100%, 1440px);
+      min-height: 74px;
+      margin: 0 auto;
+      padding: 10px 34px;
+    }
+    .brand-group { grid-area: brand; display: flex; min-width: 0; align-items: center; gap: 12px; }
+    .brand {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 11px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+    }
+    .brand-mark {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid #d7b8ad;
+      border-radius: 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-family: var(--serif);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -.06em;
+    }
+    .brand-copy { display: flex; min-width: 0; flex-direction: column; gap: 1px; }
+    .brand-kicker, .eyebrow {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .11em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    .brand-title {
+      overflow: hidden;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .icon-button {
+      display: inline-grid;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      transition: color .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .icon-button:hover { color: var(--accent); border-color: #d7b8ad; background: var(--accent-soft); }
+    .menu-toggle { display: none; }
+    .icon-button svg { width: 18px; height: 18px; }
+
+    .search-wrap { position: relative; grid-area: search; min-width: 0; }
+    .search-wrap > svg {
+      position: absolute;
+      top: 50%;
+      left: 13px;
+      width: 17px;
+      height: 17px;
+      color: var(--soft-muted);
+      transform: translateY(-50%);
       pointer-events: none;
     }
-    .hud-corner::before {
-      top: -1px;
-      left: -1px;
-      border-width: 2px 0 0 2px;
+    .search-wrap input {
+      width: 100%;
+      height: 40px;
+      padding: 0 40px 0 40px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--ink);
+      background: rgb(255 254 250 / 85%);
+      font-size: 14px;
+      transition: border-color .18s ease, box-shadow .18s ease;
     }
-    .hud-corner::after {
-      bottom: -1px;
-      right: -1px;
-      border-width: 0 2px 2px 0;
+    .search-wrap input::placeholder { color: #9b968e; }
+    .search-wrap input:focus { border-color: #c99b8d; box-shadow: 0 0 0 3px rgb(163 66 50 / 8%); outline: none; }
+    .search-wrap input::-webkit-search-cancel-button { display: none; }
+    .clear-search {
+      position: absolute;
+      top: 50%;
+      right: 7px;
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border: 0;
+      border-radius: 7px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      transform: translateY(-50%);
+    }
+    .clear-search:hover { color: var(--accent); background: var(--accent-soft); }
+
+    .toolbar { grid-area: actions; display: flex; align-items: center; gap: 7px; }
+    .font-size-control {
+      display: flex;
+      height: 36px;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--muted);
+      background: rgb(255 254 250 / 65%);
+    }
+    .font-size-control button {
+      width: 32px;
+      height: 30px;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .font-size-control button:hover { color: var(--accent); background: var(--accent-soft); }
+    .font-size-label { min-width: 19px; text-align: center; font-size: 11px; }
+    .font-toggle { width: auto; padding: 0 9px; font-size: 12px; font-weight: 600; }
+    .bookmark-btn[aria-pressed="true"] { border-color: #d7b8ad; color: var(--accent); background: var(--accent-soft); }
+    .bookmark-btn[aria-pressed="true"] svg { fill: currentColor; }
+
+    .progress-track { height: 2px; background: transparent; }
+    .progress-fill { width: 0; height: 100%; background: var(--accent); transition: width .12s linear; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 254px minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(30px, 5vw, 76px);
+      width: min(100%, 1370px);
+      min-height: calc(100vh - var(--header-height));
+      margin: 0 auto;
+      padding: 34px 38px 60px;
+    }
+    .sidebar {
+      position: sticky;
+      top: calc(var(--header-height) + 20px);
+      display: flex;
+      max-height: calc(100dvh - var(--header-height) - 38px);
+      min-height: 240px;
+      flex-direction: column;
+      padding-right: 18px;
+      border-right: 1px solid var(--line);
+    }
+    .sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 0 14px; }
+    .sidebar-head h2 { margin: 1px 0 0; font-size: 17px; line-height: 1.4; }
+    .section-count { color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .sidebar-head-actions { display: flex; align-items: center; gap: 6px; }
+    .sidebar-close { display: none; width: 32px; height: 32px; font-size: 19px; }
+    .toc {
+      display: flex;
+      min-height: 0;
+      flex: 1;
+      flex-direction: column;
+      gap: 3px;
+      overflow: auto;
+      padding: 0 4px 8px 0;
+      scrollbar-width: thin;
+      scrollbar-color: #d5cec3 transparent;
+    }
+    .toc-item {
+      display: flex;
+      width: 100%;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      color: var(--muted);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: color .16s ease, background .16s ease, border-color .16s ease;
+    }
+    .toc-item:hover { color: var(--ink); background: rgb(255 254 250 / 68%); }
+    .toc-item.is-active { border-color: #e8d6cf; color: var(--accent-dark); background: var(--accent-soft); }
+    .toc-copy { display: block; min-width: 0; flex: 1; }
+    .toc-meta { display: flex; align-items: baseline; gap: 7px; margin-bottom: 2px; }
+    .toc-number { color: var(--soft-muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+    .toc-item.is-active .toc-number { color: var(--accent); }
+    .toc-pages { overflow: hidden; color: var(--soft-muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .toc-title { display: block; font-size: 12px; font-weight: 600; line-height: 1.55; }
+    .toc-star { flex: 0 0 auto; color: var(--accent); font-size: 13px; }
+    .sidebar-footer { margin-top: 10px; padding: 12px 2px 0; border-top: 1px solid var(--line); color: var(--soft-muted); font-size: 11px; line-height: 1.7; }
+
+    .sidebar-backdrop { display: none; }
+    .main { min-width: 0; }
+    .search-results {
+      max-width: 880px;
+      margin: 0 auto 20px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .search-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .search-header h2 { margin: 2px 0 0; font-size: 15px; font-weight: 700; }
+    .search-header .eyebrow { margin: 0; }
+    .text-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 12px;
+      cursor: pointer;
+      transition: color .16s ease, border-color .16s ease, background .16s ease;
+    }
+    .text-button:hover { border-color: var(--line); color: var(--accent); background: var(--paper); }
+    .text-button svg { width: 15px; height: 15px; }
+    .search-results-list { display: grid; gap: 7px; max-height: min(48vh, 390px); overflow: auto; padding: 12px 1px 1px; }
+    .search-result {
+      display: block;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: #faf8f4;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .16s ease, background .16s ease;
+    }
+    .search-result:hover { border-color: #e5cfc6; background: #fff; }
+    .result-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 4px; }
+    .result-title { color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.45; }
+    .result-type { color: var(--soft-muted); font-size: 10px; }
+    .result-snippet { display: -webkit-box; overflow: hidden; color: var(--muted); font-size: 12px; line-height: 1.65; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    mark { border-radius: 2px; color: var(--accent-dark); background: #f3dfd7; }
+    .empty-results, .results-limit { margin: 0; padding: 12px 2px 4px; color: var(--muted); font-size: 13px; }
+
+    .reader {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: clamp(24px, 4.2vw, 54px);
+      border: 1px solid #ebe6de;
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: 0 12px 38px rgb(43 36 26 / 4%);
+      scroll-margin-top: calc(var(--header-height) + 18px);
+    }
+    .reader-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+    .meta-left { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+    .chapter-counter { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+    .page-range { color: var(--soft-muted); font-size: 11px; }
+    .copy-button { padding: 6px 9px; }
+    .chapter-heading { margin: 27px 0 30px; scroll-margin-top: calc(var(--header-height) + 24px); }
+    .chapter-title {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(25px, 3.2vw, 38px);
+      font-weight: 700;
+      line-height: 1.42;
+      letter-spacing: -.02em;
+      overflow-wrap: anywhere;
+    }
+    .chapter-subtitle { margin: 9px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .reader-text {
+      color: #393731;
+      font-family: var(--serif);
+      font-size: var(--reader-size);
+      line-height: 1.95;
+      overflow-wrap: anywhere;
+    }
+    .reader-text.sans-font { font-family: var(--sans); }
+    .reader-text p { margin: 0 0 1.45em; }
+    .chapter-subheading {
+      margin: 2.25em 0 .9em;
+      padding-bottom: .45em;
+      border-bottom: 1px solid var(--line);
+      color: var(--accent-dark);
+      font-family: var(--sans);
+      font-size: 1.16em;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .program-item {
+      margin: 0 0 1.2em;
+      padding: 0 0 0 16px;
+      border-left: 2px solid #d6aaa0;
+      color: #46433e;
+    }
+    .closing-slogan {
+      margin: 2.2em 0 .5em;
+      padding: 18px 14px;
+      border-top: 1px solid #e4c9c0;
+      border-bottom: 1px solid #e4c9c0;
+      color: var(--accent-dark);
+      font-family: var(--sans);
+      font-size: 1.2em;
+      font-weight: 700;
+      line-height: 1.7;
+      text-align: center;
+    }
+    .cover-panel {
+      margin: 0 0 30px;
+      padding: clamp(18px, 3vw, 30px);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      background: var(--accent-soft);
+    }
+    .cover-kicker { margin: 0 0 8px; color: var(--accent); font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .cover-slogan { margin: 0 !important; color: var(--accent-dark); font-family: var(--serif); font-size: clamp(22px, 3vw, 31px); font-weight: 700; line-height: 1.55; }
+    .cover-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; margin: 32px 0 2px; }
+    .cover-action {
+      display: flex;
+      min-height: 70px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 2px;
+      border: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: color .16s ease, border-color .16s ease;
+    }
+    .cover-action:hover { border-color: #d7b8ad; color: var(--accent); }
+    .cover-action-copy { display: flex; flex-direction: column; gap: 3px; }
+    .cover-action strong { font-size: 14px; line-height: 1.5; }
+    .cover-action small { color: var(--muted); font-size: 11px; }
+    .cover-action-arrow { color: var(--accent); font-size: 20px; }
+
+    .footnotes { margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .footnotes h2 { margin: 0 0 12px; color: var(--muted); font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+    .footnotes-content { display: grid; gap: 9px; }
+    .footnote-item {
+      padding: 8px 12px;
+      border-left: 2px solid #ded8ce;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.75;
+      scroll-margin-top: calc(var(--header-height) + 20px);
     }
 
-    .scanline {
-      background: linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0),
-        rgba(255, 255, 255, 0) 50%,
-        rgba(239, 68, 68, 0.04) 50%,
-        rgba(239, 68, 68, 0.04)
-      );
-      background-size: 100% 4px;
+    .chapter-navigation {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      margin-top: 38px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
     }
-
-    .reader-text p {
-      margin-bottom: 1.35rem;
-      text-align: justify;
+    .nav-button {
+      display: flex;
+      min-width: 0;
+      min-height: 58px;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--ink);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .16s ease, background .16s ease;
     }
+    .nav-button:hover:not(:disabled) { border-color: #d7b8ad; background: var(--paper); }
+    .nav-button:disabled { opacity: .42; cursor: not-allowed; }
+    .nav-button.next { justify-content: flex-end; text-align: right; }
+    .nav-button span:not(.nav-arrow) { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+    .nav-button small { color: var(--muted); font-size: 10px; }
+    .nav-button strong { overflow: hidden; font-size: 12px; line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }
+    .nav-arrow { flex: 0 0 auto; color: var(--accent); font-size: 18px; }
+    .nav-counter { color: var(--soft-muted); font-size: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .page-footer { max-width: 880px; margin: 17px auto 0; color: var(--soft-muted); font-size: 11px; text-align: center; }
+    .search-hit { border-radius: 4px; outline: 2px solid #e7c6ba; outline-offset: 5px; }
 
-    .footnote-box {
-      background: rgba(43, 5, 9, 0.65);
-      border-left: 3px solid #ef4444;
+    .toast {
+      position: fixed;
+      z-index: 60;
+      right: 20px;
+      bottom: 20px;
+      max-width: min(90vw, 380px);
+      padding: 11px 15px;
+      border: 1px solid #e2c7bd;
+      border-radius: 10px;
+      color: var(--accent-dark);
+      background: var(--surface);
+      box-shadow: 0 8px 28px rgb(43 36 26 / 10%);
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(9px);
+      transition: opacity .2s ease, transform .2s ease;
     }
+    .toast.is-visible { opacity: 1; transform: translateY(0); }
 
-    mark {
-      background-color: rgba(239, 68, 68, 0.45);
-      color: #ffffff;
-      padding: 0 3px;
-      border-radius: 3px;
+    @media (max-width: 980px) {
+      .topbar-inner { gap: 18px; padding-right: 24px; padding-left: 24px; }
+      .menu-toggle { display: inline-grid; }
+      .layout { display: block; width: min(100%, 960px); padding: 28px 28px 52px; }
+      .sidebar {
+        position: fixed;
+        z-index: 32;
+        top: var(--header-height);
+        left: 0;
+        width: min(350px, 88vw);
+        height: calc(100dvh - var(--header-height));
+        max-height: none;
+        min-height: 0;
+        padding: 19px 18px 16px;
+        border: 0;
+        border-right: 1px solid var(--line);
+        background: var(--surface);
+        box-shadow: 12px 0 38px rgb(43 36 26 / 10%);
+        transform: translateX(-105%);
+        transition: transform .22s ease;
+      }
+      .sidebar.is-open { transform: translateX(0); }
+      .sidebar-close { display: inline-grid; }
+      .sidebar-backdrop:not([hidden]) {
+        position: fixed;
+        z-index: 31;
+        inset: var(--header-height) 0 0;
+        display: block;
+        background: rgb(35 31 26 / 28%);
+        backdrop-filter: blur(2px);
+      }
+      .reader { margin: 0 auto; }
+    }
+    @media (max-width: 760px) {
+      .topbar-inner {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "brand actions" "search search";
+        gap: 8px 10px;
+        min-height: 0;
+        padding: 9px 14px 10px;
+      }
+      .brand-group { gap: 8px; }
+      .brand { gap: 8px; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 10px; font-size: 11px; }
+      .brand-kicker { display: none; }
+      .brand-title { max-width: 205px; font-size: 13px; }
+      .toolbar { gap: 5px; }
+      .font-size-control { display: none; }
+      .icon-button { width: 35px; height: 35px; border-radius: 9px; }
+      .font-toggle { width: 39px; padding: 0; }
+      .search-wrap input { height: 37px; font-size: 13px; }
+      .layout { padding: 18px 13px 38px; }
+      .reader { padding: 22px 19px 24px; border-radius: 14px; }
+      .reader-meta { padding-bottom: 12px; }
+      .chapter-heading { margin: 23px 0 24px; }
+      .chapter-title { font-size: clamp(23px, 7vw, 32px); }
+      .chapter-subtitle { font-size: 13px; }
+      .reader-text { font-size: min(var(--reader-size), 19px); line-height: 1.9; }
+      .cover-actions { grid-template-columns: 1fr; gap: 9px; margin-top: 25px; }
+      .cover-action { min-height: 60px; }
+      .search-results { padding: 15px 13px; border-radius: 12px; }
+      .search-header { align-items: flex-start; }
+      .chapter-navigation { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+      .nav-counter { display: none; }
+      .nav-button { min-height: 54px; gap: 7px; padding: 8px; }
+      .nav-button strong { font-size: 11px; }
+      .page-footer { padding: 0 8px; }
+      .toast { right: 12px; bottom: 12px; }
+    }
+    @media (max-width: 370px) {
+      .brand-title { max-width: 155px; font-size: 12px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .brand-group { gap: 6px; }
+      .toolbar { gap: 4px; }
+      .icon-button { width: 33px; height: 33px; }
+      .font-toggle { width: 36px; }
+      .reader { padding-right: 16px; padding-left: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+    @media print {
+      :root { --paper: #fff; --surface: #fff; --ink: #000; --muted: #333; }
+      body { background: #fff; }
+      .topbar, .sidebar, .sidebar-backdrop, .search-results, .chapter-navigation, .page-footer, .toast, .copy-button { display: none !important; }
+      .layout { display: block; width: 100%; padding: 0; }
+      .reader { max-width: none; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+      .reader-text { color: #000; }
     }
   </style>
 </head>
-<body class="text-stone-200 font-bengaliSans antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-red-600 selection:text-white">
+<body>
+  <a class="skip-link" href="#readerContainer">মূল পাঠে যান</a>
 
-  <!-- Top Futuristic Command Header -->
-  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-red-900/60 shadow-neon-red">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
-      
-      <!-- Left: Mobile Drawer Toggle & Title -->
-      <div class="flex items-center gap-3">
-        <button id="menuToggle" aria-label="সূচিপত্র খুলুন" class="lg:hidden p-2.5 rounded-lg bg-red-950/70 border border-red-700/50 text-red-400 hover:bg-red-900/60 hover:text-white transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10" />
-          </svg>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="সূচিপত্র খুলুন" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-width="1.8" stroke-linecap="round"/></svg>
         </button>
-
-        <div class="flex items-center gap-2.5 cursor-pointer" onclick="selectChapter(0)">
-          <!-- Futuristic Hammer & Sickle / Star Emblem SVG -->
-          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-red-600 to-red-950 border border-red-400/50 flex items-center justify-center shadow-neon-red shrink-0">
-            <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.3 7.2-6.3-4.6-6.3 4.6 2.3-7.2-6-4.8h7.6z"/>
-            </svg>
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-hud text-[10px] tracking-widest uppercase text-red-400 hidden sm:inline">ARCHIVE // 1848-CODEX</span>
-              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-red-950 border border-red-700/60 text-red-300 hidden md:inline">FULL TEXT</span>
-            </div>
-            <h1 class="text-base sm:text-lg font-bold tracking-wide text-white leading-tight">কমিউনিস্ট পার্টির ইস্তাহার</h1>
-          </div>
-        </div>
+        <button class="brand" id="homeBtn" type="button" aria-label="প্রথম পাতায় ফিরে যান">
+          <span class="brand-mark" aria-hidden="true">১৮৪৮</span>
+          <span class="brand-copy">
+            <span class="brand-kicker">ডিজিটাল সংস্করণ</span>
+            <span class="brand-title">কমিউনিস্ট পার্টির ইস্তাহার</span>
+          </span>
+        </button>
       </div>
 
-      <!-- Center: Quick Search -->
-      <div class="flex-1 max-w-md mx-2">
-        <div class="relative">
-          <input 
-            type="text" 
-            id="searchInput" 
-            placeholder="বইয়ের ভেতর খুঁজুন (যেমন: বুর্জোয়া, প্যারিস কমিউন)..." 
-            class="w-full bg-crimson-950/80 border border-red-800/60 focus:border-red-500 rounded-lg pl-9 pr-8 py-1.5 text-sm text-stone-100 placeholder-red-300/40 focus:outline-none focus:ring-1 focus:ring-red-500 transition"
-          />
-          <svg class="w-4 h-4 text-red-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-          <button id="clearSearch" class="hidden absolute right-2.5 top-2 text-xs text-red-400 hover:text-white">✕</button>
-        </div>
+      <div class="search-wrap">
+        <label class="sr-only" for="searchInput">বইয়ের মধ্যে অনুসন্ধান করুন</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke-width="1.7"/><path d="m16 16 4.2 4.2" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input id="searchInput" type="search" placeholder="বইয়ে খুঁজুন…" autocomplete="off" spellcheck="false">
+        <button class="clear-search" id="clearSearch" type="button" aria-label="অনুসন্ধান মুছুন" hidden>×</button>
       </div>
 
-      <!-- Right: Typography & HUD Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="fontToggle" title="ফন্ট পরিবর্তন (Serif / Sans)" class="px-2.5 py-1.5 rounded-lg bg-crimson-950/90 border border-red-800/60 text-xs font-mono text-red-300 hover:border-red-400 hover:text-white transition">
-          অ/A
-        </button>
-        <div class="hidden sm:flex items-center bg-crimson-950/90 border border-red-800/60 rounded-lg overflow-hidden">
-          <button id="fontDec" title="ফন্ট ছোট করুন" class="px-2.5 py-1.5 text-xs font-mono text-red-300 hover:bg-red-900/50 hover:text-white transition">A-</button>
-          <span class="text-red-900">|</span>
-          <button id="fontInc" title="ফন্ট বড় করুন" class="px-2.5 py-1.5 text-xs font-mono text-red-300 hover:bg-red-900/50 hover:text-white transition">A+</button>
+      <div class="toolbar" aria-label="পাঠের সেটিংস">
+        <div class="font-size-control" aria-label="পাঠের অক্ষরের আকার">
+          <button id="fontDec" type="button" aria-label="অক্ষর ছোট করুন" title="অক্ষর ছোট করুন">A−</button>
+          <span class="font-size-label" id="fontSizeLabel" aria-live="polite">১৯</span>
+          <button id="fontInc" type="button" aria-label="অক্ষর বড় করুন" title="অক্ষর বড় করুন">A+</button>
         </div>
-        <button id="bookmarkBtn" title="বুকমার্ক সংরক্ষণ" class="p-2 rounded-lg bg-crimson-950/90 border border-red-800/60 text-red-400 hover:text-amber-300 hover:border-amber-400/60 transition">
-          <svg id="bookmarkIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
-          </svg>
+        <button class="icon-button font-toggle" id="fontToggle" type="button" aria-label="ফন্টের ধরন বদলান" aria-pressed="true" title="ফন্টের ধরন বদলান">অ/A</button>
+        <button class="icon-button bookmark-btn" id="bookmarkBtn" type="button" aria-label="এই বিভাগ বুকমার্ক করুন" aria-pressed="false" title="এই বিভাগ বুকমার্ক করুন">
+          <svg id="bookmarkIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6.5 4.8A1.8 1.8 0 0 1 8.3 3h7.4a1.8 1.8 0 0 1 1.8 1.8V21l-5.8-3.6L6.5 21V4.8Z" stroke-width="1.7" stroke-linejoin="round"/></svg>
         </button>
       </div>
     </div>
-
-    <!-- Reading Progress Bar -->
-    <div class="w-full h-1 bg-crimson-950">
-      <div id="readingProgress" class="h-full bg-gradient-to-r from-red-700 via-red-500 to-amber-400 w-0 transition-all duration-150"></div>
-    </div>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="readingProgress"></div></div>
   </header>
 
-  <!-- Main Workspace Layout -->
-  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
-    
-    <!-- Mobile Backdrop -->
-    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-30 hidden lg:hidden"></div>
+  <div class="layout">
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden aria-hidden="true"></div>
 
-    <!-- Left Navigation Sidebar (Table of Contents) -->
-    <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-30 w-80 max-w-[85vw] h-[calc(100vh-4rem)] bg-obsidian/95 lg:bg-crimson-950/40 backdrop-blur-xl border-r border-red-900/50 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
-      
-      <!-- Sidebar Status Header -->
-      <div class="p-4 border-b border-red-900/50 flex items-center justify-between">
+    <aside class="sidebar" id="sidebar" aria-label="বইয়ের সূচিপত্র">
+      <div class="sidebar-head">
         <div>
-          <p class="font-hud text-[10px] tracking-widest text-red-500 uppercase">SYSTEM INDEX</p>
-          <h2 class="text-base font-bold text-stone-100">সূচিপত্র (১৩টি অধ্যায়)</h2>
+          <div class="eyebrow">পাঠ-নির্দেশিকা</div>
+          <h2>সূচিপত্র</h2>
         </div>
-        <span id="chapterCounter" class="font-mono text-xs px-2 py-1 rounded bg-red-950 border border-red-700/60 text-red-300">01/13</span>
+        <div class="sidebar-head-actions">
+          <span class="section-count" id="sectionCount"></span>
+          <button class="icon-button sidebar-close" id="sidebarClose" type="button" aria-label="সূচিপত্র বন্ধ করুন">×</button>
+        </div>
       </div>
-
-      <!-- Chapter List -->
-      <nav id="tocList" class="flex-1 overflow-y-auto p-3 space-y-1.5">
-        <!-- Populated dynamically by JS -->
-      </nav>
-
-      <!-- Sidebar Footer Slogan -->
-      <div class="p-3.5 border-t border-red-900/50 bg-gradient-to-r from-red-950/80 to-obsidian text-center">
-        <p class="text-xs font-bold tracking-wider text-amber-400">★ দুনিয়ার মজদুর এক হও ★</p>
-        <p class="text-[11px] text-red-300/70 mt-0.5">কার্ল মার্কস ও ফ্রিডরিখ এঙ্গেলস</p>
-      </div>
+      <nav class="toc" id="tocList" aria-label="বইয়ের বিভাগসমূহ"></nav>
+      <div class="sidebar-footer">কার্ল মার্কস ও ফ্রিডরিখ এঙ্গেলস<br>সম্পূর্ণ বাংলা ডিজিটাল পাঠ</div>
     </aside>
 
-    <!-- Main Reading Viewport -->
-    <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-12 py-6 sm:py-10">
-      
-      <!-- Search Results Drawer (Hidden unless searching) -->
-      <div id="searchResultsPanel" class="hidden mb-8 rounded-xl bg-crimson-950/90 hud-border hud-corner p-5 shadow-neon-red">
-        <div class="flex items-center justify-between mb-3 border-b border-red-800/50 pb-2">
-          <h3 class="text-sm font-bold text-red-400 flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-            অনুসন্ধানের ফলাফল (<span id="searchCount">0</span>)
-          </h3>
-          <button onclick="clearSearchQuery()" class="text-xs text-stone-400 hover:text-white px-2 py-1 rounded bg-red-900/40">বন্ধ করুন</button>
+    <main class="main" id="mainContent">
+      <section class="search-results" id="searchResultsPanel" aria-live="polite" aria-label="অনুসন্ধানের ফলাফল" hidden>
+        <div class="search-header">
+          <div>
+            <p class="eyebrow">অনুসন্ধান</p>
+            <h2>মিল পাওয়া গেছে <span id="searchCount">০</span></h2>
+          </div>
+          <button class="text-button" id="closeSearch" type="button">ফলাফল বন্ধ করুন</button>
         </div>
-        <div id="searchResultsList" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
-      </div>
+        <div class="search-results-list" id="searchResultsList"></div>
+      </section>
 
-      <!-- Active Chapter Reader Card -->
-      <article id="readerContainer" class="rounded-2xl bg-gradient-to-b from-crimson-950/60 via-obsidian/90 to-crimson-950/40 hud-border hud-corner p-5 sm:p-9 lg:p-12 shadow-neon-red scanline">
-        
-        <!-- Top Metadata Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-red-900/60">
-          <div class="flex items-center gap-2">
-            <span id="chapterBadge" class="font-mono text-xs px-2.5 py-1 rounded-md bg-red-600/20 border border-red-500/50 text-red-300">SECTION 00</span>
-            <span id="pageRangeBadge" class="font-mono text-xs text-stone-400">PDF পৃষ্ঠা: ১</span>
+      <article class="reader" id="readerContainer" aria-labelledby="chapterTitle">
+        <div class="reader-meta">
+          <div class="meta-left">
+            <span class="chapter-counter" id="chapterBadge"></span>
+            <span class="page-range" id="pageRangeBadge"></span>
           </div>
-          <div class="flex items-center gap-2">
-            <button onclick="copyCurrentChapter()" class="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg bg-red-950/80 border border-red-800/60 text-red-300 hover:text-white hover:border-red-500 transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-              <span>পাঠ কপি করুন</span>
-            </button>
-          </div>
+          <button class="text-button copy-button" id="copyBtn" type="button" title="বর্তমান বিভাগের পাঠ কপি করুন">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2" stroke-width="1.6"/><path d="M16 8V5.8A1.8 1.8 0 0 0 14.2 4H5.8A1.8 1.8 0 0 0 4 5.8v8.4A1.8 1.8 0 0 0 5.8 16H8" stroke-width="1.6"/></svg>
+            <span>পাঠ কপি</span>
+          </button>
         </div>
 
-        <!-- Chapter Title -->
-        <header class="mb-8">
-          <h2 id="chapterTitle" class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-snug tracking-tight"></h2>
-          <p id="chapterSubtitle" class="text-sm sm:text-base text-red-400 mt-2 font-medium"></p>
+        <header class="chapter-heading" id="chapterHeading">
+          <h1 class="chapter-title" id="chapterTitle"></h1>
+          <p class="chapter-subtitle" id="chapterSubtitle" hidden></p>
         </header>
 
-        <!-- Chapter Content Body -->
-        <div id="chapterBody" class="reader-text font-bengaliSerif text-lg sm:text-[19px] leading-[1.9] text-stone-200">
-          <!-- Paragraphs injected here -->
-        </div>
+        <div class="reader-text" id="chapterBody"></div>
 
-        <!-- Chapter Author Sign-off / Footnotes if present -->
-        <div id="chapterFootnotes" class="mt-8 pt-6 border-t border-red-900/50 hidden">
-          <h4 class="text-xs font-hud tracking-widest uppercase text-red-400 mb-3">সম্পাদকীয় ও লেখকের টীকা</h4>
-          <div id="footnotesContent" class="space-y-2.5 text-sm text-stone-300 leading-relaxed"></div>
-        </div>
+        <section class="footnotes" id="chapterFootnotes" aria-labelledby="footnotesTitle" hidden>
+          <h2 id="footnotesTitle">সম্পাদকীয় ও লেখকের টীকা</h2>
+          <div class="footnotes-content" id="footnotesContent"></div>
+        </section>
 
-        <!-- Bottom Chapter Navigation Controls -->
-        <footer class="mt-12 pt-6 border-t border-red-900/60 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <button id="prevBtn" onclick="navigateChapter(-1)" class="flex items-center justify-center sm:justify-start gap-2.5 px-5 py-3 rounded-xl bg-crimson-950/90 border border-red-800/70 text-stone-200 hover:bg-red-900/50 hover:border-red-500 disabled:opacity-35 disabled:pointer-events-none transition">
-            <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-            </svg>
-            <div class="text-left">
-              <div class="text-[10px] font-mono uppercase text-red-400">পূর্ববর্তী অধ্যায়</div>
-              <div id="prevTitle" class="text-xs sm:text-sm font-semibold line-clamp-1">---</div>
-            </div>
+        <nav class="chapter-navigation" aria-label="বিভাগ পরিবর্তন">
+          <button class="nav-button previous" id="prevBtn" type="button">
+            <span class="nav-arrow" aria-hidden="true">←</span>
+            <span><small>পূর্ববর্তী বিভাগ</small><strong id="prevTitle"></strong></span>
           </button>
-
-          <button id="nextBtn" onclick="navigateChapter(1)" class="flex items-center justify-center sm:justify-end gap-2.5 px-5 py-3 rounded-xl bg-gradient-to-r from-red-900/70 to-red-700/60 border border-red-500/70 text-white hover:shadow-neon-red disabled:opacity-35 disabled:pointer-events-none transition">
-            <div class="text-right">
-              <div class="text-[10px] font-mono uppercase text-amber-300">পরবর্তী অধ্যায়</div>
-              <div id="nextTitle" class="text-xs sm:text-sm font-semibold line-clamp-1">---</div>
-            </div>
-            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
+          <span class="nav-counter" id="navCounter"></span>
+          <button class="nav-button next" id="nextBtn" type="button">
+            <span><small>পরবর্তী বিভাগ</small><strong id="nextTitle"></strong></span>
+            <span class="nav-arrow" aria-hidden="true">→</span>
           </button>
-        </footer>
-
+        </nav>
       </article>
+      <footer class="page-footer">কার্ল মার্কস ও ফ্রিডরিখ এঙ্গেলসের রচনা · বাংলা ডিজিটাল পাঠ</footer>
     </main>
   </div>
 
-  <!-- Non-intrusive Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-    <div class="px-4 py-2.5 rounded-xl bg-red-950/95 border border-red-500 text-stone-100 text-sm shadow-neon-strong flex items-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-      <span id="toastMsg">বার্তা</span>
-    </div>
-  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
 
-  <!-- Complete Extracted Book Data & Interactive Reader Engine -->
   <script>
-    const BOOK_DATA = [
+const BOOK_DATA = [
       {
         id: "cover",
         code: "COVER // 00",
@@ -705,328 +1096,519 @@
       }
     ];
 
-    // State Management
+    const $ = (id) => document.getElementById(id);
+    const ui = {
+      topbar: $('topbar'),
+      menuToggle: $('menuToggle'),
+      sidebar: $('sidebar'),
+      sidebarClose: $('sidebarClose'),
+      sidebarBackdrop: $('sidebarBackdrop'),
+      tocList: $('tocList'),
+      sectionCount: $('sectionCount'),
+      searchInput: $('searchInput'),
+      clearSearch: $('clearSearch'),
+      searchResultsPanel: $('searchResultsPanel'),
+      searchResultsList: $('searchResultsList'),
+      searchCount: $('searchCount'),
+      closeSearch: $('closeSearch'),
+      chapterBadge: $('chapterBadge'),
+      pageRangeBadge: $('pageRangeBadge'),
+      chapterHeading: $('chapterHeading'),
+      readerContainer: $('readerContainer'),
+      chapterTitle: $('chapterTitle'),
+      chapterSubtitle: $('chapterSubtitle'),
+      chapterBody: $('chapterBody'),
+      chapterFootnotes: $('chapterFootnotes'),
+      footnotesContent: $('footnotesContent'),
+      prevBtn: $('prevBtn'),
+      nextBtn: $('nextBtn'),
+      prevTitle: $('prevTitle'),
+      nextTitle: $('nextTitle'),
+      navCounter: $('navCounter'),
+      bookmarkBtn: $('bookmarkBtn'),
+      fontToggle: $('fontToggle'),
+      fontSizeLabel: $('fontSizeLabel'),
+      readingProgress: $('readingProgress'),
+      toast: $('toast')
+    };
+
+    function storageGet(key) {
+      try { return window.localStorage.getItem(key); } catch (_) { return null; }
+    }
+    function storageSet(key, value) {
+      try { window.localStorage.setItem(key, String(value)); } catch (_) { /* Storage may be blocked in a private preview. */ }
+    }
+    function storageRemove(key) {
+      try { window.localStorage.removeItem(key); } catch (_) { /* Ignore unavailable storage. */ }
+    }
+    function bnDigits(value) {
+      const digits = '০১২৩৪৫৬৭৮৯';
+      return String(value).replace(/[0-9]/g, (digit) => digits[Number(digit)]);
+    }
+    function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
+    function isValidIndex(value) { return Number.isInteger(value) && value >= 0 && value < BOOK_DATA.length; }
+
+    const savedBookmark = Number.parseInt(storageGet('manifesto_bookmark') ?? '', 10);
+    const savedFontSize = Number.parseInt(storageGet('manifesto_font_size') ?? '', 10);
     let currentIndex = 0;
-    let fontSize = 19; // px
-    let isSerif = true;
-    let bookmarkedIndex = parseInt(localStorage.getItem('manifesto_bookmark') || '0', 10);
+    let bookmarkedIndex = isValidIndex(savedBookmark) ? savedBookmark : -1;
+    let fontSize = Number.isFinite(savedFontSize) ? clamp(savedFontSize, 16, 28) : 19;
+    let isSerif = storageGet('manifesto_serif') !== 'false';
+    let toastTimer = 0;
 
-    // DOM Elements
-    const tocList = document.getElementById('tocList');
-    const chapterTitle = document.getElementById('chapterTitle');
-    const chapterSubtitle = document.getElementById('chapterSubtitle');
-    const chapterBadge = document.getElementById('chapterBadge');
-    const pageRangeBadge = document.getElementById('pageRangeBadge');
-    const chapterBody = document.getElementById('chapterBody');
-    const chapterFootnotes = document.getElementById('chapterFootnotes');
-    const footnotesContent = document.getElementById('footnotesContent');
-    const chapterCounter = document.getElementById('chapterCounter');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const prevTitle = document.getElementById('prevTitle');
-    const nextTitle = document.getElementById('nextTitle');
-    const sidebar = document.getElementById('sidebar');
-    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
-    const bookmarkIcon = document.getElementById('bookmarkIcon');
-
-    // Initialize Application
-    function init() {
-      renderTOC();
-      const savedLastRead = parseInt(localStorage.getItem('manifesto_last_read') || '0', 10);
-      selectChapter(savedLastRead >= 0 && savedLastRead < BOOK_DATA.length ? savedLastRead : 0, false);
-      setupEventListeners();
+    function updateHeaderHeight() {
+      if (!ui.topbar) return;
+      const height = Math.ceil(ui.topbar.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--header-height', `${height}px`);
     }
 
-    // Render Table of Contents
     function renderTOC() {
-      tocList.innerHTML = '';
-      BOOK_DATA.forEach((item, idx) => {
-        const isActive = idx === currentIndex;
-        const isBookmarked = idx === bookmarkedIndex;
-        const btn = document.createElement('button');
-        btn.className = `w-full text-left px-3 py-2.5 rounded-xl transition flex items-start justify-between gap-2 group ${
-          isActive 
-            ? 'bg-gradient-to-r from-red-800/80 to-red-950/90 border border-red-500/70 text-white shadow-neon-red' 
-            : 'hover:bg-red-950/60 text-stone-300 border border-transparent'
-        }`;
-        btn.onclick = () => {
-          selectChapter(idx);
-          closeMobileSidebar();
-        };
+      ui.tocList.replaceChildren();
+      ui.sectionCount.textContent = `${bnDigits(BOOK_DATA.length)}টি বিভাগ`;
+      BOOK_DATA.forEach((item, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'toc-item';
+        button.dataset.chapterIndex = String(index);
+        button.setAttribute('aria-label', `${item.title}${item.pages ? `, ${item.pages}` : ''}`);
 
-        btn.innerHTML = `
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-1.5">
-              <span class="font-mono text-[10px] ${isActive ? 'text-amber-300' : 'text-red-500'}">${String(idx + 1).padStart(2, '0')}</span>
-              <span class="font-mono text-[10px] text-stone-500 truncate">${item.pages}</span>
-            </div>
-            <div class="text-sm font-semibold leading-snug mt-0.5 ${isActive ? 'text-white' : 'group-hover:text-red-200'}">${item.title}</div>
-          </div>
-          ${isBookmarked ? '<span class="text-amber-400 text-xs shrink-0" title="বুকমার্ক করা">★</span>' : ''}
-        `;
-        tocList.appendChild(btn);
+        const copy = document.createElement('span');
+        copy.className = 'toc-copy';
+        const meta = document.createElement('span');
+        meta.className = 'toc-meta';
+        const number = document.createElement('span');
+        number.className = 'toc-number';
+        number.textContent = bnDigits(String(index + 1).padStart(2, '0'));
+        const pages = document.createElement('span');
+        pages.className = 'toc-pages';
+        pages.textContent = item.pages || '';
+        meta.append(number, pages);
+        const title = document.createElement('span');
+        title.className = 'toc-title';
+        title.textContent = item.title;
+        copy.append(meta, title);
+
+        const star = document.createElement('span');
+        star.className = 'toc-star';
+        star.textContent = '★';
+        star.setAttribute('aria-label', 'বুকমার্ক করা');
+        star.hidden = index !== bookmarkedIndex;
+        button.append(copy, star);
+        ui.tocList.append(button);
+      });
+      updateTOCState();
+    }
+
+    function updateTOCState() {
+      ui.tocList.querySelectorAll('[data-chapter-index]').forEach((button) => {
+        const index = Number(button.dataset.chapterIndex);
+        const active = index === currentIndex;
+        button.classList.toggle('is-active', active);
+        if (active) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+        const star = button.querySelector('.toc-star');
+        if (star) star.hidden = index !== bookmarkedIndex;
       });
     }
 
-    // Select & Render Chapter
-    function selectChapter(index, scrollToTop = true) {
-      if (index < 0 || index >= BOOK_DATA.length) return;
-      currentIndex = index;
-      localStorage.setItem('manifesto_last_read', currentIndex);
+    function createTextBlock(data, text, index) {
+      let node;
+      const isSubheading = data.id === 'chapter-3' && /^(১। |২। |৩। |ক\) |খ\) |গ\) )/.test(text);
+      const isProgramItem = data.id === 'chapter-2' && /^[০-৯0-9]+।/.test(text);
+      const isClosingLine = data.id === 'chapter-4' && text.trim() === 'দুনিয়ার মজুর এক হও।';
 
-      const data = BOOK_DATA[currentIndex];
-      chapterBadge.textContent = data.code;
-      pageRangeBadge.textContent = `PDF ${data.pages}`;
-      chapterTitle.textContent = data.title;
-      chapterSubtitle.textContent = data.subtitle;
-      chapterCounter.textContent = `${String(currentIndex + 1).padStart(2, '0')}/${String(BOOK_DATA.length).padStart(2, '0')}`;
+      if (isSubheading) {
+        node = document.createElement('h2');
+        node.className = 'chapter-subheading';
+      } else if (isProgramItem) {
+        node = document.createElement('div');
+        node.className = 'program-item';
+      } else if (isClosingLine) {
+        node = document.createElement('div');
+        node.className = 'closing-slogan';
+      } else {
+        node = document.createElement('p');
+      }
+      node.id = `paragraph-${index}`;
+      node.dataset.paragraphIndex = String(index);
+      node.textContent = text;
+      return node;
+    }
 
-      // Render Body
+    function createCoverAction(label, detail, targetIndex) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'cover-action';
+      const copy = document.createElement('span');
+      copy.className = 'cover-action-copy';
+      const strong = document.createElement('strong');
+      strong.textContent = label;
+      const small = document.createElement('small');
+      small.textContent = detail;
+      copy.append(strong, small);
+      const arrow = document.createElement('span');
+      arrow.className = 'cover-action-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '→';
+      button.append(copy, arrow);
+      button.addEventListener('click', () => selectChapter(targetIndex));
+      return button;
+    }
+
+    function renderChapterBody(data) {
+      ui.chapterBody.replaceChildren();
       if (data.isCover) {
-        chapterBody.innerHTML = `
-          <div class="my-6 p-6 sm:p-10 rounded-2xl bg-gradient-to-br from-red-900/50 via-crimson-950 to-black border border-red-500/50 text-center shadow-neon-strong">
-            <div class="inline-block px-3 py-1 rounded-full bg-red-600/20 border border-red-400/50 text-amber-300 font-mono text-xs tracking-widest mb-4">
-              ★ MANIFESTO OF THE COMMUNIST PARTY ★
-            </div>
-            <h3 class="text-3xl sm:text-5xl font-bold text-white mb-3 tracking-tight">কমিউনিস্ট পার্টির ইস্তাহার</h3>
-            <p class="text-lg sm:text-xl text-red-300 font-semibold mb-6">কার্ল মার্কস ও ফ্রিডরিখ এঙ্গেলস</p>
-            <div class="inline-block px-6 py-2.5 rounded-xl bg-red-600 text-white font-bold text-lg sm:text-xl tracking-wider shadow-neon-red">
-              দুনিয়ার মজদুর এক হও
-            </div>
-          </div>
-          ${data.paragraphs.slice(1).map(p => `<p>${p}</p>`).join('')}
-          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button onclick="selectChapter(1)" class="p-4 rounded-xl bg-red-950/70 border border-red-700/60 hover:border-red-400 text-left transition">
-              <div class="text-xs font-mono text-red-400">START FROM BEGINNING</div>
-              <div class="text-base font-bold text-white mt-1">ভূমিকাসমূহ থেকে পড়ুন →</div>
-            </button>
-            <button onclick="selectChapter(8)" class="p-4 rounded-xl bg-gradient-to-r from-red-900/70 to-red-800/50 border border-red-500/70 hover:shadow-neon-red text-left transition">
-              <div class="text-xs font-mono text-amber-300">MAIN TEXT // CHAPTER 01</div>
-              <div class="text-base font-bold text-white mt-1">সরাসরি মূল ইস্তাহার পড়ুন →</div>
-            </button>
-          </div>
-        `;
-      } else {
-        chapterBody.innerHTML = data.paragraphs.map(p => {
-          // Highlight subheadings in Chapter 3
-          if (p.startsWith('১। ') || p.startsWith('২। ') || p.startsWith('৩। ') || p.startsWith('ক) ') || p.startsWith('খ) ') || p.startsWith('গ) ')) {
-            return `<h3 class="text-xl sm:text-2xl font-bold text-red-400 mt-8 mb-4 pb-2 border-b border-red-900/60">${p}</h3>`;
-          }
-          // Highlight 10-point program items in Chapter 2
-          if (/^[১-৯০]+।/.test(p) && data.id === 'chapter-2') {
-            return `<div class="p-3.5 my-2.5 rounded-xl bg-red-950/50 border-l-4 border-amber-400 text-stone-100 font-medium">${p}</div>`;
-          }
-          // Highlight Slogan at end of Chapter 4
-          if (p === 'দুনিয়ার মজুর এক হও।') {
-            return `<div class="mt-8 p-5 rounded-xl bg-gradient-to-r from-red-900/70 via-red-700/60 to-red-900/70 border border-amber-400/60 text-center text-xl sm:text-2xl font-bold text-amber-300 tracking-wide shadow-neon-red">★ ${p} ★</div>`;
-          }
-          return `<p>${p}</p>`;
-        }).join('');
+        const panel = document.createElement('div');
+        panel.className = 'cover-panel';
+        const kicker = document.createElement('p');
+        kicker.className = 'cover-kicker';
+        kicker.textContent = 'Manifesto of the Communist Party';
+        const slogan = document.createElement('p');
+        slogan.className = 'cover-slogan';
+        slogan.textContent = data.paragraphs[0] || 'দুনিয়ার মজদুর এক হও!';
+        panel.append(kicker, slogan);
+        ui.chapterBody.append(panel);
+
+        data.paragraphs.slice(1).forEach((text, offset) => {
+          ui.chapterBody.append(createTextBlock(data, text, offset + 1));
+        });
+        const firstPreface = BOOK_DATA.findIndex((item) => item.id.startsWith('pref-'));
+        const firstChapter = BOOK_DATA.findIndex((item) => item.id === 'chapter-1');
+        const actions = document.createElement('div');
+        actions.className = 'cover-actions';
+        if (firstPreface >= 0) actions.append(createCoverAction('ভূমিকাগুলো থেকে শুরু করুন', 'প্রথম ঐতিহাসিক ভূমিকা', firstPreface));
+        if (firstChapter >= 0) actions.append(createCoverAction('সরাসরি প্রথম অধ্যায়ে যান', 'মূল ইস্তাহার', firstChapter));
+        ui.chapterBody.append(actions);
+        return;
       }
-
-      // Render Footnotes
-      if (data.footnotes && data.footnotes.length > 0) {
-        chapterFootnotes.classList.remove('hidden');
-        footnotesContent.innerHTML = data.footnotes.map(fn => `<div class="footnote-box p-3 rounded-r-lg">${fn}</div>`).join('');
-      } else {
-        chapterFootnotes.classList.add('hidden');
-      }
-
-      // Update Prev/Next Buttons
-      prevBtn.disabled = currentIndex === 0;
-      nextBtn.disabled = currentIndex === BOOK_DATA.length - 1;
-      prevTitle.textContent = currentIndex > 0 ? BOOK_DATA[currentIndex - 1].title : 'শুরু';
-      nextTitle.textContent = currentIndex < BOOK_DATA.length - 1 ? BOOK_DATA[currentIndex + 1].title : 'সমাপ্ত';
-
-      updateBookmarkIcon();
-      renderTOC();
-
-      if (scrollToTop) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      data.paragraphs.forEach((text, index) => ui.chapterBody.append(createTextBlock(data, text, index)));
     }
 
-    function navigateChapter(delta) {
-      selectChapter(currentIndex + delta);
+    function renderFootnotes(data) {
+      ui.footnotesContent.replaceChildren();
+      const notes = Array.isArray(data.footnotes) ? data.footnotes : [];
+      ui.chapterFootnotes.hidden = notes.length === 0;
+      notes.forEach((note, index) => {
+        const item = document.createElement('div');
+        item.className = 'footnote-item';
+        item.id = `footnote-${index}`;
+        item.dataset.footnoteIndex = String(index);
+        item.textContent = note;
+        ui.footnotesContent.append(item);
+      });
     }
 
-    // Bookmark Handling
-    function toggleBookmark() {
-      bookmarkedIndex = currentIndex;
-      localStorage.setItem('manifesto_bookmark', bookmarkedIndex);
-      updateBookmarkIcon();
-      renderTOC();
-      showToast(`বুকমার্ক সংরক্ষিত: ${BOOK_DATA[currentIndex].title}`);
+    function updateBookmark() {
+      const saved = bookmarkedIndex === currentIndex;
+      ui.bookmarkBtn.setAttribute('aria-pressed', String(saved));
+      ui.bookmarkBtn.setAttribute('aria-label', saved ? 'এই বুকমার্ক সরান' : 'এই বিভাগ বুকমার্ক করুন');
+      ui.bookmarkBtn.title = saved ? 'বুকমার্ক সরান' : 'এই বিভাগ বুকমার্ক করুন';
+      updateTOCState();
     }
 
-    function updateBookmarkIcon() {
-      if (bookmarkedIndex === currentIndex) {
-        bookmarkIcon.setAttribute('fill', '#fbbf24');
-        bookmarkIcon.classList.add('text-amber-400');
-      } else {
-        bookmarkIcon.setAttribute('fill', 'none');
-        bookmarkIcon.classList.remove('text-amber-400');
-      }
-    }
-
-    // Copy Text via execCommand fallback for iframe compatibility
-    function copyCurrentChapter() {
+    function selectChapter(index, scrollToTop = true) {
+      if (!isValidIndex(index)) return;
+      currentIndex = index;
       const data = BOOK_DATA[currentIndex];
-      const fullText = `${data.title}\n${data.subtitle}\n\n${data.paragraphs.join('\n\n')}`;
-      const textarea = document.createElement('textarea');
-      textarea.value = fullText;
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('সম্পূর্ণ অধ্যায়ের পাঠ ক্লিপবোর্ডে কপি হয়েছে!');
-      } catch (err) {
-        showToast('কপি করতে সমস্যা হয়েছে।');
-      }
-      document.body.removeChild(textarea);
+      storageSet('manifesto_last_read', currentIndex);
+
+      ui.chapterBadge.textContent = `বিভাগ ${bnDigits(currentIndex + 1)} / ${bnDigits(BOOK_DATA.length)}`;
+      ui.pageRangeBadge.textContent = data.pages || '';
+      ui.chapterTitle.textContent = data.title;
+      ui.chapterSubtitle.textContent = data.subtitle || '';
+      ui.chapterSubtitle.hidden = !data.subtitle;
+      document.title = `${data.title} — কমিউনিস্ট পার্টির ইস্তাহার`;
+
+      renderChapterBody(data);
+      renderFootnotes(data);
+      ui.prevBtn.disabled = currentIndex === 0;
+      ui.nextBtn.disabled = currentIndex === BOOK_DATA.length - 1;
+      ui.prevTitle.textContent = currentIndex > 0 ? BOOK_DATA[currentIndex - 1].title : 'শুরু';
+      ui.nextTitle.textContent = currentIndex < BOOK_DATA.length - 1 ? BOOK_DATA[currentIndex + 1].title : 'শেষ';
+      ui.navCounter.textContent = `${bnDigits(currentIndex + 1)} / ${bnDigits(BOOK_DATA.length)}`;
+      updateBookmark();
+
+      if (scrollToTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+      requestAnimationFrame(updateProgress);
     }
 
-    // Search Across Entire Book
-    function handleSearch(query) {
-      const panel = document.getElementById('searchResultsPanel');
-      const list = document.getElementById('searchResultsList');
-      const countEl = document.getElementById('searchCount');
-      const clearBtn = document.getElementById('clearSearch');
+    function navigateChapter(delta) { selectChapter(currentIndex + delta); }
 
-      const trimmed = query.trim();
-      if (!trimmed) {
-        panel.classList.add('hidden');
-        clearBtn.classList.add('hidden');
+    function toggleBookmark() {
+      if (bookmarkedIndex === currentIndex) {
+        bookmarkedIndex = -1;
+        storageRemove('manifesto_bookmark');
+        showToast('বুকমার্ক সরানো হয়েছে।');
+      } else {
+        bookmarkedIndex = currentIndex;
+        storageSet('manifesto_bookmark', currentIndex);
+        showToast(`বুকমার্ক সংরক্ষিত: ${BOOK_DATA[currentIndex].title}`);
+      }
+      updateBookmark();
+    }
+
+    function setFontSize(nextSize, persist = true) {
+      fontSize = clamp(nextSize, 16, 28);
+      document.documentElement.style.setProperty('--reader-size', `${fontSize}px`);
+      ui.fontSizeLabel.textContent = bnDigits(fontSize);
+      if (persist) storageSet('manifesto_font_size', fontSize);
+    }
+
+    function setFontMode(serif, persist = true) {
+      isSerif = serif;
+      ui.chapterBody.classList.toggle('sans-font', !isSerif);
+      ui.fontToggle.setAttribute('aria-pressed', String(isSerif));
+      ui.fontToggle.title = isSerif ? 'সেরিফ ফন্ট সক্রিয় — বদলাতে চাপুন' : 'স্যান্স ফন্ট সক্রিয় — বদলাতে চাপুন';
+      if (persist) storageSet('manifesto_serif', isSerif);
+    }
+
+    function showToast(message) {
+      ui.toast.textContent = message;
+      ui.toast.classList.add('is-visible');
+      ui.toast.setAttribute('aria-hidden', 'false');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        ui.toast.classList.remove('is-visible');
+        ui.toast.setAttribute('aria-hidden', 'true');
+      }, 2400);
+    }
+
+    async function copyCurrentChapter() {
+      const data = BOOK_DATA[currentIndex];
+      const text = [data.title, data.subtitle, '', ...data.paragraphs, ...(data.footnotes || [])].filter((part) => part !== undefined).join('\n\n');
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          textarea.style.pointerEvents = 'none';
+          document.body.append(textarea);
+          textarea.select();
+          const copied = document.execCommand('copy');
+          textarea.remove();
+          if (!copied) throw new Error('Clipboard copy unavailable');
+        }
+        showToast('বিভাগের পাঠ কপি হয়েছে।');
+      } catch (_) {
+        showToast('কপি করা যায়নি—অনুমতি পরীক্ষা করুন।');
+      }
+    }
+
+    function excerptAround(text, query) {
+      const position = text.toLocaleLowerCase().indexOf(query.toLocaleLowerCase());
+      if (position < 0) return text.length > 150 ? `${text.slice(0, 150)}…` : text;
+      const start = Math.max(0, position - 58);
+      const end = Math.min(text.length, position + query.length + 105);
+      return `${start > 0 ? '…' : ''}${text.slice(start, end)}${end < text.length ? '…' : ''}`;
+    }
+
+    function appendHighlightedText(container, text, query) {
+      const lowerText = text.toLocaleLowerCase();
+      const lowerQuery = query.toLocaleLowerCase();
+      if (!lowerQuery) { container.textContent = text; return; }
+      let cursor = 0;
+      let position = lowerText.indexOf(lowerQuery, cursor);
+      while (position !== -1) {
+        if (position > cursor) container.append(document.createTextNode(text.slice(cursor, position)));
+        const mark = document.createElement('mark');
+        mark.textContent = text.slice(position, position + query.length);
+        container.append(mark);
+        cursor = position + query.length;
+        position = lowerText.indexOf(lowerQuery, cursor);
+      }
+      if (cursor < text.length) container.append(document.createTextNode(text.slice(cursor)));
+      if (cursor === 0) container.textContent = text;
+    }
+
+    function searchBook(query) {
+      const term = query.trim();
+      ui.clearSearch.hidden = term.length === 0;
+      if (!term) {
+        ui.searchResultsPanel.hidden = true;
+        ui.searchResultsList.replaceChildren();
+        ui.searchCount.textContent = '০';
         return;
       }
 
-      clearBtn.classList.remove('hidden');
-      panel.classList.remove('hidden');
-
+      const needle = term.toLocaleLowerCase();
       const results = [];
-      const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const regex = new RegExp(`(${escaped})`, 'gi');
-
-      BOOK_DATA.forEach((chap, chapIdx) => {
-        chap.paragraphs.forEach((para) => {
-          if (para.toLowerCase().includes(trimmed.toLowerCase())) {
-            results.push({
-              chapIdx,
-              chapTitle: chap.title,
-              snippet: para.replace(regex, '<mark>$1</mark>')
-            });
-          }
+      BOOK_DATA.forEach((chapter, chapterIndex) => {
+        const headingText = [chapter.title, chapter.subtitle || ''].filter(Boolean).join(' — ');
+        if (headingText.toLocaleLowerCase().includes(needle)) {
+          results.push({ chapterIndex, type: 'heading', itemIndex: -1, text: headingText, title: chapter.title });
+        }
+        chapter.paragraphs.forEach((text, itemIndex) => {
+          if (text.toLocaleLowerCase().includes(needle)) results.push({ chapterIndex, type: 'paragraph', itemIndex, text, title: chapter.title });
+        });
+        (chapter.footnotes || []).forEach((text, itemIndex) => {
+          if (text.toLocaleLowerCase().includes(needle)) results.push({ chapterIndex, type: 'footnote', itemIndex, text, title: chapter.title });
         });
       });
 
-      countEl.textContent = results.length;
+      ui.searchResultsPanel.hidden = false;
+      ui.searchCount.textContent = bnDigits(results.length);
+      ui.searchResultsList.replaceChildren();
       if (results.length === 0) {
-        list.innerHTML = `<p class="text-sm text-stone-400 py-2">কোনো ফলাফল পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।</p>`;
+        const empty = document.createElement('p');
+        empty.className = 'empty-results';
+        empty.textContent = 'কোনো মিল পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।';
+        ui.searchResultsList.append(empty);
         return;
       }
 
-      list.innerHTML = results.slice(0, 30).map(res => `
-        <button onclick="selectChapter(${res.chapIdx}); clearSearchQuery();" class="w-full text-left p-3 rounded-lg bg-obsidian/80 border border-red-900/50 hover:border-red-500 transition block">
-          <div class="text-xs font-bold text-red-400 mb-1">${res.chapTitle}</div>
-          <div class="text-xs sm:text-sm text-stone-300 line-clamp-2 leading-relaxed">${res.snippet}</div>
-        </button>
-      `).join('');
+      const maxResults = 40;
+      results.slice(0, maxResults).forEach((result) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'search-result';
+        const heading = document.createElement('span');
+        heading.className = 'result-heading';
+        const title = document.createElement('span');
+        title.className = 'result-title';
+        title.textContent = result.title;
+        const type = document.createElement('span');
+        type.className = 'result-type';
+        type.textContent = result.type === 'footnote' ? 'টীকা' : result.type === 'heading' ? 'শিরোনাম' : 'মূল পাঠ';
+        heading.append(title, type);
+        const snippet = document.createElement('span');
+        snippet.className = 'result-snippet';
+        appendHighlightedText(snippet, excerptAround(result.text, term), term);
+        button.append(heading, snippet);
+        button.addEventListener('click', () => openSearchResult(result));
+        ui.searchResultsList.append(button);
+      });
+      if (results.length > maxResults) {
+        const limit = document.createElement('p');
+        limit.className = 'results-limit';
+        limit.textContent = `প্রথম ${bnDigits(maxResults)}টি ফলাফল দেখানো হচ্ছে। আরও নির্দিষ্ট শব্দ দিয়ে খুঁজুন।`;
+        ui.searchResultsList.append(limit);
+      }
     }
 
-    function clearSearchQuery() {
-      const input = document.getElementById('searchInput');
-      input.value = '';
-      handleSearch('');
+    function clearSearch(focusInput = false) {
+      ui.searchInput.value = '';
+      searchBook('');
+      if (focusInput) ui.searchInput.focus();
     }
 
-    // Mobile Sidebar Helpers
+    function openSearchResult(result) {
+      clearSearch(false);
+      closeMobileSidebar(false);
+      selectChapter(result.chapterIndex, false);
+      requestAnimationFrame(() => {
+        const targetId = result.type === 'paragraph' ? `paragraph-${result.itemIndex}`
+          : result.type === 'footnote' ? `footnote-${result.itemIndex}` : 'chapterHeading';
+        const target = $(targetId) || ui.readerContainer;
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('search-hit');
+        window.setTimeout(() => target.classList.remove('search-hit'), 2200);
+      });
+    }
+
+    function updateProgress() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? clamp(window.scrollY / scrollable, 0, 1) : 0;
+      ui.readingProgress.style.width = `${progress * 100}%`;
+    }
+
+    function isMobileLayout() { return window.matchMedia('(max-width: 980px)').matches; }
     function openMobileSidebar() {
-      sidebar.classList.remove('-translate-x-full');
-      sidebarBackdrop.classList.remove('hidden');
+      if (!isMobileLayout()) return;
+      ui.sidebar.classList.add('is-open');
+      ui.sidebar.inert = false;
+      ui.sidebar.setAttribute('aria-hidden', 'false');
+      ui.sidebarBackdrop.hidden = false;
+      ui.menuToggle.setAttribute('aria-expanded', 'true');
+      ui.menuToggle.setAttribute('aria-label', 'সূচিপত্র বন্ধ করুন');
+      document.body.classList.add('drawer-open');
+    }
+    function closeMobileSidebar(returnFocus = false) {
+      if (!isMobileLayout()) return;
+      ui.sidebar.classList.remove('is-open');
+      ui.sidebar.inert = true;
+      ui.sidebar.setAttribute('aria-hidden', 'true');
+      ui.sidebarBackdrop.hidden = true;
+      ui.menuToggle.setAttribute('aria-expanded', 'false');
+      ui.menuToggle.setAttribute('aria-label', 'সূচিপত্র খুলুন');
+      document.body.classList.remove('drawer-open');
+      if (returnFocus) ui.menuToggle.focus();
+    }
+    function syncSidebarForViewport() {
+      if (isMobileLayout()) {
+        if (!ui.sidebar.classList.contains('is-open')) {
+          ui.sidebar.inert = true;
+          ui.sidebar.setAttribute('aria-hidden', 'true');
+        }
+      } else {
+        ui.sidebar.classList.remove('is-open');
+        ui.sidebar.inert = false;
+        ui.sidebar.removeAttribute('aria-hidden');
+        ui.sidebarBackdrop.hidden = true;
+        ui.menuToggle.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('drawer-open');
+      }
+      updateHeaderHeight();
     }
 
-    function closeMobileSidebar() {
-      sidebar.classList.add('-translate-x-full');
-      sidebarBackdrop.classList.add('hidden');
-    }
-
-    // Toast Helper
-    let toastTimeout;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toastMsg').textContent = msg;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('translate-y-20', 'opacity-0');
-      }, 2800);
-    }
-
-    // Event Listeners
-    function setupEventListeners() {
-      document.getElementById('menuToggle').addEventListener('click', () => {
-        if (sidebar.classList.contains('-translate-x-full')) {
-          openMobileSidebar();
-        } else {
-          closeMobileSidebar();
+    function setupEvents() {
+      ui.homeBtn = $('homeBtn');
+      $('homeBtn').addEventListener('click', () => selectChapter(0));
+      ui.menuToggle.addEventListener('click', () => {
+        if (ui.sidebar.classList.contains('is-open')) closeMobileSidebar(false);
+        else openMobileSidebar();
+      });
+      ui.sidebarClose.addEventListener('click', () => closeMobileSidebar(true));
+      ui.sidebarBackdrop.addEventListener('click', () => closeMobileSidebar(false));
+      ui.tocList.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-chapter-index]');
+        if (!button) return;
+        selectChapter(Number(button.dataset.chapterIndex));
+        closeMobileSidebar(false);
+      });
+      ui.prevBtn.addEventListener('click', () => navigateChapter(-1));
+      ui.nextBtn.addEventListener('click', () => navigateChapter(1));
+      ui.bookmarkBtn.addEventListener('click', toggleBookmark);
+      $('copyBtn').addEventListener('click', copyCurrentChapter);
+      ui.fontToggle.addEventListener('click', () => setFontMode(!isSerif));
+      $('fontDec').addEventListener('click', () => setFontSize(fontSize - 1));
+      $('fontInc').addEventListener('click', () => setFontSize(fontSize + 1));
+      ui.searchInput.addEventListener('input', (event) => searchBook(event.target.value));
+      ui.clearSearch.addEventListener('click', () => clearSearch(true));
+      ui.closeSearch.addEventListener('click', () => clearSearch(true));
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', syncSidebarForViewport, { passive: true });
+      if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(ui.topbar);
+      document.addEventListener('keydown', (event) => {
+        const target = event.target;
+        const typing = target && (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable);
+        if (event.key === 'Escape') {
+          if (!ui.searchResultsPanel.hidden) clearSearch(false);
+          if (ui.sidebar.classList.contains('is-open')) closeMobileSidebar(true);
+          return;
         }
-      });
-
-      sidebarBackdrop.addEventListener('click', closeMobileSidebar);
-      document.getElementById('bookmarkBtn').addEventListener('click', toggleBookmark);
-
-      // Font Family Toggle
-      document.getElementById('fontToggle').addEventListener('click', () => {
-        isSerif = !isSerif;
-        if (isSerif) {
-          chapterBody.classList.remove('font-bengaliSans');
-          chapterBody.classList.add('font-bengaliSerif');
-          showToast('ফন্ট: বাংলা সেরিফ (Serif)');
-        } else {
-          chapterBody.classList.remove('font-bengaliSerif');
-          chapterBody.classList.add('font-bengaliSans');
-          showToast('ফন্ট: বাংলা স্যান্স-সেরিফ (Sans)');
-        }
-      });
-
-      // Font Size Adjusters
-      document.getElementById('fontInc').addEventListener('click', () => {
-        if (fontSize < 26) {
-          fontSize += 2;
-          chapterBody.style.fontSize = `${fontSize}px`;
-        }
-      });
-
-      document.getElementById('fontDec').addEventListener('click', () => {
-        if (fontSize > 15) {
-          fontSize -= 2;
-          chapterBody.style.fontSize = `${fontSize}px`;
-        }
-      });
-
-      // Search Input
-      document.getElementById('searchInput').addEventListener('input', (e) => {
-        handleSearch(e.target.value);
-      });
-      document.getElementById('clearSearch').addEventListener('click', clearSearchQuery);
-
-      // Scroll Progress Bar
-      window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-        document.getElementById('readingProgress').style.width = `${pct}%`;
-      });
-
-      // Keyboard Navigation (Left/Right Arrows)
-      document.addEventListener('keydown', (e) => {
-        if (document.activeElement.id === 'searchInput') return;
-        if (e.key === 'ArrowRight') navigateChapter(1);
-        if (e.key === 'ArrowLeft') navigateChapter(-1);
+        if (typing || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === 'ArrowRight') navigateChapter(1);
+        if (event.key === 'ArrowLeft') navigateChapter(-1);
       });
     }
 
-    window.onload = init;
+    function init() {
+      renderTOC();
+      setupEvents();
+      setFontSize(fontSize, false);
+      setFontMode(isSerif, false);
+      syncSidebarForViewport();
+      const savedIndex = Number.parseInt(storageGet('manifesto_last_read') ?? '', 10);
+      selectChapter(isValidIndex(savedIndex) ? savedIndex : 0, false);
+      updateProgress();
+    }
+
+    init();
   </script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c43298ecd5c866',t:'MTc5NzY2MDEzOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c43298ecd5c866',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
