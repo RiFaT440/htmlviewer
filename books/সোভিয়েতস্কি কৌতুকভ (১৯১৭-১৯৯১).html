@@ -1,314 +1,688 @@
-<!DOCTYPE html>
-<html lang="bn" class="light">
+<!doctype html>
+<html lang="bn" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>সোভিয়েতস্কি কৌতুকভ (১৯১৭-১৯৯১) — মাসুদ মাহমুদ</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Hind Siliguri & Noto Serif Bengali for exquisite Bangla typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Hind Siliguri"', 'sans-serif'],
-                        serif: ['"Noto Serif Bengali"', 'serif'],
-                    },
-                    colors: {
-                        soviet: {
-                            red: '#9B1B1B',
-                            gold: '#D4AF37',
-                            paper: '#FAF6EE',
-                            paperDark: '#1A1817',
-                            ink: '#26211D',
-                            inkDark: '#E6DFD5'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Custom Scrollbar for smooth editorial reading */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(155, 27, 27, 0.25);
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(155, 27, 27, 0.5);
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f2ee">
+  <meta name="description" content="মাসুদ মাহমুদের সোভিয়েতস্কি কৌতুকভ — ১৯১৭ থেকে ১৯৯১ সালের সোভিয়েত ব্যঙ্গ ও কৌতুকের বাংলা সংকলন।">
+  <title>সোভিয়েতস্কি কৌতুকভ (১৯১৭–১৯৯১) — মাসুদ মাহমুদ</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f3f2ee;
+      --paper: #fff;
+      --ink: #171717;
+      --body-ink: #292929;
+      --muted: #686866;
+      --quiet: #92918d;
+      --rule: #dcdad5;
+      --rule-strong: #b9b7b1;
+      --accent: #df1f2d;
+      --accent-dark: #b51623;
+      --accent-soft: #f8e9e9;
+      --reader-size: 18px;
+      --reader-font: var(--font-serif);
+      --font-sans: "Noto Sans Bengali", "Hind Siliguri", "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Noto Serif Bengali", "Hind Siliguri", Georgia, serif;
+      --header-height: 78px;
+      --focus: #0069c2;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --canvas: #181818;
+      --paper: #222;
+      --ink: #f3f2ee;
+      --body-ink: #e5e3de;
+      --muted: #b1afaa;
+      --quiet: #898782;
+      --rule: #393937;
+      --rule-strong: #5b5a56;
+      --accent: #ff4652;
+      --accent-dark: #ff6670;
+      --accent-soft: #382729;
+      --focus: #69b7ff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background: var(--canvas);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body.drawer-open, body.modal-open { overflow: hidden; }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    [hidden] { display: none !important; }
+    ::selection { color: white; background: var(--accent); }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 10px;
+      left: 10px;
+      padding: 10px 14px;
+      color: #fff;
+      background: #171717;
+      text-decoration: none;
+      transform: translateY(-150%);
+    }
+    .skip-link:focus { transform: translateY(0); }
 
-        /* Subtle paper texture effect */
-        .paper-texture {
-            background-image: radial-gradient(rgba(139, 115, 85, 0.06) 1px, transparent 0);
-            background-size: 24px 24px;
-        }
-        .dark .paper-texture {
-            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
-            background-size: 24px 24px;
-        }
+    /* Swiss-style masthead: strict grid, strong type and one signal red. */
+    .topbar {
+      position: sticky;
+      z-index: 50;
+      top: 0;
+      background: color-mix(in srgb, var(--canvas) 96%, transparent);
+      border-bottom: 1px solid var(--rule);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .topbar-inner {
+      display: grid;
+      grid-template-columns: minmax(255px, 1fr) minmax(230px, 390px) auto;
+      grid-template-areas: "brand search tools";
+      align-items: center;
+      gap: 28px;
+      width: min(100%, 1500px);
+      min-height: 78px;
+      margin: 0 auto;
+      padding: 12px 36px;
+    }
+    .brand-group { grid-area: brand; display: flex; min-width: 0; align-items: center; gap: 13px; }
+    .brand-mark {
+      display: flex;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      color: #fff;
+      background: var(--accent);
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: .04em;
+    }
+    .brand-copy { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
+    .brand-kicker, .eyebrow {
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      line-height: 1.45;
+      text-transform: uppercase;
+    }
+    .brand-title {
+      display: block;
+      overflow: hidden;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .search-wrap { position: relative; grid-area: search; min-width: 0; }
+    .search-icon { position: absolute; top: 50%; left: 13px; width: 17px; height: 17px; color: var(--quiet); transform: translateY(-50%); pointer-events: none; }
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 40px;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      color: var(--ink);
+      background: var(--paper);
+      font-size: 13px;
+      transition: border-color .16s ease, box-shadow .16s ease;
+    }
+    .search-input::placeholder { color: var(--quiet); }
+    .search-input:focus { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); outline: 0; }
+    .search-input::-webkit-search-cancel-button { display: none; }
+    .clear-search {
+      position: absolute;
+      top: 50%;
+      right: 7px;
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border: 0;
+      color: var(--muted);
+      background: transparent;
+      font-size: 19px;
+      cursor: pointer;
+      transform: translateY(-50%);
+    }
+    .clear-search:hover { color: var(--accent); }
+    .header-tools { grid-area: tools; display: flex; align-items: center; justify-content: flex-end; }
+    .desktop-controls { display: flex; align-items: center; gap: 7px; }
+    .control-button, .font-step-button, .mobile-settings-button {
+      display: inline-grid;
+      min-width: 36px;
+      height: 36px;
+      place-items: center;
+      padding: 0 8px;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color .16s ease, background .16s ease, border-color .16s ease;
+    }
+    .control-button:hover, .font-step-button:hover, .mobile-settings-button:hover { border-color: var(--ink); color: var(--ink); background: var(--paper); }
+    .control-button[aria-pressed="true"] { color: var(--accent); }
+    .control-button svg, .mobile-settings-button svg { width: 17px; height: 17px; }
+    .font-size-control { display: flex; height: 36px; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--rule); }
+    .font-step-button { width: 32px; min-width: 32px; height: 30px; border: 0; font-size: 12px; }
+    .font-step-button:disabled { color: var(--quiet); opacity: .42; cursor: not-allowed; }
+    .font-size-label { min-width: 43px; color: var(--muted); font-size: 10px; text-align: center; white-space: nowrap; }
+    .menu-toggle { display: none; width: 36px; min-width: 36px; height: 36px; padding: 0; }
+    .mobile-settings-button { display: none; }
+    .mobile-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 15px;
+      padding: 10px 20px 12px;
+      border-top: 1px solid var(--rule);
+      background: var(--canvas);
+    }
+    .mobile-control-group { display: flex; align-items: center; gap: 8px; }
+    .mobile-control-label { color: var(--muted); font-size: 11px; }
+    .mobile-theme-label { padding: 0 10px; }
+    .progress-track { height: 2px; background: transparent; }
+    .progress-fill { width: 0; height: 100%; background: var(--accent); transition: width .12s linear; }
 
-        /* Smooth page transition */
-        @keyframes fadeSlideUp {
-            from {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        .animate-chapter {
-            animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
+    .layout {
+      display: grid;
+      grid-template-columns: 274px minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(38px, 5.2vw, 78px);
+      width: min(100%, 1450px);
+      min-height: calc(100vh - var(--header-height));
+      margin: 0 auto;
+      padding: 34px 38px 64px;
+    }
+    .sidebar {
+      position: sticky;
+      top: calc(var(--header-height) + 18px);
+      display: flex;
+      max-height: calc(100dvh - var(--header-height) - 34px);
+      min-height: 340px;
+      flex-direction: column;
+      padding-right: 19px;
+      border-right: 1px solid var(--rule);
+    }
+    .sidebar-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin: 1px 0 19px; padding-bottom: 13px; border-bottom: 2px solid var(--ink); }
+    .sidebar-heading h2 { margin: 3px 0 0; font-size: 19px; line-height: 1.3; }
+    .section-count { color: var(--muted); font-size: 10px; font-weight: 600; white-space: nowrap; }
+    .side-actions { display: grid; gap: 6px; margin: 0 0 17px; }
+    .side-action {
+      display: flex;
+      width: 100%;
+      min-height: 39px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: color .16s ease, background .16s ease, border-color .16s ease;
+    }
+    .side-action:hover, .side-action.is-active { border-color: var(--ink); background: var(--paper); }
+    .side-action.is-active { color: var(--accent); }
+    .side-action.random-action { border-color: var(--accent); color: #fff; background: var(--accent); }
+    .side-action.random-action:hover { border-color: var(--accent-dark); background: var(--accent-dark); }
+    .side-action-count { display: inline-grid; min-width: 23px; height: 22px; place-items: center; padding: 0 5px; color: var(--muted); background: var(--canvas); font-size: 10px; }
+    .side-action.random-action .side-action-count { color: #fff; background: rgb(0 0 0 / 12%); }
+    .toc { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 2px; overflow: auto; padding: 0 4px 8px 0; scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent; }
+    .toc-item {
+      display: grid;
+      grid-template-columns: 30px minmax(0,1fr) auto;
+      align-items: start;
+      gap: 9px;
+      width: 100%;
+      padding: 9px 7px;
+      border: 0;
+      border-left: 2px solid transparent;
+      color: var(--muted);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: color .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .toc-item:hover { color: var(--ink); background: var(--paper); }
+    .toc-item.is-active { border-left-color: var(--accent); color: var(--ink); background: var(--paper); }
+    .toc-number { padding-top: 1px; color: var(--quiet); font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .toc-item.is-active .toc-number { color: var(--accent); }
+    .toc-copy { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+    .toc-title { color: inherit; font-size: 12px; font-weight: 650; line-height: 1.5; }
+    .toc-detail { color: var(--quiet); font-size: 10px; line-height: 1.4; }
+    .toc-arrow { padding-top: 1px; color: var(--accent); font-size: 12px; opacity: 0; }
+    .toc-item.is-active .toc-arrow, .toc-item:hover .toc-arrow { opacity: 1; }
+    .sidebar-footer { margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--rule); color: var(--quiet); font-size: 10px; line-height: 1.7; }
+    .sidebar-footer strong { color: var(--muted); font-weight: 600; }
+    .sidebar-overlay { display: none; }
 
-        /* Reader font choices */
-        .reading-copy {
-            font-family: var(--reader-font, "Noto Serif Bengali"), serif !important;
-        }
+    .main-column { min-width: 0; }
+    .book-page {
+      max-width: 980px;
+      min-height: 70vh;
+      margin: 0 auto;
+      padding: clamp(24px, 4.8vw, 62px);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--ink);
+      background: var(--paper);
+      scroll-margin-top: calc(var(--header-height) + 18px);
+    }
+    .chapter-header {
+      display: grid;
+      grid-template-columns: 82px minmax(0,1fr);
+      align-items: start;
+      gap: 22px;
+      padding: 0 0 26px;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+    .chapter-mark { padding-top: 3px; border-top: 4px solid var(--accent); color: var(--accent); }
+    .chapter-mark-label { display: block; margin-top: 7px; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .chapter-mark-number { display: block; margin-top: 3px; font-size: 42px; font-weight: 800; line-height: 1; letter-spacing: -.07em; font-variant-numeric: tabular-nums; }
+    .chapter-heading-copy { min-width: 0; }
+    .chapter-period { margin: 1px 0 8px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .035em; }
+    .chapter-title { margin: 0; color: var(--ink); font-size: clamp(28px, 3.6vw, 43px); font-weight: 750; line-height: 1.35; letter-spacing: -.035em; overflow-wrap: anywhere; }
+    .chapter-subtitle { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .chapter-facts { display: flex; flex-wrap: wrap; gap: 8px 15px; margin-top: 13px; color: var(--quiet); font-size: 10px; }
+    .reading-copy { color: var(--body-ink); font-family: var(--reader-font); font-size: var(--reader-size); line-height: 1.95; overflow-wrap: anywhere; }
+    .chapter-intro { margin: 27px 0 12px; padding: 2px 0 2px 20px; border-left: 3px solid var(--accent); }
+    .chapter-intro .intro-paragraph, .preface-copy .intro-paragraph { margin: 0 0 1.15em; white-space: pre-line; scroll-margin-top: calc(var(--header-height) + 18px); }
+    .chapter-intro .intro-paragraph:last-child, .preface-copy .intro-paragraph:last-child { margin-bottom: 0; }
+    .preface-copy { margin: 29px 0 4px; }
+    .preface-copy .intro-paragraph:first-child { font-size: 1.07em; }
+    .preface-copy .intro-paragraph:not(:first-child) { margin-top: 1.05em; }
+    .section-divider { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 40px 0 0; padding: 12px 0 10px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+    .section-divider h2 { margin: 0; font-size: 15px; font-weight: 700; }
+    .section-divider span { color: var(--muted); font-size: 10px; }
+    .joke-list { margin-top: 0; }
+    .joke-item {
+      display: grid;
+      grid-template-columns: 60px minmax(0,1fr);
+      align-items: start;
+      gap: 20px;
+      padding: 25px 0 27px;
+      border-bottom: 1px solid var(--rule);
+      scroll-margin-top: calc(var(--header-height) + 18px);
+    }
+    .joke-index { display: flex; flex-direction: column; align-items: flex-start; padding-top: 2px; }
+    .joke-index strong { color: var(--accent); font-size: 24px; font-weight: 750; line-height: 1; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+    .joke-index small { margin-top: 5px; color: var(--quiet); font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .joke-main { min-width: 0; }
+    .joke-card-head { display: flex; min-height: 30px; align-items: center; justify-content: space-between; gap: 12px; margin: -3px 0 9px; }
+    .chapter-context {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      padding: 0;
+      border: 0;
+      color: var(--accent);
+      background: transparent;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: left;
+      cursor: pointer;
+    }
+    .chapter-context:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+    .joke-actions { display: flex; flex: 0 0 auto; gap: 3px; }
+    .joke-action {
+      display: inline-grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      padding: 0;
+      border: 1px solid transparent;
+      color: var(--quiet);
+      background: transparent;
+      cursor: pointer;
+      transition: color .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .joke-action:hover { border-color: var(--rule); color: var(--ink); background: var(--canvas); }
+    .joke-action svg { width: 16px; height: 16px; }
+    .joke-action.bookmark-action[aria-pressed="true"] { color: var(--accent); }
+    .joke-action.bookmark-action[aria-pressed="true"] svg { fill: currentColor; }
+    .joke-copy { color: var(--body-ink); font-size: var(--reader-size); line-height: 1.9; overflow-wrap: anywhere; }
+    .joke-line { margin: 0 0 .58em; white-space: pre-line; }
+    .joke-line:last-child { margin-bottom: 0; }
+    .joke-line.dialogue-line { padding-left: 13px; border-left: 2px solid color-mix(in srgb, var(--accent) 52%, var(--rule)); }
+    .joke-line-space { height: .35em; }
+    .joke-note { margin: 14px 0 0; padding: 9px 12px; border-left: 2px solid var(--rule-strong); color: var(--muted); background: color-mix(in srgb, var(--canvas) 68%, transparent); font-family: var(--font-sans); font-size: 12px; line-height: 1.7; }
+    .joke-note strong { color: var(--ink); font-weight: 700; }
+    .joke-item.search-focus, .intro-paragraph.search-focus, .intro-result.search-focus, .book-page.search-focus { outline: 2px solid var(--accent); outline-offset: 5px; }
 
-        /* Keep Bengali numerals visually consistent with the interface font. */
-        .number-font {
-            font-family: "Noto Sans Bengali", "Hind Siliguri", sans-serif;
-            font-variant-numeric: lining-nums tabular-nums;
-            font-feature-settings: "lnum" 1, "tnum" 1;
-            font-weight: 600;
-            letter-spacing: 0.025em;
-        }
+    .pagination-controls {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+      align-items: center;
+      gap: 14px;
+      max-width: 980px;
+      margin: 18px auto 0;
+    }
+    .pagination-button {
+      display: flex;
+      min-width: 0;
+      min-height: 55px;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 12px;
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      background: var(--paper);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .pagination-button:hover:not(:disabled) { border-color: var(--ink); background: var(--canvas); }
+    .pagination-button:disabled { opacity: .42; cursor: not-allowed; }
+    .pagination-button.next { justify-content: flex-end; text-align: right; }
+    .pagination-button > span:not(.pagination-arrow) { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+    .pagination-button small { color: var(--muted); font-size: 9px; }
+    .pagination-button strong { overflow: hidden; font-size: 11px; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+    .pagination-arrow { flex: 0 0 auto; color: var(--accent); font-size: 18px; }
+    .chapter-indicator { color: var(--muted); font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .page-footer { max-width: 980px; margin: 15px auto 0; color: var(--quiet); font-size: 10px; text-align: right; }
 
-        /* Custom selection highlight */
-        ::selection {
-            background-color: #9B1B1B;
-            color: #FAF6EE;
-        }
-    </style>
+    .view-heading { display: grid; grid-template-columns: 78px minmax(0,1fr); gap: 20px; align-items: start; padding-bottom: 22px; border-bottom: 2px solid var(--ink); }
+    .view-mark { padding-top: 6px; border-top: 4px solid var(--accent); color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+    .view-copy .eyebrow { margin: 1px 0 7px; color: var(--accent); }
+    .view-title { margin: 0; font-size: clamp(25px, 3.4vw, 38px); font-weight: 750; line-height: 1.4; letter-spacing: -.03em; overflow-wrap: anywhere; }
+    .view-summary { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .view-list { margin-top: 5px; }
+    .intro-result { padding: 22px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: calc(var(--header-height) + 18px); }
+    .intro-result-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+    .intro-result-heading button { padding: 0; border: 0; color: var(--accent); background: transparent; font-size: 11px; font-weight: 700; text-align: left; cursor: pointer; }
+    .intro-result-heading button:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .intro-result-label { color: var(--quiet); font-size: 9px; }
+    .intro-result-text { margin: 0; color: var(--body-ink); font-size: 14px; line-height: 1.8; }
+    .empty-state { padding: 42px 0 24px; border-bottom: 1px solid var(--rule); }
+    .empty-state-number { display: block; margin-bottom: 8px; color: var(--accent); font-size: 14px; font-weight: 800; letter-spacing: .1em; }
+    .empty-state h2 { margin: 0; font-size: 20px; line-height: 1.5; }
+    .empty-state p { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .results-limit { margin: 13px 0 0; color: var(--muted); font-size: 11px; }
+    mark { color: var(--ink); background: #ffdb62; }
+
+    .sidebar-overlay:not([hidden]) { display: block; }
+    .toast {
+      position: fixed;
+      z-index: 90;
+      right: 20px;
+      bottom: 20px;
+      max-width: min(90vw, 390px);
+      padding: 11px 15px;
+      border: 1px solid var(--ink);
+      color: #fff;
+      background: var(--ink);
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity .18s ease, transform .18s ease;
+    }
+    .toast.is-visible { opacity: 1; transform: translateY(0); }
+
+    .modal-overlay:not([hidden]) {
+      position: fixed;
+      z-index: 80;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgb(12 12 12 / 58%);
+      backdrop-filter: blur(3px);
+    }
+    .modal-card {
+      width: min(100%, 660px);
+      max-height: min(86dvh, 820px);
+      overflow: auto;
+      border-top: 5px solid var(--accent);
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: 0 22px 80px rgb(0 0 0 / 24%);
+    }
+    .modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 22px 26px 17px; border-bottom: 1px solid var(--rule); }
+    .modal-header .eyebrow { margin: 0 0 4px; color: var(--accent); }
+    .modal-title { margin: 0; font-size: 22px; line-height: 1.4; }
+    .modal-close { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--rule); color: var(--muted); background: transparent; font-size: 21px; cursor: pointer; }
+    .modal-close:hover { border-color: var(--ink); color: var(--ink); }
+    .modal-body { padding: 22px 26px; overflow: auto; }
+    .modal-body .joke-copy { font-size: var(--reader-size); }
+    .modal-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 15px 26px 22px; border-top: 1px solid var(--rule); }
+    .modal-action { min-height: 38px; padding: 8px 12px; border: 1px solid var(--rule); color: var(--ink); background: transparent; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .modal-action:hover { border-color: var(--ink); background: var(--canvas); }
+    .modal-action.primary { border-color: var(--accent); color: #fff; background: var(--accent); }
+    .modal-action.primary:hover { border-color: var(--accent-dark); background: var(--accent-dark); }
+
+    @media (max-width: 980px) {
+      .topbar-inner { grid-template-columns: minmax(0,1fr) auto; grid-template-areas: "brand tools" "search search"; gap: 10px 16px; min-height: 0; padding: 12px 22px; }
+      .menu-toggle { display: inline-grid; }
+      .mobile-settings-button { display: inline-grid; }
+      .desktop-controls { display: none; }
+      .layout { display: block; width: min(100%, 1040px); padding: 25px 25px 52px; }
+      .sidebar {
+        position: fixed;
+        z-index: 61;
+        top: var(--header-height);
+        left: 0;
+        width: min(360px, 88vw);
+        height: calc(100dvh - var(--header-height));
+        max-height: none;
+        min-height: 0;
+        padding: 20px 19px 16px;
+        border: 0;
+        border-right: 1px solid var(--rule);
+        background: var(--paper);
+        box-shadow: 12px 0 36px rgb(0 0 0 / 12%);
+        transform: translateX(-105%);
+        transition: transform .22s ease;
+      }
+      .sidebar.is-open { transform: translateX(0); }
+      .sidebar-overlay:not([hidden]) { position: fixed; z-index: 60; inset: var(--header-height) 0 0; background: rgb(0 0 0 / 34%); }
+      .book-page { margin: 0 auto; }
+      .pagination-controls { margin-right: auto; margin-left: auto; }
+    }
+    @media (min-width: 981px) {
+      .sidebar { transform: none !important; }
+    }
+    @media (max-width: 620px) {
+      .topbar-inner { gap: 8px 10px; padding: 10px 14px; }
+      .brand-group { gap: 8px; }
+      .brand-mark { width: 35px; height: 35px; font-size: 9px; }
+      .brand-kicker { display: none; }
+      .brand-title { max-width: min(48vw, 230px); font-size: 13px; }
+      .search-input { height: 39px; font-size: 12px; }
+      .layout { padding: 14px 12px 34px; }
+      .book-page { min-height: 0; padding: 22px 17px 26px; }
+      .chapter-header { grid-template-columns: 54px minmax(0,1fr); gap: 14px; padding-bottom: 21px; }
+      .chapter-mark-number { font-size: 35px; }
+      .chapter-title { font-size: clamp(24px, 7vw, 32px); }
+      .chapter-subtitle { font-size: 12px; }
+      .chapter-facts { gap: 6px 10px; }
+      .chapter-intro { margin-top: 22px; padding-left: 14px; }
+      .joke-item { grid-template-columns: 40px minmax(0,1fr); gap: 12px; padding: 21px 0 23px; }
+      .joke-index strong { font-size: 20px; }
+      .joke-index small { font-size: 7px; }
+      .joke-copy { line-height: 1.85; }
+      .pagination-controls { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; }
+      .chapter-indicator { display: none; }
+      .pagination-button { min-height: 52px; gap: 7px; padding: 8px; }
+      .pagination-button strong { font-size: 10px; }
+      .view-heading { grid-template-columns: 50px minmax(0,1fr); gap: 14px; }
+      .view-title { font-size: 25px; }
+      .modal-header, .modal-body { padding-right: 18px; padding-left: 18px; }
+      .modal-footer { padding: 14px 18px 18px; }
+      .toast { right: 12px; bottom: 12px; }
+    }
+    @media (max-width: 370px) {
+      .brand-title { max-width: 40vw; font-size: 12px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .menu-toggle, .mobile-settings-button { width: 33px; min-width: 33px; height: 33px; }
+      .layout { padding-right: 9px; padding-left: 9px; }
+      .book-page { padding-right: 14px; padding-left: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+    @media print {
+      :root { color-scheme: light; --canvas: #fff; --paper: #fff; --ink: #000; --body-ink: #000; --muted: #333; --rule: #bbb; }
+      body { background: #fff; }
+      .topbar, .sidebar, .sidebar-overlay, .side-actions, .joke-actions, .pagination-controls, .page-footer, .toast, .modal-overlay { display: none !important; }
+      .layout { display: block; width: 100%; padding: 0; }
+      .book-page { max-width: none; min-height: 0; padding: 0; border: 0; }
+      .joke-item { break-inside: avoid; }
+    }
+  </style>
 </head>
-<body class="bg-[#F2ECE1] dark:bg-[#121110] text-soviet-ink dark:text-soviet-inkDark font-serif antialiased transition-colors duration-300 selection:bg-soviet-red selection:text-white">
+<body>
+  <a class="skip-link" href="#book-page">মূল পাঠে যান</a>
 
-    <!-- Top Reading Progress Bar -->
-    <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-stone-300/50 dark:bg-stone-800">
-        <div id="reading-progress" class="h-full bg-soviet-red transition-all duration-150" style="width: 0%;"></div>
-    </div>
-
-    <!-- Mobile Header -->
-    <header class="lg:hidden sticky top-0 z-40 bg-[#FAF6EE]/95 dark:bg-[#1A1817]/95 backdrop-blur-md border-b border-stone-300/70 dark:border-stone-800 px-4 py-3 flex items-center justify-between shadow-sm">
-        <button id="mobile-menu-btn" class="p-2 rounded-xl hover:bg-stone-200/70 dark:hover:bg-stone-800 transition-colors" aria-label="সূচিপত্র খুলুন">
-            <i data-lucide="menu" class="w-6 h-6 text-soviet-red dark:text-red-400"></i>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <button class="control-button menu-toggle" id="menuToggle" type="button" aria-label="সূচিপত্র খুলুন" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-width="1.8" stroke-linecap="square"/></svg>
         </button>
-        <div class="text-center truncate px-2">
-            <h1 class="font-sans font-bold text-base text-soviet-red dark:text-red-400 truncate">সোভিয়েতস্কি কৌতুকভ</h1>
-            <p id="mobile-chapter-title" class="text-xs text-stone-500 dark:text-stone-400 truncate">মাসুদ মাহমুদ</p>
+        <span class="brand-mark" aria-hidden="true"><span>19</span><span>91</span></span>
+        <span class="brand-copy">
+          <span class="brand-kicker">বাংলা ব্যঙ্গ-সংকলন · ০১</span>
+          <span class="brand-title">সোভিয়েতস্কি কৌতুকভ</span>
+        </span>
+      </div>
+
+      <div class="search-wrap">
+        <label class="sr-only" for="searchInput">কৌতুক ও ভূমিকায় অনুসন্ধান করুন</label>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke-width="1.7"/><path d="m16 16 4.2 4.2" stroke-width="1.7" stroke-linecap="square"/></svg>
+        <input class="search-input" id="searchInput" type="search" placeholder="কৌতুক, নাম বা শব্দ খুঁজুন…" autocomplete="off" spellcheck="false">
+        <button class="clear-search" id="clearSearch" type="button" aria-label="অনুসন্ধান মুছুন" hidden>×</button>
+      </div>
+
+      <div class="header-tools">
+        <div class="desktop-controls" aria-label="পাঠের সেটিংস">
+          <div class="font-size-control" aria-label="অক্ষরের আকার">
+            <button class="font-step-button" type="button" data-font-step="-1" aria-label="অক্ষর ছোট করুন">A−</button>
+            <span class="font-size-label" data-font-label>মাঝারি</span>
+            <button class="font-step-button" type="button" data-font-step="1" aria-label="অক্ষর বড় করুন">A+</button>
+          </div>
+          <button class="control-button" type="button" data-font-toggle aria-pressed="true" title="ফন্টের ধরন বদলান"><span>অ/A</span></button>
+          <button class="control-button" type="button" data-theme-toggle aria-pressed="false" title="ডার্ক থিম চালু করুন" aria-label="ডার্ক থিম চালু করুন">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20.2 15.2A8.3 8.3 0 0 1 8.8 3.8a8.5 8.5 0 1 0 11.4 11.4Z" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </button>
         </div>
-        <button id="mobile-settings-btn" class="p-2 rounded-xl hover:bg-stone-200/70 dark:hover:bg-stone-800 transition-colors" aria-label="পড়ার সেটিংস">
-            <i data-lucide="sliders-horizontal" class="w-5 h-5 text-stone-700 dark:text-stone-300"></i>
+        <button class="mobile-settings-button" id="mobileSettingsButton" type="button" aria-label="পাঠের সেটিংস" aria-controls="mobileControls" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3m4 0h9" stroke-width="1.7" stroke-linecap="square"/><circle cx="15" cy="7" r="2" stroke-width="1.7"/><circle cx="9" cy="17" r="2" stroke-width="1.7"/></svg>
         </button>
-    </header>
-
-    <!-- Mobile Sidebar Drawer Overlay -->
-    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"></div>
-
-    <!-- Main Layout Container -->
-    <div class="max-w-7xl mx-auto flex min-h-screen">
-
-        <!-- Left Sidebar: Book Cover Info & Table of Contents -->
-        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-80 bg-[#FAF6EE] dark:bg-[#1A1817] border-r border-stone-300/80 dark:border-stone-800 transform -translate-x-full lg:translate-x-0 lg:static lg:block transition-transform duration-300 ease-in-out flex flex-col h-screen lg:sticky lg:top-0 shadow-2xl lg:shadow-none">
-            
-            <!-- Book Header / Emblem -->
-            <div class="p-6 border-b border-stone-300/70 dark:border-stone-800 relative">
-                <button id="close-sidebar-btn" class="lg:hidden absolute top-4 right-4 p-2 rounded-lg text-stone-500 hover:bg-stone-200 dark:hover:bg-stone-800">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-                <div class="flex items-center gap-3 mb-3">
-                    <!-- Custom Soviet Satire Star SVG Emblem -->
-                    <div class="w-12 h-12 rounded-2xl bg-soviet-red flex items-center justify-center text-[#FAF6EE] shadow-md shrink-0">
-                        <svg viewBox="0 0 24 24" class="w-7 h-7 fill-current">
-                            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <span class="text-xs font-sans font-semibold tracking-wider uppercase text-soviet-red dark:text-red-400 block">ব্যঙ্গ ও কৌতুক সংকলন</span>
-                        <h2 class="font-sans font-bold text-xl leading-tight text-stone-900 dark:text-stone-100">সোভিয়েতস্কি কৌতুকভ</h2>
-                    </div>
-                </div>
-                <div class="flex items-center justify-between text-xs font-sans text-stone-600 dark:text-stone-400 pt-1">
-                    <span>লেখক: <strong class="text-stone-800 dark:text-stone-200">মাসুদ মাহমুদ</strong></span>
-                    <span class="number-font px-2.5 py-1 text-sm rounded-full bg-soviet-red/10 text-soviet-red dark:text-red-400 font-bold">১৯১৭–১৯৯১</span>
-                </div>
-            </div>
-
-            <!-- Search Input inside Sidebar -->
-            <div class="p-4 border-b border-stone-200/80 dark:border-stone-800/80">
-                <div class="relative">
-                    <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400"></i>
-                    <input type="text" id="search-input" placeholder="কৌতুক খুঁজুন (যেমন: রাবিনোভিচ, কেজিবি...)" class="w-full pl-9 pr-8 py-2 text-sm font-sans bg-stone-200/60 dark:bg-stone-800/80 border border-transparent focus:border-soviet-red/50 rounded-xl focus:outline-none text-stone-800 dark:text-stone-200 placeholder-stone-400 transition-all">
-                    <button id="clear-search-btn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 dark:hover:text-stone-200">
-                        <i data-lucide="x-circle" class="w-4 h-4"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Table of Contents Navigation -->
-            <nav class="flex-1 overflow-y-auto p-3 space-y-1 font-sans" id="toc-list">
-                <!-- Populated dynamically via JavaScript -->
-            </nav>
-
-            <!-- Sidebar Footer: Bookmarks & Random Joke -->
-            <div class="p-4 border-t border-stone-300/70 dark:border-stone-800 bg-stone-100/50 dark:bg-stone-900/40 space-y-2 font-sans">
-                <button id="bookmarks-filter-btn" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-stone-700 dark:text-stone-300 hover:bg-stone-200/80 dark:hover:bg-stone-800 transition-colors">
-                    <span class="flex items-center gap-2.5">
-                        <i data-lucide="bookmark" class="w-4 h-4 text-soviet-red dark:text-red-400"></i>
-                        প্রিয় কৌতুকসমূহ
-                    </span>
-                    <span id="bookmark-count" class="number-font text-xs px-2 py-0.5 rounded-full bg-stone-200 dark:bg-stone-700 font-semibold">০</span>
-                </button>
-                <button id="random-joke-btn" class="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-soviet-red hover:bg-red-800 text-white shadow-sm transition-all active:scale-[0.98]">
-                    <i data-lucide="shuffle" class="w-4 h-4"></i>
-                    হঠাৎ একটি কৌতুক পড়ুন
-                </button>
-            </div>
-        </aside>
-
-        <!-- Main Book Reading Canvas -->
-        <main class="flex-1 flex flex-col min-w-0">
-            
-            <!-- Desktop Top Toolbar -->
-            <div class="hidden lg:flex items-center justify-between px-8 py-4 border-b border-stone-300/60 dark:border-stone-800/80 bg-[#FAF6EE]/80 dark:bg-[#1A1817]/80 backdrop-blur-md sticky top-0 z-30">
-                <div class="flex items-center gap-2 text-sm font-sans text-stone-500 dark:text-stone-400">
-                    <span>সূচিপত্র</span>
-                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                    <span id="breadcrumb-title" class="font-semibold text-stone-800 dark:text-stone-200">কয়েকটি গুরুগম্ভীর কথা</span>
-                </div>
-
-                <!-- Typography & Theme Controls -->
-                <div class="flex items-center gap-2 font-sans">
-                    <label for="reader-font-select" class="sr-only">বাংলা ফন্ট নির্বাচন</label>
-                    <select id="reader-font-select" class="max-w-40 px-2.5 py-2 text-xs rounded-xl bg-stone-200/70 dark:bg-stone-800 text-stone-700 dark:text-stone-200 border border-transparent focus:border-soviet-red focus:outline-none" aria-label="বাংলা ফন্ট নির্বাচন">
-                        <option value="serif">নোটো সেরিফ</option>
-                        <option value="hind">হিন্দ সিলিগুড়ি</option>
-                        <option value="noto-sans">নোটো স্যান্স</option>
-                    </select>
-                    <div class="flex items-center bg-stone-200/70 dark:bg-stone-800 rounded-xl p-1">
-                        <button id="font-decrease" class="px-2.5 py-1 text-xs font-bold rounded-lg hover:bg-white dark:hover:bg-stone-700 transition-colors" title="ফন্ট ছোট করুন">অ-</button>
-                        <span id="font-size-label" class="px-2 text-xs text-stone-600 dark:text-stone-300">মাঝারি</span>
-                        <button id="font-increase" class="px-2.5 py-1 text-sm font-bold rounded-lg hover:bg-white dark:hover:bg-stone-700 transition-colors" title="ফন্ট বড় করুন">অ+</button>
-                    </div>
-
-                    <button id="theme-toggle-desktop" class="p-2 rounded-xl bg-stone-200/70 dark:bg-stone-800 hover:bg-stone-300/70 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 transition-colors" title="দিন/রাত মোড পরিবর্তন">
-                        <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
-                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Mobile Settings Popover -->
-            <div id="mobile-settings-panel" class="hidden lg:hidden bg-[#FAF6EE] dark:bg-[#1E1C1A] border-b border-stone-300 dark:border-stone-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3 font-sans shadow-md">
-                <div class="flex items-center gap-2">
-                    <label for="reader-font-select-mobile" class="text-xs text-stone-500 dark:text-stone-400">বাংলা ফন্ট:</label>
-                    <select id="reader-font-select-mobile" class="max-w-36 px-2 py-1.5 text-xs rounded-lg bg-stone-200/80 dark:bg-stone-800 text-stone-700 dark:text-stone-200 border border-transparent focus:border-soviet-red focus:outline-none" aria-label="বাংলা ফন্ট নির্বাচন">
-                        <option value="serif">নোটো সেরিফ</option>
-                        <option value="hind">হিন্দ সিলিগুড়ি</option>
-                        <option value="noto-sans">নোটো স্যান্স</option>
-                    </select>
-                </div>
-                <div class="flex items-center gap-2">
-                    <span class="text-xs text-stone-500 dark:text-stone-400">অক্ষরের আকার:</span>
-                    <div class="flex items-center bg-stone-200/80 dark:bg-stone-800 rounded-lg p-1">
-                        <button id="font-decrease-mobile" class="px-2.5 py-1 text-xs font-bold rounded-md">অ-</button>
-                        <button id="font-increase-mobile" class="px-2.5 py-1 text-sm font-bold rounded-md">অ+</button>
-                    </div>
-                </div>
-                <button id="theme-toggle-mobile" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-200/80 dark:bg-stone-800 text-xs font-medium">
-                    <i data-lucide="moon" class="w-3.5 h-3.5 dark:hidden"></i>
-                    <i data-lucide="sun" class="w-3.5 h-3.5 hidden dark:block text-amber-400"></i>
-                    <span class="dark:hidden">ডার্ক মোড</span>
-                    <span class="hidden dark:inline">লাইট মোড</span>
-                </button>
-            </div>
-
-            <!-- Book Page Sheet Container -->
-            <div class="flex-1 px-4 sm:px-8 lg:px-12 py-6 sm:py-10">
-                <article id="book-page" class="max-w-3xl mx-auto bg-[#FAF6EE] dark:bg-[#1A1817] paper-texture rounded-2xl sm:rounded-3xl shadow-xl shadow-stone-900/5 dark:shadow-black/40 border border-stone-300/70 dark:border-stone-800/90 p-6 sm:p-10 md:p-14 transition-all">
-                    <!-- Dynamic Chapter Header & Content injected here -->
-                    <div id="chapter-container" class="animate-chapter"></div>
-                </article>
-
-                <!-- Bottom Chapter Pagination -->
-                <div id="pagination-controls" class="max-w-3xl mx-auto mt-8 flex items-center justify-between gap-4 font-sans">
-                    <button id="prev-chapter-btn" class="flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#FAF6EE] dark:bg-[#1A1817] border border-stone-300/80 dark:border-stone-800 hover:border-soviet-red/50 text-sm font-semibold shadow-sm disabled:opacity-40 disabled:pointer-events-none transition-all">
-                        <i data-lucide="arrow-left" class="w-4 h-4 text-soviet-red dark:text-red-400"></i>
-                        <div class="text-left">
-                            <span class="block text-[11px] font-normal text-stone-500">পূর্ববর্তী অধ্যায়</span>
-                            <span id="prev-chapter-name" class="block truncate max-w-[120px] sm:max-w-[180px]">...</span>
-                        </div>
-                    </button>
-
-                    <span id="chapter-indicator" class="number-font inline-block shrink-0 text-[11px] sm:text-xs font-medium text-stone-500 dark:text-stone-400">১ / ৯</span>
-
-                    <button id="next-chapter-btn" class="flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#FAF6EE] dark:bg-[#1A1817] border border-stone-300/80 dark:border-stone-800 hover:border-soviet-red/50 text-sm font-semibold shadow-sm disabled:opacity-40 disabled:pointer-events-none transition-all">
-                        <div class="text-right">
-                            <span class="block text-[11px] font-normal text-stone-500">পরবর্তী অধ্যায়</span>
-                            <span id="next-chapter-name" class="block truncate max-w-[120px] sm:max-w-[180px]">...</span>
-                        </div>
-                        <i data-lucide="arrow-right" class="w-4 h-4 text-soviet-red dark:text-red-400"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Footer -->
-            <footer class="max-w-3xl mx-auto w-full px-6 py-6 text-center text-xs font-sans text-stone-500 dark:text-stone-500 border-t border-stone-300/40 dark:border-stone-800/50">
-                <p>সোভিয়েতস্কি কৌতুকভ (১৯১৭–১৯৯১) • সংকলন ও অনুবাদ: মাসুদ মাহমুদ</p>
-            </footer>
-        </main>
+      </div>
     </div>
-
-    <!-- Random Joke Modal -->
-    <div id="random-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-        <div class="bg-[#FAF6EE] dark:bg-[#1E1C1A] border border-stone-300 dark:border-stone-700 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-chapter">
-            <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-200 dark:border-stone-800">
-                <span id="modal-chapter-tag" class="text-xs font-sans font-semibold px-3 py-1 rounded-full bg-soviet-red/10 text-soviet-red dark:text-red-400">অধ্যায়</span>
-                <button id="close-modal-btn" class="p-1.5 rounded-xl text-stone-500 hover:bg-stone-200 dark:hover:bg-stone-800">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <div id="modal-joke-body" class="text-lg leading-relaxed whitespace-pre-line text-stone-800 dark:text-stone-200 my-4 max-h-[60vh] overflow-y-auto pr-1"></div>
-            <div class="flex items-center justify-between pt-4 border-t border-stone-200 dark:border-stone-800 font-sans">
-                <button id="modal-copy-btn" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-200/80 dark:bg-stone-800 hover:bg-stone-300 dark:hover:bg-stone-700 transition-colors">
-                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                    কপি করুন
-                </button>
-                <button id="modal-next-random" class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-soviet-red hover:bg-red-800 text-white transition-colors">
-                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                    আরেকটি পড়ুন
-                </button>
-            </div>
+    <div class="mobile-controls" id="mobileControls" hidden>
+      <div class="mobile-control-group">
+        <span class="mobile-control-label">অক্ষর</span>
+        <div class="font-size-control">
+          <button class="font-step-button" type="button" data-font-step="-1" aria-label="অক্ষর ছোট করুন">A−</button>
+          <span class="font-size-label" data-font-label>মাঝারি</span>
+          <button class="font-step-button" type="button" data-font-step="1" aria-label="অক্ষর বড় করুন">A+</button>
         </div>
+      </div>
+      <div class="mobile-control-group">
+        <button class="control-button" type="button" data-font-toggle aria-pressed="true" title="ফন্টের ধরন বদলান"><span>অ/A</span></button>
+        <button class="control-button mobile-theme-label" type="button" data-theme-toggle aria-pressed="false" aria-label="ডার্ক থিম চালু করুন">ডার্ক মোড</button>
+      </div>
     </div>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="readingProgress"></div></div>
+  </header>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 font-sans text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
-        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
-        <span id="toast-message">কপি করা হয়েছে!</span>
-    </div>
+  <main class="layout">
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar" aria-label="বইয়ের সূচিপত্র">
+      <div class="sidebar-heading">
+        <div><div class="eyebrow">সূচি / পাঠ-নির্দেশিকা</div><h2>বিভাগসমূহ</h2></div>
+        <span class="section-count" id="sectionCount"></span>
+      </div>
+      <div class="side-actions">
+        <button class="side-action" id="bookmarksFilterButton" type="button" aria-pressed="false">
+          <span>প্রিয় কৌতুকসমূহ</span><span class="side-action-count" id="bookmarkCount">০</span>
+        </button>
+        <button class="side-action random-action" id="randomJokeButton" type="button">
+          <span>হঠাৎ একটি কৌতুক পড়ুন</span><span aria-hidden="true">↗</span>
+        </button>
+      </div>
+      <nav class="toc" id="tocList" aria-label="অধ্যায় তালিকা"></nav>
+      <div class="sidebar-footer"><strong>মাসুদ মাহমুদ</strong><br>সোভিয়েত ইউনিয়ন · ১৯১৭–১৯৯১</div>
+    </aside>
 
-    <script>
-        // Complete, faithfully extracted & organized data from both PDF files in chronological & book order
-        const BOOK_DATA = [
+    <section class="main-column" aria-label="বইয়ের পাঠ">
+      <div class="book-page" id="book-page">
+        <div id="chapterContainer"></div>
+        <nav class="pagination-controls" id="paginationControls" aria-label="অধ্যায় নেভিগেশন">
+          <button class="pagination-button previous" id="prevButton" type="button">
+            <span class="pagination-arrow" aria-hidden="true">←</span>
+            <span><small>পূর্ববর্তী অধ্যায়</small><strong id="prevName">শুরু</strong></span>
+          </button>
+          <span class="chapter-indicator" id="chapterIndicator"></span>
+          <button class="pagination-button next" id="nextButton" type="button">
+            <span><small>পরবর্তী অধ্যায়</small><strong id="nextName"></strong></span>
+            <span class="pagination-arrow" aria-hidden="true">→</span>
+          </button>
+        </nav>
+      </div>
+      <footer class="page-footer">সোভিয়েতস্কি কৌতুকভ · মাসুদ মাহমুদ · বাংলা ডিজিটাল পাঠ</footer>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="randomModal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalJokeBody">
+      <header class="modal-header">
+        <div><p class="eyebrow" id="modalChapterTag"></p><h2 class="modal-title" id="modalTitle">হঠাৎ একটি কৌতুক</h2></div>
+        <button class="modal-close" id="modalCloseButton" type="button" aria-label="বন্ধ করুন">×</button>
+      </header>
+      <div class="modal-body joke-copy reading-copy" id="modalJokeBody"></div>
+      <footer class="modal-footer">
+        <button class="modal-action" id="modalCopyButton" type="button">কপি করুন</button>
+        <button class="modal-action" id="modalGoButton" type="button">এই পর্বে যান ↗</button>
+        <button class="modal-action primary" id="modalNextButton" type="button">আরেকটি কৌতুক</button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <script>
+const BOOK_DATA = [
             {
                 id: "preface",
                 title: "কয়েকটি গুরুগম্ভীর কথা",
@@ -732,542 +1106,788 @@
             }
         ];
 
-        // Storage can be blocked in sandboxed previews or private browsing.
-        function safeStorageGet(key, fallback = null) {
-            try { return window.localStorage.getItem(key) ?? fallback; }
-            catch (_) { return fallback; }
-        }
-        function safeStorageSet(key, value) {
-            try { window.localStorage.setItem(key, value); return true; }
-            catch (_) { return false; }
-        }
-        function loadBookmarks() {
-            try {
-                const saved = JSON.parse(safeStorageGet('soviet_jokes_bookmarks', '[]'));
-                return Array.isArray(saved) ? saved.filter(item => typeof item === 'string') : [];
-            } catch (_) { return []; }
-        }
-        function escapeHTML(value) {
-            return String(value).replace(/[&<>"']/g, char => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            })[char]);
-        }
+    const $ = (id) => document.getElementById(id);
+    const ui = {
+      topbar: $('topbar'),
+      menuToggle: $('menuToggle'),
+      sidebar: $('sidebar'),
+      sidebarOverlay: $('sidebarOverlay'),
+      tocList: $('tocList'),
+      sectionCount: $('sectionCount'),
+      bookmarkCount: $('bookmarkCount'),
+      bookmarksFilterButton: $('bookmarksFilterButton'),
+      randomJokeButton: $('randomJokeButton'),
+      searchInput: $('searchInput'),
+      clearSearch: $('clearSearch'),
+      mobileSettingsButton: $('mobileSettingsButton'),
+      mobileControls: $('mobileControls'),
+      chapterContainer: $('chapterContainer'),
+      bookPage: $('book-page'),
+      paginationControls: $('paginationControls'),
+      prevButton: $('prevButton'),
+      nextButton: $('nextButton'),
+      prevName: $('prevName'),
+      nextName: $('nextName'),
+      chapterIndicator: $('chapterIndicator'),
+      readingProgress: $('readingProgress'),
+      randomModal: $('randomModal'),
+      modalChapterTag: $('modalChapterTag'),
+      modalJokeBody: $('modalJokeBody'),
+      modalCloseButton: $('modalCloseButton'),
+      modalCopyButton: $('modalCopyButton'),
+      modalGoButton: $('modalGoButton'),
+      modalNextButton: $('modalNextButton'),
+      toast: $('toast')
+    };
 
-        // Application State
-        let state = {
-            currentChapterIndex: 0,
-            fontSizeIndex: 1, // 0: small, 1: medium, 2: large, 3: xlarge
-            readerFont: safeStorageGet('soviet_jokes_reader_font', 'serif'),
-            bookmarks: loadBookmarks(),
-            searchQuery: '',
-            viewingBookmarks: false
-        };
+    function safeStorageGet(key, fallback = null) {
+      try { return window.localStorage.getItem(key) ?? fallback; } catch (_) { return fallback; }
+    }
+    function safeStorageSet(key, value) {
+      try { window.localStorage.setItem(key, String(value)); return true; } catch (_) { return false; }
+    }
+    function safeStorageRemove(key) {
+      try { window.localStorage.removeItem(key); } catch (_) { /* Storage may be blocked in a preview. */ }
+    }
+    function toBanglaNumber(value) {
+      const digits = '০১২৩৪৫৬৭৮৯';
+      return String(value).replace(/[0-9]/g, (digit) => digits[Number(digit)]);
+    }
+    function chapterIndexById(id) { return BOOK_DATA.findIndex((chapter) => chapter.id === id); }
+    function validBookmarkKey(key) {
+      if (typeof key !== 'string') return false;
+      const separator = key.lastIndexOf(':');
+      if (separator < 1) return false;
+      const chapter = BOOK_DATA.find((item) => item.id === key.slice(0, separator));
+      const index = Number.parseInt(key.slice(separator + 1), 10);
+      return Boolean(chapter && Number.isInteger(index) && index >= 0 && index < chapter.jokes.length);
+    }
+    function loadBookmarks() {
+      try {
+        const saved = JSON.parse(safeStorageGet('soviet_jokes_bookmarks', '[]'));
+        return Array.isArray(saved) ? [...new Set(saved.filter(validBookmarkKey))] : [];
+      } catch (_) { return []; }
+    }
+    function getSavedChapterIndex() {
+      const saved = Number.parseInt(safeStorageGet('soviet_jokes_last_chapter', '0'), 10);
+      return Number.isInteger(saved) && saved >= 0 && saved < BOOK_DATA.length ? saved : 0;
+    }
 
-        const fontSizes = [
-            { label: 'ছোট', class: 'text-base leading-relaxed' },
-            { label: 'মাঝারি', class: 'text-lg leading-[1.85]' },
-            { label: 'বড়', class: 'text-xl leading-[1.9]' },
-            { label: 'অতি বড়', class: 'text-2xl leading-[1.95]' }
-        ];
+    const fontSizes = [
+      { label: 'ছোট', size: 16 },
+      { label: 'মাঝারি', size: 18 },
+      { label: 'বড়', size: 21 },
+      { label: 'অতি বড়', size: 24 }
+    ];
+    const savedFontIndex = Number.parseInt(safeStorageGet('soviet_jokes_font_size', '1'), 10);
+    const savedReaderFont = safeStorageGet('soviet_jokes_reader_font', 'serif');
+    const savedTheme = safeStorageGet('soviet_jokes_theme', 'light');
+    const state = {
+      currentChapterIndex: getSavedChapterIndex(),
+      fontSizeIndex: Number.isInteger(savedFontIndex) && savedFontIndex >= 0 && savedFontIndex < fontSizes.length ? savedFontIndex : 1,
+      readerFont: savedReaderFont === 'sans' ? 'sans' : 'serif',
+      bookmarks: loadBookmarks(),
+      searchQuery: '',
+      viewingBookmarks: false,
+      randomSelection: null,
+      previousFocus: null,
+      lastRandomKey: ''
+    };
+    let toastTimer = 0;
 
-        const readerFontFamilies = {
-            serif: '"Noto Serif Bengali"',
-            hind: '"Hind Siliguri"',
-            'noto-sans': '"Noto Sans Bengali"'
-        };
+    function updateHeaderHeight() {
+      const height = Math.ceil(ui.topbar.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--header-height', `${height}px`);
+    }
+    function updateProgress() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const value = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      ui.readingProgress.style.width = `${value * 100}%`;
+    }
+    function showToast(message) {
+      ui.toast.textContent = message;
+      ui.toast.classList.add('is-visible');
+      ui.toast.setAttribute('aria-hidden', 'false');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        ui.toast.classList.remove('is-visible');
+        ui.toast.setAttribute('aria-hidden', 'true');
+      }, 2300);
+    }
 
-        function applyReaderFont() {
-            if (!readerFontFamilies[state.readerFont]) state.readerFont = 'serif';
-            const page = document.getElementById('book-page');
-            page.style.setProperty('--reader-font', readerFontFamilies[state.readerFont]);
-            page.querySelectorAll('.reading-copy').forEach(el => el.classList.add('reading-copy'));
-            const desktop = document.getElementById('reader-font-select');
-            const mobile = document.getElementById('reader-font-select-mobile');
-            if (desktop) desktop.value = state.readerFont;
-            if (mobile) mobile.value = state.readerFont;
-        }
+    const ICONS = {
+      copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="1" stroke-width="1.7"/><path d="M16 8V5.8A1.8 1.8 0 0 0 14.2 4H5.8A1.8 1.8 0 0 0 4 5.8v8.4A1.8 1.8 0 0 0 5.8 16H8" stroke-width="1.7"/></svg>',
+      bookmark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.7L6 21V4.8Z" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+      search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke-width="1.7"/><path d="m16 16 4.2 4.2" stroke-width="1.7"/></svg>'
+    };
+    function iconNode(name) {
+      const holder = document.createElement('span');
+      holder.innerHTML = ICONS[name] || '';
+      return holder.firstElementChild;
+    }
+    function makeButton(className, label, iconName) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = className;
+      button.setAttribute('aria-label', label);
+      button.title = label;
+      if (iconName) button.append(iconNode(iconName));
+      return button;
+    }
 
-        function setReaderFont(value) {
-            state.readerFont = readerFontFamilies[value] ? value : 'serif';
-            safeStorageSet('soviet_jokes_reader_font', state.readerFont);
-            applyReaderFont();
-        }
+    function applyReaderFont() {
+      const isSerif = state.readerFont === 'serif';
+      document.documentElement.style.setProperty('--reader-font', isSerif ? 'var(--font-serif)' : 'var(--font-sans)');
+      document.querySelectorAll('[data-font-toggle]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(isSerif));
+        button.title = isSerif ? 'সেরিফ ফন্ট সক্রিয় — বদলাতে চাপুন' : 'স্যান্স ফন্ট সক্রিয় — বদলাতে চাপুন';
+        button.setAttribute('aria-label', 'ফন্টের ধরন বদলান');
+      });
+      safeStorageSet('soviet_jokes_reader_font', state.readerFont);
+    }
+    function setFontSize(index) {
+      state.fontSizeIndex = Math.max(0, Math.min(fontSizes.length - 1, index));
+      const option = fontSizes[state.fontSizeIndex];
+      document.documentElement.style.setProperty('--reader-size', `${option.size}px`);
+      document.querySelectorAll('[data-font-label]').forEach((label) => { label.textContent = option.label; });
+      document.querySelectorAll('[data-font-step="-1"]').forEach((button) => { button.disabled = state.fontSizeIndex === 0; });
+      document.querySelectorAll('[data-font-step="1"]').forEach((button) => { button.disabled = state.fontSizeIndex === fontSizes.length - 1; });
+      safeStorageSet('soviet_jokes_font_size', state.fontSizeIndex);
+      requestAnimationFrame(updateProgress);
+    }
+    function applyTheme(theme, persist = true) {
+      const selected = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = selected;
+      document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+        const nextLabel = selected === 'dark' ? 'লাইট থিম চালু করুন' : 'ডার্ক থিম চালু করুন';
+        button.setAttribute('aria-pressed', String(selected === 'dark'));
+        button.setAttribute('aria-label', nextLabel);
+        button.title = nextLabel;
+        const label = button.querySelector('.theme-label');
+        if (label) label.textContent = selected === 'dark' ? 'লাইট মোড' : 'ডার্ক মোড';
+      });
+      if (persist) safeStorageSet('soviet_jokes_theme', selected);
+    }
 
-        // Convert English numbers to Bangla numerals
-        function toBanglaNumber(num) {
-            const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-            return num.toString().replace(/\d/g, d => banglaDigits[d]);
-        }
+    function updateBookmarkCount() {
+      ui.bookmarkCount.textContent = toBanglaNumber(state.bookmarks.length);
+      ui.bookmarksFilterButton.setAttribute('aria-pressed', String(state.viewingBookmarks));
+      ui.bookmarksFilterButton.classList.toggle('is-active', state.viewingBookmarks);
+    }
 
-        // Initialize Theme
-        function initTheme() {
-            const savedTheme = safeStorageGet('soviet_jokes_theme');
-            if (savedTheme === 'dark') {
-                document.documentElement.classList.add('dark');
-            }
-        }
+    function renderTOC() {
+      ui.tocList.replaceChildren();
+      ui.sectionCount.textContent = `${toBanglaNumber(BOOK_DATA.length)}টি বিভাগ`;
+      BOOK_DATA.forEach((chapter, index) => {
+        const active = !state.searchQuery.trim() && !state.viewingBookmarks && index === state.currentChapterIndex;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = `toc-item${active ? ' is-active' : ''}`;
+        button.setAttribute('aria-current', active ? 'page' : 'false');
+        button.setAttribute('aria-label', `${chapter.title}, ${chapter.jokes.length ? `${toBanglaNumber(chapter.jokes.length)}টি কৌতুক` : 'ভূমিকা'}`);
 
-        function toggleTheme() {
-            document.documentElement.classList.toggle('dark');
-            const isDark = document.documentElement.classList.contains('dark');
-            safeStorageSet('soviet_jokes_theme', isDark ? 'dark' : 'light');
-        }
-
-        // Toast Helper
-        let toastTimeout;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = msg;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 2500);
-        }
-
-        // Copy Text Helper (using execCommand fallback for iframe compatibility)
-        function copyToClipboard(text) {
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                document.execCommand('copy');
-                showToast('কৌতুকটি ক্লিপবোর্ডে কপি হয়েছে!');
-            } catch (err) {
-                showToast('কপি করা সম্ভব হয়নি।');
-            }
-            document.body.removeChild(textarea);
-        }
-
-        // Bookmark Management
-        function toggleBookmark(chapterId, jokeIdx) {
-            const key = `${chapterId}:${jokeIdx}`;
-            const existsIdx = state.bookmarks.indexOf(key);
-            if (existsIdx > -1) {
-                state.bookmarks.splice(existsIdx, 1);
-                showToast('প্রিয় তালিকা থেকে সরানো হয়েছে');
-            } else {
-                state.bookmarks.push(key);
-                showToast('প্রিয় তালিকায় সংরক্ষিত হয়েছে');
-            }
-            safeStorageSet('soviet_jokes_bookmarks', JSON.stringify(state.bookmarks));
-            updateBookmarkCount();
-            renderCurrentView(false);
-        }
-
-        function updateBookmarkCount() {
-            document.getElementById('bookmark-count').textContent = toBanglaNumber(state.bookmarks.length);
-        }
-
-        // Render Table of Contents
-        function renderTOC() {
-            const tocList = document.getElementById('toc-list');
-            tocList.innerHTML = '';
-
-            BOOK_DATA.forEach((chapter, idx) => {
-                const isActive = !state.viewingBookmarks && !state.searchQuery && state.currentChapterIndex === idx;
-                const countText = chapter.jokes.length > 0 ? `${toBanglaNumber(chapter.jokes.length)}টি কৌতুক` : 'ভূমিকা';
-                
-                const btn = document.createElement('button');
-                btn.className = `w-full text-left px-3.5 py-3 rounded-xl transition-all flex items-start gap-3 group ${
-                    isActive 
-                    ? 'bg-soviet-red text-white shadow-md shadow-soviet-red/20' 
-                    : 'hover:bg-stone-200/70 dark:hover:bg-stone-800/80 text-stone-700 dark:text-stone-300'
-                }`;
-                btn.innerHTML = `
-                    <div class="mt-0.5 p-1.5 rounded-lg ${isActive ? 'bg-white/20 text-white' : 'bg-stone-200/80 dark:bg-stone-800 text-soviet-red dark:text-red-400 group-hover:bg-white dark:group-hover:bg-stone-700'} transition-colors">
-                        <i data-lucide="${chapter.icon}" class="w-4 h-4"></i>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="font-semibold text-sm leading-snug truncate">${chapter.title}</div>
-                        <div class="text-[11px] mt-0.5 flex items-center justify-between ${isActive ? 'text-red-100' : 'text-stone-500 dark:text-stone-400'}">
-                            <span class="number-font">${escapeHTML(chapter.period.split('•')[0])}</span>
-                            <span>${countText}</span>
-                        </div>
-                    </div>
-                `;
-                btn.addEventListener('click', () => {
-                    state.currentChapterIndex = idx;
-                    state.viewingBookmarks = false;
-                    state.searchQuery = '';
-                    document.getElementById('search-input').value = '';
-                    document.getElementById('clear-search-btn').classList.add('hidden');
-                    closeMobileSidebar();
-                    renderCurrentView(true);
-                });
-                tocList.appendChild(btn);
-            });
-            lucide.createIcons();
-        }
-
-        // Format Joke Text with subtle dialogue styling
-        function formatJokeHTML(text) {
-            return text.split('\n').map(line => {
-                const trimmed = line.trim();
-                if (trimmed.startsWith('—')) {
-                    return `<p class="mb-2 pl-3 border-l-2 border-soviet-red/30 dark:border-red-500/30">${escapeHTML(trimmed)}</p>`;
-                }
-                return `<p class="mb-2.5">${escapeHTML(trimmed)}</p>`;
-            }).join('');
-        }
-
-        // Create a single Joke Card element
-        function createJokeCard(chapter, joke, jokeIdx, displayNum) {
-            const key = `${chapter.id}:${jokeIdx}`;
-            const isBookmarked = state.bookmarks.includes(key);
-            const fontClass = fontSizes[state.fontSizeIndex].class;
-
-            const card = document.createElement('div');
-            card.className = "group relative py-7 border-b border-stone-300/60 dark:border-stone-800/80 last:border-b-0 transition-colors";
-            
-            card.innerHTML = `
-                <div class="flex items-center justify-between mb-3 font-sans">
-                    <div class="flex items-center gap-2">
-                        <span class="number-font inline-flex items-center justify-center w-7 h-7 rounded-full bg-soviet-red/10 dark:bg-red-950/60 text-soviet-red dark:text-red-400 text-xs font-bold">
-                            ${toBanglaNumber(displayNum)}
-                        </span>
-                        ${(state.searchQuery || state.viewingBookmarks) ? `<span class="text-xs font-medium text-stone-500 dark:text-stone-400 bg-stone-200/60 dark:bg-stone-800 px-2.5 py-0.5 rounded-full">${chapter.title}</span>` : ''}
-                    </div>
-                    <div class="flex items-center gap-1 opacity-80 sm:opacity-40 group-hover:opacity-100 transition-opacity">
-                        <button class="copy-btn p-2 rounded-lg hover:bg-stone-200/80 dark:hover:bg-stone-800 text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200 transition-colors" title="কৌতুক কপি করুন">
-                            <i data-lucide="copy" class="w-4 h-4"></i>
-                        </button>
-                        <button class="bookmark-btn p-2 rounded-lg hover:bg-stone-200/80 dark:hover:bg-stone-800 transition-colors ${isBookmarked ? 'text-soviet-red dark:text-red-400' : 'text-stone-500 dark:text-stone-400'}" title="${isBookmarked ? 'বুকমার্ক সরান' : 'প্রিয় তালিকায় রাখুন'}">
-                            <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-current' : ''}"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="joke-content reading-copy ${fontClass} text-stone-800 dark:text-stone-200">
-                    ${formatJokeHTML(joke.text)}
-                </div>
-                ${joke.note ? `
-                    <div class="mt-4 p-3.5 rounded-xl bg-amber-900/5 dark:bg-amber-500/5 border border-amber-900/15 dark:border-amber-500/15 text-sm font-sans text-stone-600 dark:text-stone-400 flex items-start gap-2.5">
-                        <i data-lucide="info" class="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5"></i>
-                        <span><strong>টীকা:</strong> ${joke.note}</span>
-                    </div>
-                ` : ''}
-            `;
-
-            card.querySelector('.copy-btn').addEventListener('click', () => {
-                const fullText = joke.note ? `${joke.text}\n\n(টীকা: ${joke.note})` : joke.text;
-                copyToClipboard(fullText);
-            });
-
-            card.querySelector('.bookmark-btn').addEventListener('click', () => {
-                toggleBookmark(chapter.id, jokeIdx);
-            });
-
-            return card;
-        }
-
-        // Main View Renderer
-        function renderCurrentView(scrollToTop = true) {
-            const container = document.getElementById('chapter-container');
-            const pagination = document.getElementById('pagination-controls');
-            const fontClass = fontSizes[state.fontSizeIndex].class;
-
-            // Re-trigger animation
-            container.classList.remove('animate-chapter');
-            void container.offsetWidth;
-            container.classList.add('animate-chapter');
-
-            renderTOC();
-
-            // 1. Search Results View
-            if (state.searchQuery.trim() !== '') {
-                const q = state.searchQuery.trim().toLowerCase();
-                let matches = [];
-                BOOK_DATA.forEach(chap => {
-                    chap.jokes.forEach((joke, jIdx) => {
-                        if (joke.text.toLowerCase().includes(q) || (joke.note && joke.note.toLowerCase().includes(q))) {
-                            matches.push({ chapter: chap, joke, jokeIdx: jIdx });
-                        }
-                    });
-                });
-
-                document.getElementById('breadcrumb-title').textContent = `অনুসন্ধান: "${state.searchQuery}"`;
-                document.getElementById('mobile-chapter-title').textContent = `ফলাফল: ${toBanglaNumber(matches.length)}টি`;
-                pagination.classList.add('hidden');
-
-                container.innerHTML = `
-                    <div class="pb-6 mb-4 border-b-2 border-soviet-red/20">
-                        <span class="text-xs font-sans font-bold uppercase tracking-wider text-soviet-red dark:text-red-400">অনুসন্ধান ফলাফল</span>
-                        <h1 class="text-2xl sm:text-3xl font-sans font-bold text-stone-900 dark:text-stone-100 mt-1">“${escapeHTML(state.searchQuery)}” — মোট <span class="number-font">${toBanglaNumber(matches.length)}</span>টি কৌতুক পাওয়া গেছে</h1>
-                    </div>
-                `;
-
-                if (matches.length === 0) {
-                    container.innerHTML += `
-                        <div class="py-16 text-center font-sans">
-                            <i data-lucide="search-x" class="w-12 h-12 mx-auto text-stone-400 mb-3"></i>
-                            <p class="text-stone-600 dark:text-stone-400 text-base">দুঃখিত, এই শব্দ দিয়ে কোনো কৌতুক পাওয়া যায়নি।</p>
-                        </div>
-                    `;
-                } else {
-                    const list = document.createElement('div');
-                    matches.forEach((m, i) => {
-                        list.appendChild(createJokeCard(m.chapter, m.joke, m.jokeIdx, i + 1));
-                    });
-                    container.appendChild(list);
-                }
-                lucide.createIcons();
-                if (scrollToTop) window.scrollTo({ top: 0, behavior: 'smooth' });
-                return;
-            }
-
-            // 2. Bookmarks View
-            if (state.viewingBookmarks) {
-                document.getElementById('breadcrumb-title').textContent = 'প্রিয় কৌতুকসমূহ';
-                document.getElementById('mobile-chapter-title').textContent = 'প্রিয় কৌতুকসমূহ';
-                pagination.classList.add('hidden');
-
-                container.innerHTML = `
-                    <div class="pb-6 mb-4 border-b-2 border-soviet-red/20">
-                        <span class="text-xs font-sans font-bold uppercase tracking-wider text-soviet-red dark:text-red-400">ব্যক্তিগত সংগ্রহ</span>
-                        <h1 class="text-2xl sm:text-3xl font-sans font-bold text-stone-900 dark:text-stone-100 mt-1">প্রিয় কৌতুকসমূহ (<span class="number-font">${toBanglaNumber(state.bookmarks.length)}</span>)</h1>
-                    </div>
-                `;
-
-                if (state.bookmarks.length === 0) {
-                    container.innerHTML += `
-                        <div class="py-16 text-center font-sans">
-                            <i data-lucide="bookmark" class="w-12 h-12 mx-auto text-stone-400 mb-3"></i>
-                            <p class="text-stone-600 dark:text-stone-400 text-base">আপনি এখনো কোনো কৌতুক প্রিয় তালিকায় যুক্ত করেননি।</p>
-                            <p class="text-xs text-stone-500 mt-1">পড়ার সময় যেকোনো কৌতুকের ডানপাশের বুকমার্ক আইকনে ক্লিক করে সংরক্ষণ করুন।</p>
-                        </div>
-                    `;
-                } else {
-                    const list = document.createElement('div');
-                    let count = 0;
-                    state.bookmarks.forEach(key => {
-                        const [cId, jIdxStr] = key.split(':');
-                        const jIdx = parseInt(jIdxStr, 10);
-                        const chap = BOOK_DATA.find(c => c.id === cId);
-                        if (chap && chap.jokes[jIdx]) {
-                            count++;
-                            list.appendChild(createJokeCard(chap, chap.jokes[jIdx], jIdx, count));
-                        }
-                    });
-                    container.appendChild(list);
-                }
-                lucide.createIcons();
-                if (scrollToTop) window.scrollTo({ top: 0, behavior: 'smooth' });
-                return;
-            }
-
-            // 3. Normal Chapter Reading View
-            const chapter = BOOK_DATA[state.currentChapterIndex];
-            document.getElementById('breadcrumb-title').textContent = chapter.title;
-            document.getElementById('mobile-chapter-title').textContent = chapter.title;
-            pagination.classList.remove('hidden');
-
-            // Chapter Header
-            let headerHTML = `
-                <header class="pb-8 mb-8 border-b-2 border-soviet-red/20 text-center sm:text-left">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-soviet-red/10 text-soviet-red dark:text-red-400 text-xs font-sans font-semibold mb-3">
-                        <i data-lucide="${chapter.icon}" class="w-3.5 h-3.5"></i>
-                        <span class="number-font">${escapeHTML(chapter.period)}</span>
-                    </div>
-                    <h1 class="reading-copy text-3xl sm:text-4xl font-sans font-bold text-stone-900 dark:text-stone-100 leading-tight">${chapter.title}</h1>
-                    <p class="reading-copy text-base sm:text-lg font-sans text-stone-500 dark:text-stone-400 mt-2">${chapter.subtitle}</p>
-                </header>
-            `;
-
-            // Chapter Introduction / Historical Context
-            let introHTML = '';
-            if (chapter.intro && chapter.intro.length > 0) {
-                const isPreface = chapter.id === 'preface';
-                introHTML = `
-                    <div class="${isPreface ? '' : 'reading-copy mb-10 p-6 sm:p-7 rounded-2xl bg-stone-200/50 dark:bg-stone-800/50 border-l-4 border-soviet-red'} space-y-4 ${fontClass} text-stone-800 dark:text-stone-200">
-                        ${chapter.intro.map(p => `<p class="whitespace-pre-line">${p}</p>`).join('')}
-                    </div>
-                `;
-            }
-
-            container.innerHTML = headerHTML + introHTML;
-
-            // Jokes List
-            if (chapter.jokes.length > 0) {
-                const jokesWrapper = document.createElement('div');
-                chapter.jokes.forEach((joke, idx) => {
-                    jokesWrapper.appendChild(createJokeCard(chapter, joke, idx, idx + 1));
-                });
-                container.appendChild(jokesWrapper);
-            }
-
-            // Update Pagination Buttons
-            const prevBtn = document.getElementById('prev-chapter-btn');
-            const nextBtn = document.getElementById('next-chapter-btn');
-            const prevName = document.getElementById('prev-chapter-name');
-            const nextName = document.getElementById('next-chapter-name');
-            const indicator = document.getElementById('chapter-indicator');
-
-            indicator.textContent = `অধ্যায় ${toBanglaNumber(state.currentChapterIndex + 1)} / ${toBanglaNumber(BOOK_DATA.length)}`;
-
-            if (state.currentChapterIndex > 0) {
-                prevBtn.disabled = false;
-                prevName.textContent = BOOK_DATA[state.currentChapterIndex - 1].title;
-            } else {
-                prevBtn.disabled = true;
-                prevName.textContent = 'শুরু';
-            }
-
-            if (state.currentChapterIndex < BOOK_DATA.length - 1) {
-                nextBtn.disabled = false;
-                nextName.textContent = BOOK_DATA[state.currentChapterIndex + 1].title;
-            } else {
-                nextBtn.disabled = true;
-                nextName.textContent = 'সমাপ্ত';
-            }
-
-            lucide.createIcons();
-            if (scrollToTop) window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // Random Joke Modal Logic
-        function openRandomJoke() {
-            const chaptersWithJokes = BOOK_DATA.filter(c => c.jokes.length > 0);
-            const randomChap = chaptersWithJokes[Math.floor(Math.random() * chaptersWithJokes.length)];
-            const randomJoke = randomChap.jokes[Math.floor(Math.random() * randomChap.jokes.length)];
-
-            document.getElementById('modal-chapter-tag').textContent = randomChap.title;
-            let bodyText = randomJoke.text;
-            if (randomJoke.note) {
-                bodyText += `\n\n[টীকা: ${randomJoke.note}]`;
-            }
-            document.getElementById('modal-joke-body').textContent = bodyText;
-
-            const modal = document.getElementById('random-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeRandomModal() {
-            const modal = document.getElementById('random-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // Mobile Drawer Controls
-        function openMobileSidebar() {
-            document.getElementById('sidebar').classList.remove('-translate-x-full');
-            document.getElementById('sidebar-overlay').classList.remove('hidden');
-        }
-
-        function closeMobileSidebar() {
-            document.getElementById('sidebar').classList.add('-translate-x-full');
-            document.getElementById('sidebar-overlay').classList.add('hidden');
-        }
-
-        // Font Size Controls
-        function changeFontSize(delta) {
-            const next = state.fontSizeIndex + delta;
-            if (next >= 0 && next < fontSizes.length) {
-                state.fontSizeIndex = next;
-                document.getElementById('font-size-label').textContent = fontSizes[next].label;
-                renderCurrentView(false);
-            }
-        }
-
-        // Event Listeners Setup
-        document.addEventListener('DOMContentLoaded', () => {
-            initTheme();
-            applyReaderFont();
-            updateBookmarkCount();
-            renderCurrentView(false);
-
-            // Navigation
-            document.getElementById('prev-chapter-btn').addEventListener('click', () => {
-                if (state.currentChapterIndex > 0) {
-                    state.currentChapterIndex--;
-                    renderCurrentView(true);
-                }
-            });
-
-            document.getElementById('next-chapter-btn').addEventListener('click', () => {
-                if (state.currentChapterIndex < BOOK_DATA.length - 1) {
-                    state.currentChapterIndex++;
-                    renderCurrentView(true);
-                }
-            });
-
-            // Search
-            const searchInput = document.getElementById('search-input');
-            const clearSearchBtn = document.getElementById('clear-search-btn');
-            searchInput.addEventListener('input', (e) => {
-                state.searchQuery = e.target.value;
-                state.viewingBookmarks = false;
-                if (state.searchQuery) {
-                    clearSearchBtn.classList.remove('hidden');
-                } else {
-                    clearSearchBtn.classList.add('hidden');
-                }
-                renderCurrentView(false);
-            });
-
-            clearSearchBtn.addEventListener('click', () => {
-                state.searchQuery = '';
-                searchInput.value = '';
-                clearSearchBtn.classList.add('hidden');
-                renderCurrentView(false);
-            });
-
-            // Bookmarks Filter
-            document.getElementById('bookmarks-filter-btn').addEventListener('click', () => {
-                state.viewingBookmarks = !state.viewingBookmarks;
-                state.searchQuery = '';
-                searchInput.value = '';
-                clearSearchBtn.classList.add('hidden');
-                closeMobileSidebar();
-                renderCurrentView(true);
-            });
-
-            // Random Joke Modal
-            document.getElementById('random-joke-btn').addEventListener('click', () => {
-                closeMobileSidebar();
-                openRandomJoke();
-            });
-            document.getElementById('modal-next-random').addEventListener('click', openRandomJoke);
-            document.getElementById('close-modal-btn').addEventListener('click', closeRandomModal);
-            document.getElementById('random-modal').addEventListener('click', (e) => {
-                if (e.target.id === 'random-modal') closeRandomModal();
-            });
-            document.getElementById('modal-copy-btn').addEventListener('click', () => {
-                const text = document.getElementById('modal-joke-body').textContent;
-                copyToClipboard(text);
-            });
-
-            // Mobile Menu & Settings
-            document.getElementById('mobile-menu-btn').addEventListener('click', openMobileSidebar);
-            document.getElementById('close-sidebar-btn').addEventListener('click', closeMobileSidebar);
-            document.getElementById('sidebar-overlay').addEventListener('click', closeMobileSidebar);
-
-            document.getElementById('mobile-settings-btn').addEventListener('click', () => {
-                document.getElementById('mobile-settings-panel').classList.toggle('hidden');
-            });
-
-            // Theme, font family & font size
-            document.getElementById('reader-font-select').addEventListener('change', e => setReaderFont(e.target.value));
-            document.getElementById('reader-font-select-mobile').addEventListener('change', e => setReaderFont(e.target.value));
-            document.getElementById('theme-toggle-desktop').addEventListener('click', toggleTheme);
-            document.getElementById('theme-toggle-mobile').addEventListener('click', toggleTheme);
-            document.getElementById('font-decrease').addEventListener('click', () => changeFontSize(-1));
-            document.getElementById('font-increase').addEventListener('click', () => changeFontSize(1));
-            document.getElementById('font-decrease-mobile').addEventListener('click', () => changeFontSize(-1));
-            document.getElementById('font-increase-mobile').addEventListener('click', () => changeFontSize(1));
-
-            // Scroll Reading Progress Bar
-            window.addEventListener('scroll', () => {
-                const scrollTop = window.scrollY;
-                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-                const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-                document.getElementById('reading-progress').style.width = `${Math.min(100, Math.max(0, progress))}%`;
-            });
+        const number = document.createElement('span');
+        number.className = 'toc-number';
+        number.textContent = toBanglaNumber(String(index + 1).padStart(2, '0'));
+        const copy = document.createElement('span');
+        copy.className = 'toc-copy';
+        const title = document.createElement('span');
+        title.className = 'toc-title';
+        title.textContent = chapter.title;
+        const detail = document.createElement('span');
+        detail.className = 'toc-detail';
+        const count = chapter.jokes.length ? `${toBanglaNumber(chapter.jokes.length)}টি কৌতুক` : 'ভূমিকা';
+        detail.textContent = [chapter.period || chapter.pageRef || '', count].filter(Boolean).join(' · ');
+        copy.append(title, detail);
+        const arrow = document.createElement('span');
+        arrow.className = 'toc-arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '→';
+        button.append(number, copy, arrow);
+        button.addEventListener('click', () => {
+          closeMobileSidebar(false);
+          selectChapter(index, true);
         });
-    </script>
+        ui.tocList.append(button);
+      });
+      updateBookmarkCount();
+    }
+
+    function appendHighlightedText(parent, text, query = '') {
+      const term = query.trim();
+      if (!term) { parent.append(document.createTextNode(text)); return; }
+      const lowerText = text.toLocaleLowerCase();
+      const lowerTerm = term.toLocaleLowerCase();
+      let cursor = 0;
+      let matchAt = lowerText.indexOf(lowerTerm, cursor);
+      while (matchAt !== -1) {
+        if (matchAt > cursor) parent.append(document.createTextNode(text.slice(cursor, matchAt)));
+        const mark = document.createElement('mark');
+        mark.textContent = text.slice(matchAt, matchAt + term.length);
+        parent.append(mark);
+        cursor = matchAt + term.length;
+        matchAt = lowerText.indexOf(lowerTerm, cursor);
+      }
+      if (cursor < text.length) parent.append(document.createTextNode(text.slice(cursor)));
+      if (cursor === 0) parent.append(document.createTextNode(text));
+    }
+    function renderJokeText(container, text, query = '') {
+      container.replaceChildren();
+      String(text).split(/\r?\n/).forEach((rawLine) => {
+        const line = rawLine.trim();
+        if (!line) {
+          const gap = document.createElement('div');
+          gap.className = 'joke-line-space';
+          gap.setAttribute('aria-hidden', 'true');
+          container.append(gap);
+          return;
+        }
+        const paragraph = document.createElement('p');
+        paragraph.className = `joke-line${line.startsWith('—') ? ' dialogue-line' : ''}`;
+        appendHighlightedText(paragraph, line, query);
+        container.append(paragraph);
+      });
+    }
+    function makeExcerpt(text, query, max = 210) {
+      const lowerText = text.toLocaleLowerCase();
+      const position = lowerText.indexOf(query.toLocaleLowerCase());
+      if (text.length <= max) return text;
+      if (position < 0) return `${text.slice(0, max)}…`;
+      const start = Math.max(0, position - 64);
+      const end = Math.min(text.length, Math.max(start + max, position + query.length + 72));
+      return `${start ? '…' : ''}${text.slice(start, end)}${end < text.length ? '…' : ''}`;
+    }
+    function matchesQuery(text, query) { return String(text || '').toLocaleLowerCase().includes(query.toLocaleLowerCase()); }
+
+    function goToChapterPosition(chapterIndex, kind = 'chapter', itemIndex = 0) {
+      closeMobileSidebar(false);
+      state.currentChapterIndex = chapterIndex;
+      state.searchQuery = '';
+      state.viewingBookmarks = false;
+      ui.searchInput.value = '';
+      ui.clearSearch.hidden = true;
+      safeStorageSet('soviet_jokes_last_chapter', chapterIndex);
+      renderCurrentView(false);
+      requestAnimationFrame(() => {
+        const targetId = kind === 'joke' ? `joke-${BOOK_DATA[chapterIndex].id}-${itemIndex}`
+          : kind === 'intro' ? `intro-${itemIndex}` : null;
+        const target = targetId ? $(targetId) : ui.bookPage;
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+          target.focus({ preventScroll: true });
+          target.classList.add('search-focus');
+          window.setTimeout(() => target.classList.remove('search-focus'), 1800);
+        }
+      });
+    }
+
+    function createJokeCard(chapter, joke, jokeIndex, displayNumber, options = {}) {
+      const key = `${chapter.id}:${jokeIndex}`;
+      const isBookmarked = state.bookmarks.includes(key);
+      const article = document.createElement('article');
+      article.className = 'joke-item';
+      article.id = `joke-${chapter.id}-${jokeIndex}`;
+
+      const index = document.createElement('div');
+      index.className = 'joke-index';
+      const number = document.createElement('strong');
+      number.textContent = toBanglaNumber(String(displayNumber).padStart(2, '0'));
+      const label = document.createElement('small');
+      label.textContent = 'কৌতুক';
+      index.append(number, label);
+
+      const main = document.createElement('div');
+      main.className = 'joke-main';
+      const head = document.createElement('div');
+      head.className = 'joke-card-head';
+      if (options.showChapter) {
+        const chapterLink = document.createElement('button');
+        chapterLink.type = 'button';
+        chapterLink.className = 'chapter-context';
+        chapterLink.textContent = `${chapter.title} →`;
+        chapterLink.addEventListener('click', () => goToChapterPosition(chapterIndexById(chapter.id), options.kind || 'joke', options.kind === 'intro' ? options.introIndex : jokeIndex));
+        head.append(chapterLink);
+      } else {
+        const meta = document.createElement('span');
+        meta.className = 'intro-result-label';
+        meta.textContent = chapter.period || '';
+        head.append(meta);
+      }
+
+      const actions = document.createElement('div');
+      actions.className = 'joke-actions';
+      const copyButton = makeButton('joke-action', 'কৌতুকটি কপি করুন', 'copy');
+      copyButton.addEventListener('click', () => copyToClipboard(joke.note ? `${joke.text}\n\n(টীকা: ${joke.note})` : joke.text));
+      const bookmarkButton = makeButton('joke-action bookmark-action', isBookmarked ? 'প্রিয় তালিকা থেকে সরান' : 'প্রিয় তালিকায় রাখুন', 'bookmark');
+      bookmarkButton.setAttribute('aria-pressed', String(isBookmarked));
+      bookmarkButton.addEventListener('click', () => toggleBookmark(chapter.id, jokeIndex));
+      actions.append(copyButton, bookmarkButton);
+      head.append(actions);
+
+      const text = document.createElement('div');
+      text.className = 'joke-copy reading-copy';
+      renderJokeText(text, joke.text, options.query || '');
+      main.append(head, text);
+      if (joke.note) {
+        const note = document.createElement('p');
+        note.className = 'joke-note';
+        const strong = document.createElement('strong');
+        strong.textContent = 'টীকা: ';
+        note.append(strong);
+        appendHighlightedText(note, joke.note, options.query || '');
+        main.append(note);
+      }
+      article.append(index, main);
+      return article;
+    }
+
+    function createIntroResult(chapter, chapterIndex, text, introIndex, query, type = 'intro') {
+      const result = document.createElement('article');
+      result.className = 'intro-result';
+      result.id = `intro-result-${chapter.id}-${introIndex}-${type}`;
+      const heading = document.createElement('div');
+      heading.className = 'intro-result-heading';
+      const chapterButton = document.createElement('button');
+      chapterButton.type = 'button';
+      chapterButton.textContent = `${chapter.title} →`;
+      chapterButton.addEventListener('click', () => goToChapterPosition(chapterIndex, type === 'chapter' ? 'chapter' : 'intro', introIndex));
+      const label = document.createElement('span');
+      label.className = 'intro-result-label';
+      label.textContent = type === 'chapter' ? 'অধ্যায়ের নাম' : 'ভূমিকা';
+      heading.append(chapterButton, label);
+      const paragraph = document.createElement('p');
+      paragraph.className = 'intro-result-text reading-copy';
+      appendHighlightedText(paragraph, makeExcerpt(text, query), query);
+      result.append(heading, paragraph);
+      return result;
+    }
+
+    function makeViewHeading(kicker, title, summary, indexText = '০১') {
+      const header = document.createElement('header');
+      header.className = 'view-heading';
+      const mark = document.createElement('div');
+      mark.className = 'view-mark';
+      mark.textContent = indexText;
+      const copy = document.createElement('div');
+      copy.className = 'view-copy';
+      const eyebrow = document.createElement('p');
+      eyebrow.className = 'eyebrow';
+      eyebrow.textContent = kicker;
+      const heading = document.createElement('h1');
+      heading.className = 'view-title';
+      heading.textContent = title;
+      const detail = document.createElement('p');
+      detail.className = 'view-summary';
+      detail.textContent = summary;
+      copy.append(eyebrow, heading, detail);
+      header.append(mark, copy);
+      return header;
+    }
+
+    function renderSearchView() {
+      const query = state.searchQuery.trim();
+      const results = [];
+      BOOK_DATA.forEach((chapter, chapterIndex) => {
+        if (matchesQuery(chapter.title, query)) results.push({ type: 'chapter', chapter, chapterIndex, text: chapter.title, introIndex: 0 });
+        (chapter.intro || []).forEach((text, introIndex) => {
+          if (matchesQuery(text, query)) results.push({ type: 'intro', chapter, chapterIndex, text, introIndex });
+        });
+        chapter.jokes.forEach((joke, jokeIndex) => {
+          if (matchesQuery(joke.text, query) || (joke.note && matchesQuery(joke.note, query))) {
+            results.push({ type: 'joke', chapter, chapterIndex, joke, jokeIndex });
+          }
+        });
+      });
+
+      const title = document.createElement('span');
+      title.textContent = `“${query}”`;
+      const heading = makeViewHeading('অনুসন্ধান / ফলাফল', title.textContent, `${toBanglaNumber(results.length)}টি জায়গায় মিল পাওয়া গেছে`);
+      ui.chapterContainer.append(heading);
+      if (!results.length) {
+        ui.chapterContainer.append(createEmptyState('কোনো মিল পাওয়া যায়নি', 'বানান পরীক্ষা করুন, অথবা অন্য কোনো শব্দ দিয়ে খুঁজুন।'));
+        return;
+      }
+      const list = document.createElement('div');
+      list.className = 'view-list';
+      const maxResults = 100;
+      results.slice(0, maxResults).forEach((result, i) => {
+        if (result.type === 'joke') {
+          list.append(createJokeCard(result.chapter, result.joke, result.jokeIndex, result.jokeIndex + 1, { showChapter: true, query, kind: 'joke' }));
+        } else {
+          list.append(createIntroResult(result.chapter, result.chapterIndex, result.text, result.introIndex, query, result.type));
+        }
+      });
+      ui.chapterContainer.append(list);
+      if (results.length > maxResults) {
+        const more = document.createElement('p');
+        more.className = 'results-limit';
+        more.textContent = `প্রথম ${toBanglaNumber(maxResults)}টি ফল দেখানো হয়েছে। আরও নির্দিষ্ট শব্দ দিয়ে খুঁজুন।`;
+        ui.chapterContainer.append(more);
+      }
+    }
+
+    function createEmptyState(title, description) {
+      const empty = document.createElement('section');
+      empty.className = 'empty-state';
+      const number = document.createElement('span');
+      number.className = 'empty-state-number';
+      number.textContent = '০ / ০০';
+      const heading = document.createElement('h2');
+      heading.textContent = title;
+      const copy = document.createElement('p');
+      copy.textContent = description;
+      empty.append(number, heading, copy);
+      return empty;
+    }
+
+    function renderBookmarksView() {
+      const heading = makeViewHeading('ব্যক্তিগত সংগ্রহ / সংরক্ষিত', 'প্রিয় কৌতুকসমূহ', `${toBanglaNumber(state.bookmarks.length)}টি সংরক্ষিত কৌতুক`);
+      ui.chapterContainer.append(heading);
+      if (!state.bookmarks.length) {
+        ui.chapterContainer.append(createEmptyState('তালিকাটি এখনো ফাঁকা', 'কোনো কৌতুকের পাশে বুকমার্ক চিহ্নে চাপ দিলে সেটি এখানে জমা হবে।'));
+        return;
+      }
+      const list = document.createElement('div');
+      list.className = 'view-list';
+      let displayNumber = 1;
+      state.bookmarks.forEach((key) => {
+        const [chapterId, jokeIndexText] = [key.slice(0, key.lastIndexOf(':')), key.slice(key.lastIndexOf(':') + 1)];
+        const chapter = BOOK_DATA.find((item) => item.id === chapterId);
+        const jokeIndex = Number.parseInt(jokeIndexText, 10);
+        if (!chapter || !chapter.jokes[jokeIndex]) return;
+        list.append(createJokeCard(chapter, chapter.jokes[jokeIndex], jokeIndex, displayNumber++, { showChapter: true, kind: 'joke' }));
+      });
+      ui.chapterContainer.append(list);
+    }
+
+    function renderChapter() {
+      const chapterIndex = state.currentChapterIndex;
+      const chapter = BOOK_DATA[chapterIndex];
+      const header = document.createElement('header');
+      header.className = 'chapter-header';
+
+      const mark = document.createElement('div');
+      mark.className = 'chapter-mark';
+      const markLabel = document.createElement('span');
+      markLabel.className = 'chapter-mark-label';
+      markLabel.textContent = 'বিভাগ';
+      const markNumber = document.createElement('span');
+      markNumber.className = 'chapter-mark-number';
+      markNumber.textContent = toBanglaNumber(String(chapterIndex + 1).padStart(2, '0'));
+      mark.append(markLabel, markNumber);
+
+      const copy = document.createElement('div');
+      copy.className = 'chapter-heading-copy';
+      const period = document.createElement('p');
+      period.className = 'chapter-period';
+      period.textContent = chapter.period || chapter.pageRef || 'পাঠ';
+      const title = document.createElement('h1');
+      title.className = 'chapter-title';
+      title.textContent = chapter.title;
+      copy.append(period, title);
+      if (chapter.subtitle) {
+        const subtitle = document.createElement('p');
+        subtitle.className = 'chapter-subtitle';
+        subtitle.textContent = chapter.subtitle;
+        copy.append(subtitle);
+      }
+      const facts = document.createElement('div');
+      facts.className = 'chapter-facts';
+      if (chapter.pageRef) {
+        const page = document.createElement('span');
+        page.textContent = chapter.pageRef;
+        facts.append(page);
+      }
+      if (chapter.jokes.length) {
+        const count = document.createElement('span');
+        count.textContent = `${toBanglaNumber(chapter.jokes.length)}টি কৌতুক`;
+        facts.append(count);
+      }
+      if (facts.childElementCount) copy.append(facts);
+      header.append(mark, copy);
+      ui.chapterContainer.append(header);
+
+      if (chapter.intro && chapter.intro.length) {
+        const intro = document.createElement('section');
+        intro.className = chapter.id === 'preface' ? 'preface-copy reading-copy' : 'chapter-intro reading-copy';
+        intro.setAttribute('aria-label', chapter.id === 'preface' ? 'ভূমিকা' : 'পর্বের পরিচিতি');
+        chapter.intro.forEach((text, index) => {
+          const paragraph = document.createElement('p');
+          paragraph.className = 'intro-paragraph';
+          paragraph.id = `intro-${index}`;
+          paragraph.textContent = text;
+          intro.append(paragraph);
+        });
+        ui.chapterContainer.append(intro);
+      }
+
+      if (chapter.jokes.length) {
+        const divider = document.createElement('div');
+        divider.className = 'section-divider';
+        const sectionTitle = document.createElement('h2');
+        sectionTitle.textContent = 'কৌতুকসমূহ';
+        const sectionCount = document.createElement('span');
+        sectionCount.textContent = `${toBanglaNumber(chapter.jokes.length)}টি`;
+        divider.append(sectionTitle, sectionCount);
+        ui.chapterContainer.append(divider);
+
+        const list = document.createElement('div');
+        list.className = 'joke-list';
+        chapter.jokes.forEach((joke, jokeIndex) => list.append(createJokeCard(chapter, joke, jokeIndex, jokeIndex + 1)));
+        ui.chapterContainer.append(list);
+      }
+    }
+
+    function updatePagination() {
+      const index = state.currentChapterIndex;
+      ui.prevButton.disabled = index === 0;
+      ui.nextButton.disabled = index === BOOK_DATA.length - 1;
+      ui.prevName.textContent = index > 0 ? BOOK_DATA[index - 1].title : 'শুরু';
+      ui.nextName.textContent = index < BOOK_DATA.length - 1 ? BOOK_DATA[index + 1].title : 'সমাপ্ত';
+      ui.chapterIndicator.textContent = `অধ্যায় ${toBanglaNumber(index + 1)} / ${toBanglaNumber(BOOK_DATA.length)}`;
+    }
+
+    function renderCurrentView(scrollToTop = false) {
+      ui.chapterContainer.replaceChildren();
+      if (state.searchQuery.trim()) {
+        ui.paginationControls.hidden = true;
+        renderSearchView();
+      } else if (state.viewingBookmarks) {
+        ui.paginationControls.hidden = true;
+        renderBookmarksView();
+      } else {
+        ui.paginationControls.hidden = false;
+        renderChapter();
+        updatePagination();
+      }
+      renderTOC();
+      if (scrollToTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+      requestAnimationFrame(updateProgress);
+    }
+
+    function selectChapter(index, scrollToTop = true) {
+      if (!Number.isInteger(index) || index < 0 || index >= BOOK_DATA.length) return;
+      state.currentChapterIndex = index;
+      state.searchQuery = '';
+      state.viewingBookmarks = false;
+      ui.searchInput.value = '';
+      ui.clearSearch.hidden = true;
+      safeStorageSet('soviet_jokes_last_chapter', index);
+      renderCurrentView(scrollToTop);
+    }
+
+    function toggleBookmark(chapterId, jokeIndex) {
+      const key = `${chapterId}:${jokeIndex}`;
+      const index = state.bookmarks.indexOf(key);
+      if (index >= 0) {
+        state.bookmarks.splice(index, 1);
+        showToast('প্রিয় তালিকা থেকে সরানো হয়েছে।');
+      } else {
+        state.bookmarks.push(key);
+        showToast('প্রিয় তালিকায় সংরক্ষিত হয়েছে।');
+      }
+      safeStorageSet('soviet_jokes_bookmarks', JSON.stringify(state.bookmarks));
+      updateBookmarkCount();
+      renderCurrentView(false);
+    }
+
+    async function copyToClipboard(text) {
+      let textarea = null;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          textarea.style.opacity = '0';
+          document.body.append(textarea);
+          textarea.select();
+          if (!document.execCommand('copy')) throw new Error('Clipboard permission unavailable');
+        }
+        showToast('কৌতুকটি কপি হয়েছে।');
+      } catch (_) {
+        showToast('কপি করা যায়নি—অনুমতি পরীক্ষা করুন।');
+      } finally {
+        if (textarea) textarea.remove();
+      }
+    }
+
+    function openRandomJoke() {
+      const wasOpen = !ui.randomModal.hidden;
+      const pool = [];
+      BOOK_DATA.forEach((chapter, chapterIndex) => chapter.jokes.forEach((joke, jokeIndex) => pool.push({ chapter, chapterIndex, joke, jokeIndex })));
+      if (!pool.length) return;
+      let selected = pool[Math.floor(Math.random() * pool.length)];
+      const selectedKey = `${selected.chapter.id}:${selected.jokeIndex}`;
+      if (pool.length > 1 && selectedKey === state.lastRandomKey) {
+        selected = pool[(pool.findIndex((item) => `${item.chapter.id}:${item.jokeIndex}` === selectedKey) + 1) % pool.length];
+      }
+      state.lastRandomKey = `${selected.chapter.id}:${selected.jokeIndex}`;
+      state.randomSelection = selected;
+      if (!wasOpen) state.previousFocus = document.activeElement;
+      ui.modalChapterTag.textContent = `${selected.chapter.title} · ${selected.chapter.period || ''}`;
+      renderJokeText(ui.modalJokeBody, selected.joke.text);
+      if (selected.joke.note) {
+        const note = document.createElement('p');
+        note.className = 'joke-note';
+        const strong = document.createElement('strong');
+        strong.textContent = 'টীকা: ';
+        note.append(strong, document.createTextNode(selected.joke.note));
+        ui.modalJokeBody.append(note);
+      }
+      ui.randomModal.hidden = false;
+      document.body.classList.add('modal-open');
+      if (!wasOpen) ui.modalCloseButton.focus();
+    }
+    function closeRandomModal(restoreFocus = true) {
+      if (ui.randomModal.hidden) return;
+      ui.randomModal.hidden = true;
+      document.body.classList.remove('modal-open');
+      if (restoreFocus && state.previousFocus && typeof state.previousFocus.focus === 'function') state.previousFocus.focus();
+    }
+
+    function isMobileLayout() { return window.matchMedia('(max-width: 980px)').matches; }
+    function openMobileSidebar() {
+      if (!isMobileLayout()) return;
+      ui.sidebar.classList.add('is-open');
+      ui.sidebar.inert = false;
+      ui.sidebar.setAttribute('aria-hidden', 'false');
+      ui.sidebarOverlay.hidden = false;
+      ui.menuToggle.setAttribute('aria-expanded', 'true');
+      ui.menuToggle.setAttribute('aria-label', 'সূচিপত্র বন্ধ করুন');
+      document.body.classList.add('drawer-open');
+      const first = ui.tocList.querySelector('button');
+      if (first) first.focus();
+    }
+    function closeMobileSidebar(returnFocus = false) {
+      if (!isMobileLayout()) return;
+      ui.sidebar.classList.remove('is-open');
+      ui.sidebar.inert = true;
+      ui.sidebar.setAttribute('aria-hidden', 'true');
+      ui.sidebarOverlay.hidden = true;
+      ui.menuToggle.setAttribute('aria-expanded', 'false');
+      ui.menuToggle.setAttribute('aria-label', 'সূচিপত্র খুলুন');
+      document.body.classList.remove('drawer-open');
+      if (returnFocus) ui.menuToggle.focus();
+    }
+    function syncResponsiveUI() {
+      if (isMobileLayout()) {
+        if (!ui.sidebar.classList.contains('is-open')) {
+          ui.sidebar.inert = true;
+          ui.sidebar.setAttribute('aria-hidden', 'true');
+        }
+      } else {
+        ui.sidebar.classList.remove('is-open');
+        ui.sidebar.inert = false;
+        ui.sidebar.removeAttribute('aria-hidden');
+        ui.sidebarOverlay.hidden = true;
+        ui.menuToggle.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('drawer-open');
+        ui.mobileControls.hidden = true;
+        ui.mobileSettingsButton.setAttribute('aria-expanded', 'false');
+      }
+      updateHeaderHeight();
+    }
+
+    function setupEvents() {
+      ui.menuToggle.addEventListener('click', () => {
+        if (ui.sidebar.classList.contains('is-open')) closeMobileSidebar(false);
+        else openMobileSidebar();
+      });
+      ui.sidebarOverlay.addEventListener('click', () => closeMobileSidebar(false));
+      ui.tocList.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeMobileSidebar(true);
+      });
+      ui.bookmarksFilterButton.addEventListener('click', () => {
+        state.viewingBookmarks = !state.viewingBookmarks;
+        state.searchQuery = '';
+        ui.searchInput.value = '';
+        ui.clearSearch.hidden = true;
+        closeMobileSidebar(false);
+        renderCurrentView(true);
+      });
+      ui.randomJokeButton.addEventListener('click', () => {
+        closeMobileSidebar(false);
+        openRandomJoke();
+      });
+      ui.searchInput.addEventListener('input', (event) => {
+        state.searchQuery = event.target.value;
+        state.viewingBookmarks = false;
+        ui.clearSearch.hidden = !state.searchQuery;
+        renderCurrentView(false);
+      });
+      ui.clearSearch.addEventListener('click', () => {
+        state.searchQuery = '';
+        ui.searchInput.value = '';
+        ui.clearSearch.hidden = true;
+        renderCurrentView(false);
+        ui.searchInput.focus();
+      });
+      ui.prevButton.addEventListener('click', () => selectChapter(state.currentChapterIndex - 1));
+      ui.nextButton.addEventListener('click', () => selectChapter(state.currentChapterIndex + 1));
+      ui.mobileSettingsButton.addEventListener('click', () => {
+        const willOpen = ui.mobileControls.hidden;
+        ui.mobileControls.hidden = !willOpen;
+        ui.mobileSettingsButton.setAttribute('aria-expanded', String(willOpen));
+        updateHeaderHeight();
+      });
+      document.querySelectorAll('[data-font-step]').forEach((button) => button.addEventListener('click', () => setFontSize(state.fontSizeIndex + Number(button.dataset.fontStep))));
+      document.querySelectorAll('[data-font-toggle]').forEach((button) => button.addEventListener('click', () => {
+        state.readerFont = state.readerFont === 'serif' ? 'sans' : 'serif';
+        applyReaderFont();
+      }));
+      document.querySelectorAll('[data-theme-toggle]').forEach((button) => button.addEventListener('click', () => {
+        applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+      }));
+      ui.modalCloseButton.addEventListener('click', () => closeRandomModal());
+      ui.modalNextButton.addEventListener('click', openRandomJoke);
+      ui.modalCopyButton.addEventListener('click', () => {
+        if (!state.randomSelection) return;
+        const joke = state.randomSelection.joke;
+        copyToClipboard(joke.note ? `${joke.text}\n\n(টীকা: ${joke.note})` : joke.text);
+      });
+      ui.modalGoButton.addEventListener('click', () => {
+        if (!state.randomSelection) return;
+        const { chapterIndex, jokeIndex } = state.randomSelection;
+        closeRandomModal(false);
+        goToChapterPosition(chapterIndex, 'joke', jokeIndex);
+      });
+      ui.randomModal.addEventListener('click', (event) => { if (event.target === ui.randomModal) closeRandomModal(); });
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', syncResponsiveUI, { passive: true });
+      if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(ui.topbar);
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          if (!ui.randomModal.hidden) closeRandomModal();
+          else if (ui.sidebar.classList.contains('is-open')) closeMobileSidebar(true);
+          else if (!ui.mobileControls.hidden) { ui.mobileControls.hidden = true; ui.mobileSettingsButton.setAttribute('aria-expanded', 'false'); updateHeaderHeight(); }
+          else if (state.searchQuery) { state.searchQuery = ''; ui.searchInput.value = ''; ui.clearSearch.hidden = true; renderCurrentView(false); }
+          return;
+        }
+        const target = event.target;
+        const editing = target && (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable);
+        if (editing || event.altKey || event.ctrlKey || event.metaKey || !ui.randomModal.hidden) return;
+        if (event.key === 'ArrowRight' && !ui.nextButton.disabled && !state.searchQuery && !state.viewingBookmarks) selectChapter(state.currentChapterIndex + 1);
+        if (event.key === 'ArrowLeft' && !ui.prevButton.disabled && !state.searchQuery && !state.viewingBookmarks) selectChapter(state.currentChapterIndex - 1);
+      });
+    }
+
+    function init() {
+      applyTheme(savedTheme, false);
+      applyReaderFont();
+      setFontSize(state.fontSizeIndex);
+      setupEvents();
+      renderCurrentView(false);
+      syncResponsiveUI();
+      updateProgress();
+    }
+
+    init();
+  </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c45235fc67c144',t:'MTc5NzY2MTQzMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c45235fc67c144',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
