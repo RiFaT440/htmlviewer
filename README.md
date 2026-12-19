@@ -24,7 +24,10 @@ Open local `.html` files via the file picker or drag & drop, browse bundled exam
 │   └── update-manifest.yml   # auto-syncs manifest.json when content folders change
 ├── index.html          # the viewer (everything is in here)
 ├── manifest.json       # list of bundled pages
-├── examples/  books/  pdf/  others/   # content folders
+├── examples/   # design-style demo pages
+├── books/      # Bangla books as single-file HTML
+├── pdf/        # study / reference pages (HTML); PDFs can be stored too
+├── others/     # misc pages (welcome, CSS demo, essays)
 └── README.md
 ```
 
@@ -95,11 +98,27 @@ Set `enabled: false` in the same `AUTH` block.
 
 ## Content folders
 
-The repository keeps `examples/`, `books/`, `pdf/`, and `others/` as sibling folders at the project root. The book demo is in `books/`; the other HTML demos are in `others/`; the original demos remain in `examples/`. `pdf/` is ready for PDF documents. The current viewer lists and renders HTML/HTM files only, so PDFs placed there are stored but are not shown in the viewer.
+The repository keeps `examples/`, `books/`, `pdf/`, and `others/` as sibling folders at the project root:
+
+| Folder | Contents |
+| --- | --- |
+| `examples/` | The original design-style demo pages (Bauhaus, Neumorphism, Glassmorphism, etc.) |
+| `books/` | Bangla books, each a single self-contained HTML file |
+| `pdf/` | Study and reference pages (constitution, history, GRE words, etc.) as HTML. Actual PDFs can be stored here too, but the viewer does not list them |
+| `others/` | Welcome page, CSS animation demo, and other standalone pages |
+
+The viewer lists and renders **HTML/HTM files only**.
+
+### Content guidelines
+
+- **Keep each page self-contained.** Pages render inside a sandboxed iframe, so a link to a sibling file (e.g. `href="pracin.html"`) will not resolve. Use `#anchors` or inline everything into one file.
+- **Avoid duplicates.** The same file in two folders is listed twice. Keep one copy.
+- **Mind the file size.** Pages over ~2 MB (large books, big indexes) load slowly on phones.
+- **Online dependencies.** Some pages load fonts or libraries from a CDN, so they need an internet connection to look right. Pages with no external resources work fully offline.
 
 ## Adding HTML pages
 
-Drop `.html` or `.htm` files into `examples/`, `books/`, or `others/` (or subfolders) and push — they show up in the viewer's **Examples** list automatically:
+Drop `.html` or `.htm` files into `examples/`, `books/`, `pdf/`, or `others/` (or subfolders) and push — they show up in the viewer's **Examples** list automatically:
 
 - **Auto-sync:** the GitHub Actions workflow (`.github/workflows/update-manifest.yml`) regenerates `manifest.json` when any content folder changes.
 - **Instant discovery:** on `*.github.io`, the page scans `examples/`, `books/`, `pdf/`, and `others/` live through the GitHub API, including subfolders. (Falls back to `manifest.json` if the API is unavailable or rate-limited.)
@@ -123,7 +142,7 @@ You can still edit `manifest.json` by hand if you prefer:
 ## Troubleshooting: my uploaded file doesn't appear
 
 1. **Hard-refresh the page** — GitHub Pages and browsers cache for ~10 minutes (`Ctrl/Cmd + Shift + R`).
-2. **Check the file location** — it must be inside `examples/` (not the repo root) and end in `.html`.
+2. **Check the file location** — it must be inside `examples/`, `books/`, `pdf/`, or `others/` (not the repo root) and end in `.html` or `.htm`.
 3. **Click the ↻ button** next to “Examples” in the sidebar — it re-scans both sources and reports exactly what happened:
    - `Live GitHub scan: 1 new · 4 examples listed` → fixed.
    - `GitHub API rate-limited` → wait up to an hour; the Action/manifest path still works.
