@@ -1,0 +1,3594 @@
+<!doctype html>
+<html lang="bn" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>যে জলে আগুন জ্বলে — হেলাল হাফিজ</title>
+  <style>
+/* ============================================================================
+   বাংলা সাহিত্য সংগ্রহ — Editorial Interactive Book Design System
+   Warm archival rag-paper aesthetics, Bengali-tuned typography, 3 reading modes
+   ============================================================================ */
+
+:root,
+[data-theme="paper"] {
+  --bg: #FBF7F0;
+  --bg-elev: #F4EEE3;
+  --bg-card: #FFFDF9;
+  --bg-glass: rgba(251, 247, 240, 0.92);
+  --rule: #DFD5C3;
+  --rule-strong: #C5B79E;
+  --ink: #1C1915;
+  --ink-soft: #433D35;
+  --ink-muted: #70685D;
+  --accent: #9E2A2B;
+  --accent-soft: rgba(158, 42, 43, 0.09);
+  --gold: #8F6818;
+  --hl-ochre: rgba(217, 168, 52, 0.24);
+  --hl-sage: rgba(74, 130, 96, 0.20);
+  --hl-rose: rgba(186, 78, 78, 0.18);
+  --mark-bg: rgba(226, 174, 58, 0.36);
+  --dialogue-tint: rgba(28, 25, 21, 0.025);
+  --shadow: 0 12px 32px rgba(28, 25, 21, 0.08);
+  --shadow-sm: 0 2px 10px rgba(28, 25, 21, 0.05);
+}
+
+[data-theme="sepia"] {
+  --bg: #F0E4CB;
+  --bg-elev: #E6D6B7;
+  --bg-card: #F5EBD5;
+  --bg-glass: rgba(240, 228, 203, 0.93);
+  --rule: #CEBA96;
+  --rule-strong: #B0986E;
+  --ink: #2A1F15;
+  --ink-soft: #4B3B2B;
+  --ink-muted: #6F5C47;
+  --accent: #82281E;
+  --accent-soft: rgba(130, 40, 30, 0.10);
+  --gold: #7E5912;
+  --hl-ochre: rgba(202, 145, 30, 0.27);
+  --hl-sage: rgba(65, 118, 82, 0.22);
+  --hl-rose: rgba(168, 62, 62, 0.20);
+  --mark-bg: rgba(196, 130, 28, 0.38);
+  --dialogue-tint: rgba(42, 31, 21, 0.032);
+  --shadow: 0 12px 32px rgba(42, 31, 21, 0.12);
+  --shadow-sm: 0 2px 10px rgba(42, 31, 21, 0.07);
+}
+
+[data-theme="night"] {
+  --book-accent-effective: var(--book-accent-night, #DF6F56);
+  --bg: #141210;
+  --bg-elev: #1D1A16;
+  --bg-card: #1A1714;
+  --bg-glass: rgba(20, 18, 16, 0.93);
+  --rule: #322C25;
+  --rule-strong: #4A4136;
+  --ink: #EAE2D6;
+  --ink-soft: #C8BEB0;
+  --ink-muted: #93897C;
+  --accent: #DF6F56;
+  --accent-soft: rgba(223, 111, 86, 0.15);
+  --gold: #D3AA53;
+  --hl-ochre: rgba(211, 170, 83, 0.22);
+  --hl-sage: rgba(98, 164, 122, 0.22);
+  --hl-rose: rgba(215, 98, 98, 0.22);
+  --mark-bg: rgba(223, 162, 62, 0.34);
+  --dialogue-tint: rgba(255, 245, 230, 0.03);
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.32);
+}
+
+:root {
+  --font-bn-serif: 'Noto Serif Bengali', 'Tiro Bangla', 'Kalpurush', 'SolaimanLipi', 'Kohinoor Bangla', 'Nirmala UI', 'FreeSerif', Georgia, serif;
+  --font-bn-sans: 'Noto Sans Bengali', 'Hind Siliguri', 'Kalpurush', 'Nirmala UI', 'FreeSans', system-ui, sans-serif;
+  --font-en-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --reader-font: var(--font-bn-serif);
+  --reader-size: 19px;
+  --reader-lh: 1.9;
+  --reader-measure: 66ch;
+  --topbar-h: 56px;
+  --sidebar-w: 360px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(120, 100, 70, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--font-bn-serif);
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+
+.en-meta {
+  font-family: var(--font-en-serif);
+  letter-spacing: 0.03em;
+}
+
+.small-caps {
+  font-family: var(--font-bn-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }
+
+/* ============================================================================
+   TOP BAR & PROGRESS HAIRLINE
+   ============================================================================ */
+.progress-rail {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  z-index: 120;
+  background: transparent;
+  pointer-events: none;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--book-accent-effective, var(--book-accent, var(--accent)));
+  transition: width 0.12s linear;
+}
+
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--topbar-h);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+body.zen-mode .topbar {
+  transform: translateY(-100%);
+}
+body.zen-mode .zen-restore {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.zen-restore {
+  position: fixed;
+  top: 14px; right: 16px;
+  z-index: 110;
+  opacity: 0;
+  pointer-events: none;
+  padding: 7px 14px;
+  border-radius: 99px;
+  background: var(--bg-glass);
+  border: 1px solid var(--rule-strong);
+  font-family: var(--font-bn-sans);
+  font-size: 12px;
+  color: var(--ink-soft);
+  box-shadow: var(--shadow-sm);
+  transition: opacity 0.2s ease;
+}
+
+.topbar-left, .topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.topbar-center {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.topbar-book-title {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.topbar-ch-sub {
+  font-family: var(--font-bn-sans);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-family: var(--font-bn-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.icon-btn:hover {
+  background: var(--bg-elev);
+  color: var(--ink);
+}
+
+.icon-btn.active {
+  background: var(--accent-soft);
+  color: var(--book-accent-effective, var(--book-accent, var(--accent)));
+}
+
+.icon-btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.btn-badge {
+  display: inline-block;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--book-accent-effective, var(--book-accent, var(--accent)));
+  color: #FFFDF9;
+  font-size: 10.5px;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* ============================================================================
+   LIBRARY LANDING VIEW (4-BOOK EDITORIAL COLLECTION)
+   ============================================================================ */
+.library-view {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 28px 80px;
+}
+
+.lib-masthead {
+  text-align: center;
+  padding: 28px 0 34px;
+  border-top: 3px double var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 34px;
+  position: relative;
+}
+
+.lib-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-bn-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.lib-kicker::before, .lib-kicker::after {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.55;
+}
+
+.lib-title {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.lib-subtitle {
+  margin: 10px auto 0;
+  max-width: 620px;
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.lib-top-controls {
+  position: absolute;
+  top: 16px; right: 0;
+  display: flex;
+  gap: 6px;
+}
+
+.lib-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+  margin-top: 26px;
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+}
+
+.lib-metric {
+  padding: 4px 28px;
+  border-right: 1px solid var(--rule);
+  text-align: center;
+}
+.lib-metric:last-child { border-right: none; }
+
+.lib-metric-val {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.lib-metric-lbl {
+  font-family: var(--font-bn-sans);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+
+/* Global Cross-Book Search */
+.global-search-wrap {
+  max-width: 720px;
+  margin: 0 auto 42px;
+}
+
+.global-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule-strong);
+  border-radius: 99px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.global-search-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.global-search-box svg {
+  width: 18px; height: 18px;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.global-search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 15.5px;
+  outline: none;
+}
+
+.global-search-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.global-search-results {
+  margin-top: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: var(--shadow);
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+.gs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 10px;
+  font-family: var(--font-bn-sans);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.gs-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 10px;
+  border-radius: 8px;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 0.15s ease;
+}
+.gs-item:last-child { border-bottom: none; }
+.gs-item:hover { background: var(--bg-elev); }
+
+.gs-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-bn-sans);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.gs-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.gs-excerpt {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+mark.hl {
+  background: var(--mark-bg);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+/* Book Showcase Grid */
+.books-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+}
+
+.books-section-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-bottom: 52px;
+}
+
+.book-card {
+  display: grid;
+  grid-template-columns: 154px minmax(0, 1fr);
+  gap: 22px;
+  padding: 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  position: relative;
+}
+
+.book-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: var(--rule-strong);
+}
+
+.book-cover-slot {
+  width: 154px;
+  aspect-ratio: 2 / 3;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 4px 8px 20px rgba(0, 0, 0, 0.22), inset 2px 0 0 rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.book-cover-slot svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.book-card-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.book-card-genre {
+  font-family: var(--font-bn-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.book-card-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.book-card-author {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  margin-top: 3px;
+}
+
+.book-card-tagline {
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--ink-muted);
+  margin: 12px 0 14px;
+  flex: 1;
+}
+
+.book-card-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-family: var(--font-bn-sans);
+  font-size: 12px;
+  color: var(--ink-soft);
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 14px;
+}
+
+.book-card-motifs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.motif-chip {
+  font-family: var(--font-bn-sans);
+  font-size: 11.5px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--bg-elev);
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+}
+
+.book-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+}
+
+.btn-primary {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 7px;
+  background: var(--btn-bg, var(--accent));
+  color: #FFFDF9;
+  font-family: var(--font-bn-sans);
+  font-size: 13px;
+  font-weight: 600;
+  transition: filter 0.15s ease, transform 0.12s ease;
+}
+
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-outline {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-soft);
+  font-family: var(--font-bn-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn-outline:hover { background: var(--bg-elev); color: var(--ink); }
+
+.prog-pill {
+  font-family: var(--font-bn-sans);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* Corpus Comparison Panel */
+.lib-analytics {
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.lib-analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 18px;
+}
+
+.comp-chart-box h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-bn-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.comp-bar-row {
+  display: grid;
+  grid-template-columns: 155px 1fr 70px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 11px;
+  font-family: var(--font-bn-sans);
+  font-size: 12.5px;
+}
+
+.comp-bar-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink-soft);
+}
+
+.comp-bar-track {
+  height: 11px;
+  background: var(--bg-elev);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.comp-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.6s ease;
+}
+
+.comp-bar-val {
+  text-align: right;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.lib-footer {
+  margin-top: 48px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+  font-family: var(--font-bn-sans);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.8;
+}
+
+/* ============================================================================
+   READER SHELL & SIDEBAR DRAWER
+   ============================================================================ */
+.reader-shell {
+  display: flex;
+  min-height: 100vh;
+  padding-top: var(--topbar-h);
+}
+
+body.zen-mode .reader-shell { padding-top: 0; }
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 12, 8, 0.35);
+  z-index: 89;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.sidebar-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar {
+  position: fixed;
+  top: var(--topbar-h);
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  max-width: 92vw;
+  background: var(--bg-card);
+  border-right: 1px solid var(--rule);
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-102%);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: var(--shadow);
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+@media (min-width: 1180px) {
+  body.sidebar-pinned .sidebar {
+    transform: translateX(0);
+    box-shadow: none;
+  }
+  body.sidebar-pinned .reader-main {
+    margin-left: var(--sidebar-w);
+  }
+  body.sidebar-pinned .sidebar-backdrop {
+    display: none;
+  }
+  body.zen-mode.sidebar-pinned .sidebar {
+    transform: translateX(-102%);
+  }
+  body.zen-mode.sidebar-pinned .reader-main {
+    margin-left: 0;
+  }
+}
+
+.sidebar-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg-elev);
+}
+
+.sidebar-tab {
+  padding: 11px 4px;
+  font-family: var(--font-bn-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.sidebar-tab:hover { color: var(--ink); }
+.sidebar-tab.active {
+  color: var(--book-accent-effective, var(--book-accent, var(--accent)));
+  border-bottom-color: var(--book-accent-effective, var(--book-accent, var(--accent)));
+  background: var(--bg-card);
+}
+
+.sidebar-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px 32px;
+}
+
+/* TOC items */
+.toc-book-mini {
+  padding: 10px 10px 14px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 10px;
+}
+
+.toc-book-mini-title {
+  font-size: 16.5px;
+  font-weight: 700;
+}
+
+.toc-book-mini-meta {
+  font-family: var(--font-bn-sans);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+
+.toc-part-label {
+  font-family: var(--font-bn-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--book-accent-effective, var(--book-accent, var(--accent)));
+  padding: 12px 8px 4px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 4px;
+}
+
+.toc-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--ink-soft);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.toc-item:hover { background: var(--bg-elev); color: var(--ink); }
+.toc-item.active {
+  background: var(--accent-soft);
+  color: var(--book-accent-effective, var(--book-accent, var(--accent)));
+  font-weight: 700;
+}
+
+.toc-item-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.toc-item-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toc-read-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--rule-strong);
+  flex-shrink: 0;
+}
+.toc-read-dot.read {
+  background: var(--book-accent-effective, var(--book-accent, var(--accent)));
+  border-color: var(--book-accent-effective, var(--book-accent, var(--accent)));
+}
+
+.toc-item-meta {
+  font-family: var(--font-bn-sans);
+  font-size: 11px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.page-jump-box {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid var(--rule);
+  background: var(--bg-elev);
+  align-items: center;
+}
+
+.page-jump-box label {
+  font-family: var(--font-bn-sans);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.page-jump-box input {
+  width: 76px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-card);
+  font-family: var(--font-bn-sans);
+  font-size: 13px;
+}
+
+/* Search tab */
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  margin-bottom: 10px;
+}
+
+.search-input-wrap input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14.5px;
+}
+
+.search-summary {
+  font-family: var(--font-bn-sans);
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.search-hit {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 7px;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 0.14s ease;
+}
+.search-hit:hover { background: var(--bg-elev); }
+
+.search-hit-meta {
+  font-family: var(--font-bn-sans);
+  font-size: 11px;
+  color: var(--book-accent-effective, var(--book-accent, var(--accent)));
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.search-hit-text {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+/* Notes/Bookmarks tab */
+.note-card {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.note-card:hover { border-color: var(--rule-strong); }
+
+.note-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-bn-sans);
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-bottom: 5px;
+}
+
+.note-card-quote {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--book-accent-effective, var(--book-accent, var(--accent)));
+  padding-left: 9px;
+  margin-bottom: 5px;
+}
+
+.note-card-body {
+  font-family: var(--font-bn-sans);
+  font-size: 12.5px;
+  color: var(--ink);
+  background: var(--bg-elev);
+  padding: 6px 8px;
+  border-radius: 5px;
+}
+
+/* Analytics tab */
+.stat-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.stat-mini {
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+.stat-mini-val {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-mini-lbl {
+  font-family: var(--font-bn-sans);
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.panel-sec-title {
+  font-family: var(--font-bn-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin: 18px 0 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.motif-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 88px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  text-align: left;
+  transition: background-color 0.14s ease;
+}
+.motif-row:hover { background: var(--bg-elev); }
+
+.motif-name {
+  font-family: var(--font-bn-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.motif-spark {
+  width: 100%;
+  height: 18px;
+  display: block;
+}
+
+.motif-count {
+  font-family: var(--font-bn-sans);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ch-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.ch-chart-bar {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.ch-chart-bar:hover { opacity: 0.72; }
+
+.word-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wc-tag {
+  font-family: var(--font-bn-sans);
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  color: var(--ink-soft);
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.wc-tag:hover { background: var(--accent-soft); border-color: var(--book-accent-effective, var(--book-accent, var(--accent))); color: var(--ink); }
+
+.colophon-box {
+  font-family: var(--font-bn-sans);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.errata-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--book-accent-effective, var(--book-accent, var(--accent)));
+  border-radius: 4px;
+  font-family: var(--font-bn-sans);
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.export-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ============================================================================
+   MAIN READING CANVAS & FRONTISPIECE
+   ============================================================================ */
+.reader-main {
+  flex: 1;
+  min-width: 0;
+  transition: margin-left 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 36px 24px 96px;
+}
+
+.reading-article {
+  max-width: var(--reader-measure);
+  margin: 0 auto;
+}
+
+/* Frontispiece (Title Page) */
+.frontispiece {
+  text-align: center;
+  padding: 28px 16px 48px;
+  margin-bottom: 44px;
+  border-bottom: 3px double var(--rule-strong);
+}
+
+.fp-cover {
+  width: 190px;
+  aspect-ratio: 2 / 3;
+  margin: 0 auto 24px;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.20), inset 2px 0 0 rgba(255, 255, 255, 0.14);
+}
+.fp-cover svg { width: 100%; height: 100%; display: block; }
+
+.fp-kicker {
+  font-family: var(--font-bn-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--book-accent-effective, var(--book-accent, var(--accent)));
+  margin-bottom: 8px;
+}
+
+.fp-title {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.fp-title-en {
+  font-family: var(--font-en-serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+.fp-author {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-top: 12px;
+}
+
+.fp-tagline {
+  max-width: 500px;
+  margin: 16px auto 0;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+.fp-stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  margin: 24px auto 0;
+  padding: 14px 16px;
+  max-width: 560px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-bn-sans);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.fp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.fp-errata {
+  max-width: 520px;
+  margin: 18px auto 0;
+  text-align: left;
+}
+
+/* Chapter Opening */
+.chapter-header {
+  scroll-margin-top: calc(var(--topbar-h) + 22px);
+  text-align: center;
+  padding: 20px 0 32px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ch-part-kicker {
+  font-family: var(--font-bn-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--book-accent-effective, var(--book-accent, var(--accent)));
+  margin-bottom: 10px;
+}
+
+.ch-title {
+  margin: 0;
+  font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ch-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+  font-family: var(--font-bn-sans);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.ch-ornament {
+  margin: 14px auto 0;
+  color: var(--book-accent-effective, var(--book-accent, var(--accent)));
+  opacity: 0.72;
+  font-size: 14px;
+  letter-spacing: 0.55em;
+}
+
+/* Paragraphs */
+.reader-body {
+  font-family: var(--reader-font);
+  font-size: var(--reader-size);
+  line-height: var(--reader-lh);
+  color: var(--ink);
+}
+
+.para-wrap.poem-stanza p { text-align: center; white-space: normal; line-height: 2.0; }
+.para-wrap.poem-stanza { margin-bottom: 1.4em; }
+.para-wrap {
+  scroll-margin-top: calc(var(--topbar-h) + 28px);
+  position: relative;
+  margin: 0 0 1.05em;
+  padding: 3px 10px;
+  margin-left: -10px;
+  margin-right: -10px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.para-wrap:hover {
+  background: var(--dialogue-tint);
+}
+
+.para-wrap.dialogue {
+  /* subtle optional left bar when dialogue tint is enabled */
+}
+body.show-dialogue .para-wrap.dialogue {
+  border-left: 2px solid var(--rule-strong);
+  padding-left: 14px;
+}
+
+.para-wrap.hl-ochre { background: var(--hl-ochre); }
+.para-wrap.hl-sage { background: var(--hl-sage); }
+.para-wrap.hl-rose { background: var(--hl-rose); }
+
+.para-wrap.flash {
+  animation: paraFlash 2.2s ease;
+}
+@keyframes paraFlash {
+  0%, 15% { background: var(--mark-bg); }
+  100% { background: transparent; }
+}
+
+.para-wrap p {
+  margin: 0;
+  text-align: justify;
+  hyphens: none;
+  word-break: normal;
+}
+
+.para-wrap.opening-para p::first-letter {
+  font-size: 2.35em;
+  font-weight: 700;
+  float: left;
+  line-height: 1;
+  padding: 2px 8px 0 0;
+  color: var(--book-accent-effective, var(--book-accent, var(--accent)));
+}
+
+/* Inline PDF page marker */
+.pg-marker {
+  display: inline-block;
+  font-family: var(--font-bn-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0 6px;
+  line-height: 1.65;
+  margin-right: 8px;
+  vertical-align: middle;
+  user-select: none;
+}
+
+body.hide-page-markers .pg-marker {
+  display: none;
+}
+
+/* Paragraph quick-action bar (appears on hover / active click) */
+.para-actions {
+  position: absolute;
+  top: -26px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 5px;
+  border-radius: 99px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule-strong);
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(3px);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  z-index: 10;
+}
+
+.para-wrap:hover .para-actions,
+.para-wrap.actions-open .para-actions {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.pa-btn {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--ink-soft);
+  transition: background-color 0.12s ease;
+}
+.pa-btn:hover { background: var(--bg-elev); }
+
+.swatch {
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.2);
+}
+.swatch.ochre { background: #E3B548; }
+.swatch.sage { background: #5B9670; }
+.swatch.rose { background: #CE6464; }
+
+.para-note-badge {
+  margin-top: 6px;
+  padding: 6px 10px;
+  font-family: var(--font-bn-sans);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  background: var(--bg-elev);
+  border-left: 3px solid var(--book-accent-effective, var(--book-accent, var(--accent)));
+  border-radius: 4px;
+}
+
+.sub-heading {
+  text-align: center;
+  margin: 2.2em 0 1.4em;
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--book-accent-effective, var(--book-accent, var(--accent)));
+  letter-spacing: 0.08em;
+}
+.sub-heading::before, .sub-heading::after {
+  content: '—';
+  margin: 0 12px;
+  opacity: 0.45;
+}
+
+.end-mark {
+  text-align: center;
+  margin: 2.5em 0 1em;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.15em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--book-accent-effective, var(--book-accent, var(--accent)));
+}
+
+/* Folio Page View Card */
+.folio-card {
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 40px 44px 36px;
+  box-shadow: var(--shadow);
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.folio-running-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-bn-sans);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.folio-content { flex: 1; }
+
+.folio-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  margin-top: 28px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-bn-sans);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Chapter Bottom Nav */
+.chapter-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-top: 52px;
+  padding-top: 26px;
+  border-top: 3px double var(--rule-strong);
+}
+
+.ch-nav-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--bg-card);
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.ch-nav-btn:hover:not(:disabled) {
+  border-color: var(--book-accent-effective, var(--book-accent, var(--accent)));
+  background: var(--bg-elev);
+}
+.ch-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.ch-nav-btn.next { text-align: right; }
+
+.ch-nav-lbl {
+  font-family: var(--font-bn-sans);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+.ch-nav-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Typography Settings Popover */
+.popover {
+  position: fixed;
+  top: calc(var(--topbar-h) + 8px);
+  right: 16px;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  background: var(--bg-card);
+  border: 1px solid var(--rule-strong);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  z-index: 150;
+  display: none;
+}
+.popover.open { display: block; }
+
+.pop-group { margin-bottom: 14px; }
+.pop-group:last-child { margin-bottom: 0; }
+.pop-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-bn-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 7px;
+}
+
+.seg-row {
+  display: grid;
+  gap: 5px;
+}
+.seg-row.c3 { grid-template-columns: repeat(3, 1fr); }
+.seg-row.c2 { grid-template-columns: repeat(2, 1fr); }
+
+.seg-btn {
+  padding: 7px 6px;
+  border-radius: 7px;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  font-family: var(--font-bn-sans);
+  font-size: 12px;
+  color: var(--ink-soft);
+  transition: all 0.14s ease;
+}
+.seg-btn.active {
+  border-color: var(--book-accent-effective, var(--book-accent, var(--accent)));
+  background: var(--accent-soft);
+  color: var(--book-accent-effective, var(--book-accent, var(--accent)));
+  font-weight: 600;
+}
+
+.theme-swatch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 6px;
+  border-radius: 7px;
+  border: 1.5px solid var(--rule);
+  font-family: var(--font-bn-sans);
+  font-size: 12px;
+  font-weight: 600;
+}
+.theme-swatch-btn[data-set-theme="paper"] { background: #FBF7F0; color: #1C1915; }
+.theme-swatch-btn[data-set-theme="sepia"] { background: #F0E4CB; color: #2A1F15; }
+.theme-swatch-btn[data-set-theme="night"] { background: #141210; color: #EAE2D6; }
+.theme-swatch-btn.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+.range-slider {
+  width: 100%;
+  accent-color: var(--book-accent-effective, var(--book-accent, var(--accent)));
+}
+
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-bn-sans);
+  font-size: 12.5px;
+  padding: 6px 0;
+  color: var(--ink-soft);
+}
+
+/* Note Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(15, 12, 8, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+
+.modal-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule-strong);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.modal-card h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+.modal-quote {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  border-left: 3px solid var(--book-accent-effective, var(--book-accent, var(--accent)));
+  padding-left: 10px;
+  margin-bottom: 12px;
+  max-height: 90px;
+  overflow-y: auto;
+}
+.modal-card textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg);
+  font-family: var(--font-bn-sans);
+  font-size: 13.5px;
+  resize: vertical;
+  margin-bottom: 14px;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  padding: 9px 18px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-bn-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 300;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: var(--shadow);
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Loading Skeleton */
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 14px;
+  color: var(--ink-muted);
+  font-family: var(--font-bn-sans);
+  font-size: 14px;
+}
+.spinner {
+  width: 28px; height: 28px;
+  border: 2.5px solid var(--rule);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Book Switcher Dropdown in Live Library Mode */
+.book-switch-menu {
+  position: fixed;
+  top: calc(var(--topbar-h) + 8px);
+  left: 16px;
+  width: 290px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule-strong);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: var(--shadow);
+  z-index: 150;
+  display: none;
+}
+.book-switch-menu.open { display: block; }
+.bs-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  text-align: left;
+  transition: background-color 0.14s ease;
+}
+.bs-item:hover { background: var(--bg-elev); }
+.bs-item.active { background: var(--accent-soft); }
+.bs-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.bs-t { font-size: 14px; font-weight: 700; }
+.bs-a { font-family: var(--font-bn-sans); font-size: 11px; color: var(--ink-muted); }
+
+/* Responsive */
+@media (max-width: 920px) {
+  .books-grid { grid-template-columns: 1fr; }
+  .lib-analytics-grid { grid-template-columns: 1fr; }
+  .lib-top-controls { position: static; justify-content: center; margin-bottom: 14px; }
+}
+
+@media (max-width: 600px) {
+  .lib-kicker { letter-spacing: 0.04em; font-size: 10.5px; }
+  .lib-kicker::before, .lib-kicker::after { width: 12px; }
+  .books-section-head { flex-direction: column; gap: 4px; }
+  .library-view { padding: 24px 14px 60px; }
+  .book-card { grid-template-columns: 1fr; text-align: center; }
+  .book-cover-slot { margin: 0 auto; width: 150px; }
+  .book-card-stats, .book-card-motifs { justify-content: center; }
+  .book-card-actions { flex-direction: column; }
+  .lib-metric { border-right: none; padding: 6px 14px; }
+  .topbar { padding: 0 10px; }
+  .btn-label { display: none; }
+  .reader-main { padding: 22px 16px 80px; }
+  .folio-card { padding: 22px 18px; min-height: 460px; }
+  .chapter-nav { grid-template-columns: 1fr; }
+  .ch-nav-btn.next { text-align: left; }
+  .para-wrap p { text-align: left; }
+}
+
+@media print {
+  .topbar, .sidebar, .popover, .para-actions, .chapter-nav, .progress-rail, .zen-restore { display: none !important; }
+  .reader-shell { padding-top: 0; }
+  .reader-main { margin-left: 0 !important; padding: 0; }
+  body { background: #fff; color: #000; }
+}
+
+
+/* ============================================================================
+   HYBRID LAYER — Neobrutalism for library, buttons and cards.
+   The reading view (frontispiece, chapters, paragraphs) keeps the editorial base.
+   ============================================================================ */
+:root, [data-theme="paper"] { --nb-bd:#000; --nb-sh:#000; --nb-pop:#FFD93D; --nb-on-pop:#000; --nb-pop2:#8EC5FF; --nb-pink:#FF6B8A; }
+[data-theme="sepia"] { --nb-bd:#2A1F15; --nb-sh:#2A1F15; --nb-pop:#F2B84B; --nb-on-pop:#2A1F15; --nb-pop2:#8FC9B0; --nb-pink:#E8735A; }
+[data-theme="night"] { --nb-bd:#EAE2D6; --nb-sh:#FFD93D; --nb-pop:#FFD93D; --nb-on-pop:#000; --nb-pop2:#6FA8FF; --nb-pink:#FF6B8A; }
+
+/* ---------- Library page: full neobrutalist tokens, scoped so the reader is untouched ---------- */
+.library-view { --bg:#FFFBE0; --bg-elev:#FFEB8A; --bg-card:#fff; --rule:#000; --rule-strong:#000; --ink:#000; --ink-soft:#1F1F1F; --ink-muted:#4A4A4A; --accent:#FF4D6D; --accent-soft:rgba(255,217,61,.55); --mark-bg:#FFD93D; --shadow:6px 6px 0 #000; --shadow-sm:3px 3px 0 #000; color:var(--ink); }
+[data-theme="sepia"] .library-view { --bg:#FFE3A3; --bg-elev:#FFC857; --bg-card:#FFF4D6; --rule:#2A1F15; --rule-strong:#2A1F15; --ink:#1A0F00; --ink-soft:#2E2008; --ink-muted:#5A4521; --accent:#E4572E; --shadow:6px 6px 0 #2A1F15; --shadow-sm:3px 3px 0 #2A1F15; }
+[data-theme="night"] .library-view { --bg:#0E0E16; --bg-elev:#262638; --bg-card:#181824; --rule:#4A4A66; --rule-strong:#EAE2D6; --ink:#F4F2EA; --ink-soft:#DAD7CC; --ink-muted:#A4A1B4; --accent:#FF6B8A; --accent-soft:rgba(255,217,61,.16); --shadow:6px 6px 0 #FFD93D; --shadow-sm:3px 3px 0 #FFD93D; }
+body:has(.library-view) { background-color: #FFFBE0; background-image: radial-gradient(#000 1px, transparent 1.4px); background-size: 22px 22px; }
+[data-theme="sepia"] body:has(.library-view) { background-color: #FFE3A3; background-image: radial-gradient(#2A1F15 1px, transparent 1.4px); }
+[data-theme="night"] body:has(.library-view) { background-color: #0E0E16; background-image: radial-gradient(#3A3A55 1px, transparent 1.4px); }
+
+.library-view { padding-top: 56px; }
+.lib-masthead { background: var(--nb-pop); color: var(--nb-on-pop); border: 3px solid var(--nb-bd); box-shadow: 8px 8px 0 var(--nb-sh); padding: 34px 20px; margin-bottom: 44px; }
+.lib-masthead .lib-subtitle, .lib-masthead .lib-metric-val, .lib-masthead .lib-metric-lbl, .lib-masthead .lib-title { color: var(--nb-on-pop); }
+.lib-kicker { color: var(--nb-on-pop); background: #fff; border: 2px solid var(--nb-bd); padding: 3px 12px; font-weight: 800; }
+[data-theme="night"] .lib-kicker { background: #181824; color: var(--nb-pop); }
+.lib-kicker::before, .lib-kicker::after { display: none; }
+.lib-title { font-family: var(--font-bn-sans); font-weight: 800; letter-spacing: 0; }
+.lib-metrics { border-top: 3px solid var(--nb-bd); }
+.lib-metric { border-right: 2px solid var(--nb-bd); }
+.lib-metric-val { font-weight: 800; }
+
+.global-search-box { border: 3px solid var(--nb-bd); border-radius: 4px; box-shadow: 5px 5px 0 var(--nb-sh); background: var(--bg-card); }
+.global-search-box:focus-within { border-color: var(--nb-bd); box-shadow: 7px 7px 0 var(--nb-pop2); }
+.global-search-results { border: 3px solid var(--nb-bd); border-radius: 4px; box-shadow: 6px 6px 0 var(--nb-sh); }
+.gs-header { border-bottom: 2px solid var(--nb-bd); font-weight: 700; }
+.gs-item { border-radius: 0; border-bottom: 2px dashed var(--rule); }
+.gs-item:hover { background: var(--nb-pop); }
+.gs-item:hover .gs-excerpt, .gs-item:hover .gs-meta { color: var(--nb-on-pop); }
+.gs-dot { border: 2px solid var(--nb-bd); border-radius: 0; }
+.books-section-head { border-bottom: 3px solid var(--nb-bd); }
+.books-section-head h2 { font-weight: 800; font-size: 24px; }
+
+.book-card { border: 3px solid var(--nb-bd); border-radius: 4px; background: var(--bg-card); box-shadow: 8px 8px 0 var(--nb-sh); transition: transform .12s ease, box-shadow .12s ease; }
+.book-card:hover { transform: translate(-3px,-3px); box-shadow: 11px 11px 0 var(--nb-sh); border-color: var(--nb-bd); }
+.book-cover-slot { border: 3px solid var(--nb-bd); border-radius: 0; box-shadow: 5px 5px 0 var(--nb-sh); }
+.book-card-genre, .book-card-title { font-weight: 800; }
+.book-card-stats { border-top: 2px solid var(--nb-bd); border-bottom: 2px solid var(--nb-bd); }
+.motif-chip, .wc-tag { border: 2px solid var(--nb-bd); border-radius: 0; font-weight: 700; color: #000; background: #fff; }
+[data-theme="night"] .motif-chip, [data-theme="night"] .wc-tag { color: #000; }
+.motif-chip:nth-child(3n+1), .wc-tag:nth-child(3n+1) { background: var(--nb-pop); }
+.motif-chip:nth-child(3n+2), .wc-tag:nth-child(3n+2) { background: var(--nb-pop2); }
+.wc-tag:hover { background: var(--nb-pink); border-color: var(--nb-bd); color: #000; }
+.lib-analytics { border: 3px solid var(--nb-bd); border-radius: 4px; background: var(--bg-card); box-shadow: 8px 8px 0 var(--nb-sh); }
+.comp-bar-track { height: 16px; background: var(--bg-card); border: 2px solid var(--nb-bd); border-radius: 0; }
+.comp-bar-fill { border-radius: 0; border-right: 2px solid var(--nb-bd); }
+.lib-footer { border-top: 3px solid var(--nb-bd); }
+.lib-filter-btn.active, [data-theme="night"] .lib-filter-btn.active { background: var(--nb-pop); border-color: var(--nb-bd); color: var(--nb-on-pop); }
+
+/* ---------- Buttons everywhere: pressable, thick border, hard shadow ---------- */
+.icon-btn, .btn-primary, .btn-outline, .lib-filter-btn, .seg-btn, .theme-swatch-btn, .ch-nav-btn, .zen-restore {
+  border: 2px solid var(--nb-bd); border-radius: 4px; box-shadow: 3px 3px 0 var(--nb-sh); font-weight: 700;
+  transition: transform .1s ease, box-shadow .1s ease, background-color .1s ease;
+}
+.icon-btn, .lib-filter-btn, .seg-btn, .ch-nav-btn, .btn-outline { background: var(--bg-card); color: var(--ink); }
+.icon-btn:hover, .btn-primary:hover, .btn-outline:hover, .lib-filter-btn:hover, .seg-btn:hover, .theme-swatch-btn:hover, .ch-nav-btn:hover:not(:disabled) {
+  transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--nb-sh); filter: none;
+}
+.icon-btn:active, .btn-primary:active, .btn-outline:active, .lib-filter-btn:active, .seg-btn:active, .theme-swatch-btn:active, .ch-nav-btn:active:not(:disabled) { transform: translate(3px,3px); box-shadow: 0 0 0 var(--nb-sh); }
+.icon-btn:hover, .btn-outline:hover, .ch-nav-btn:hover:not(:disabled) { background: var(--nb-pop); color: var(--nb-on-pop); border-color: var(--nb-bd); }
+.icon-btn.active, .seg-btn.active { background: var(--nb-pop); color: var(--nb-on-pop); border-color: var(--nb-bd); }
+.ch-nav-btn:hover:not(:disabled) .ch-nav-lbl, .ch-nav-btn:hover:not(:disabled) .ch-nav-title { color: var(--nb-on-pop); }
+.ch-nav-btn:disabled { box-shadow: none; }
+.btn-primary { background: var(--btn-bg, var(--accent)); color: #fff; text-shadow: 1px 1px 0 rgba(0,0,0,.6); }
+.btn-badge { border: 2px solid var(--nb-bd); background: var(--nb-pink); color: #000; font-weight: 800; }
+.zen-restore { background: var(--nb-pop); color: var(--nb-on-pop); }
+.theme-swatch-btn.active { border-color: var(--nb-bd); box-shadow: 4px 4px 0 var(--nb-pink); transform: translate(-1px,-1px); }
+.theme-swatch-btn[data-set-theme="paper"] { background:#FFFBE0; color:#000; }
+.theme-swatch-btn[data-set-theme="sepia"] { background:#F0E4CB; color:#2A1F15; }
+.theme-swatch-btn[data-set-theme="night"] { background:#141210; color:#EAE2D6; }
+.pa-btn:active { transform: none; }
+
+/* ---------- Cards and panels outside the reading text ---------- */
+.note-card, .stat-mini { border: 2px solid var(--nb-bd); border-radius: 0; background: var(--bg-card); box-shadow: 3px 3px 0 var(--nb-sh); }
+.stat-mini:nth-child(4n+1) { background: var(--nb-pop); color: var(--nb-on-pop); }
+.stat-mini:nth-child(4n+1) .stat-mini-lbl { color: var(--nb-on-pop); }
+.stat-mini:nth-child(4n+2) { background: var(--nb-pop2); color: #000; }
+.stat-mini:nth-child(4n+2) .stat-mini-lbl { color: #000; }
+.stat-mini-val { font-weight: 800; }
+.popover, .book-switch-menu, .modal-card { border: 3px solid var(--nb-bd); border-radius: 4px; box-shadow: 6px 6px 0 var(--nb-sh); }
+.toast { background: var(--nb-pop); color: var(--nb-on-pop); border: 3px solid var(--nb-bd); border-radius: 4px; box-shadow: 4px 4px 0 var(--nb-sh); font-weight: 800; }
+.bs-item.active, .bs-item:hover { background: var(--nb-pop); color: var(--nb-on-pop); }
+.bs-item.active .bs-a, .bs-item:hover .bs-a { color: var(--nb-on-pop); }
+.sidebar-tab.active { background: var(--nb-pop); color: var(--nb-on-pop); border-bottom-color: var(--nb-bd); }
+.toc-item.active { background: var(--nb-pop); color: var(--nb-on-pop); border-radius: 0; font-weight: 800; }
+.progress-fill { background: var(--nb-pop2); border-right: 2px solid var(--nb-bd); }
+.progress-rail { height: 6px; border-bottom: 2px solid var(--nb-bd); background: var(--bg-card); }
+.page-jump-box input, .search-input-wrap { border: 2px solid var(--nb-bd); border-radius: 0; }
+
+@media (max-width: 600px) { .lib-masthead, .book-card, .lib-analytics { box-shadow: 5px 5px 0 var(--nb-sh); } .lib-metric { border-right: 0; } }
+@media (prefers-reduced-motion: reduce) { .icon-btn, .btn-primary, .btn-outline, .book-card { transition: none; } }
+@media print { * { box-shadow: none !important; } }
+  </style>
+<style>.poem-stanza p::first-letter{all:unset}</style></head>
+<body>
+  <div id="app"></div>
+  <script>window.__EMBEDDED_BOOK__={"meta":{"slug":"jole-agun","title":"যে জলে আগুন জ্বলে","titleEn":"Je Jole Agun Jwole","author":"হেলাল হাফিজ","authorEn":"Helal Hafiz","year":"","yearEn":"","genre":"কাব্যগ্রন্থ","genreEn":"","sourceFile":"যে-জলে-আগুন-জ্বলে.pdf","accent":"#B0400C","secondary":"#E8A15A","coverBg":"#0f2c44","tagline":"প্রেম, বিরহ আর স্বাধীনতা-উত্তর সময়ের কবিতা।","setting":"বাংলাদেশ","bodyStartPage":5,"colophonNote":"উৎস: www.bengaliebook.com","errata":"","totalPdfPages":49},"stats":{"totalPages":49,"chapters":53,"parts":0,"paragraphs":201,"sentences":275,"words":4804,"uniqueWords":1986,"chars":27260,"avgSentenceLen":17.5,"dialoguePct":9,"readMin":27,"readHours":0.4},"openingExcerpt":"ছিল তা এক অগ্ন্যুৎসব, সেদিন আমি\nসবটুকু বুক রেখেছিলাম স্বয়ংক্রিয় আগ্নেয়াস্ত্রে\nজীবন বাজি ধরেছিলাম প্রেমের নামে\nরক্ত ঋণে স্বদেশ হলো,\nতোমার দিকে চোখ ছিলো না\nজন্মভূমি সেদিন তোমার সতীন ছিলো।","motifs":[{"term":"কিছু","count":43,"dispersion":[0,0,0,0,0,3,1,2,0,0,0,0,0,0,0,0,1,0,0,2,1,2,1,1,0,0,2,0,0,1,0,1,2,3,0,0,0,0,2,0,3,0,0,1,0,1,6,2,1,1,2,1,0]},{"term":"কষ্ট","count":41,"dispersion":[0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,37,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0]},{"term":"মানুষ","count":28,"dispersion":[0,0,0,0,0,0,1,0,0,0,0,0,2,1,0,0,0,0,0,2,0,0,5,0,0,0,3,1,0,1,3,2,0,0,0,1,0,0,3,0,0,0,1,0,0,0,0,2,0,0,0,0,0]},{"term":"কেউ","count":24,"dispersion":[0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,1,0,0,0,6,0,0,0,0,0,0,0,7,0,0,0,0,0,0,0,0,1,0,0]},{"term":"কথা","count":22,"dispersion":[0,0,0,0,0,1,0,0,0,0,5,0,0,0,0,0,0,0,0,0,1,0,5,0,0,0,0,0,0,2,6,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0]},{"term":"তবু","count":18,"dispersion":[1,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,1,0,0,2,0,0,0,0,1,1,1,2,0,1,0,0,0,0,0,1,2,0,0]},{"term":"নিয়ে","count":18,"dispersion":[0,0,1,0,0,1,1,0,0,0,1,1,0,2,0,0,0,1,0,0,1,1,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,1,0,0,2,0,0,0,0,0,0,0,0,0,1,1]},{"term":"মানুষের","count":18,"dispersion":[0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,0,1,0,2,0,0,0,0,0,0,2,0,0,0,1,0,0,0,1,0,0,1,0,1,0,1,0,1,1,1,0,0,0,1,0,0,0,0]}],"topWords":[{"word":"কিছু","count":43},{"word":"কষ্ট","count":41},{"word":"মানুষ","count":28},{"word":"কেউ","count":24},{"word":"কথা","count":22},{"word":"তবু","count":18},{"word":"নিয়ে","count":18},{"word":"মানুষের","count":18},{"word":"দিন","count":18},{"word":"দিয়ে","count":16},{"word":"জীবন","count":15},{"word":"হাত","count":15},{"word":"শুধু","count":15},{"word":"হয়ে","count":15},{"word":"খেলো","count":15},{"word":"বুকে","count":14},{"word":"হয়","count":14},{"word":"কতো","count":14},{"word":"হবো","count":14},{"word":"আসে","count":13},{"word":"পাখি","count":13},{"word":"নারী","count":12}],"parts":[],"chapterIndex":[{"id":1,"title":"অগ্ন্যুৎসব","part":"","startPage":5,"endPage":5,"readMin":1,"dialoguePct":0,"words":117,"paras":5},{"id":2,"title":"অনির্ণীত নারী","part":"","startPage":6,"endPage":6,"readMin":1,"dialoguePct":0,"words":27,"paras":2},{"id":3,"title":"অন্যরকম সংসার","part":"","startPage":6,"endPage":7,"readMin":1,"dialoguePct":0,"words":104,"paras":4},{"id":4,"title":"অমিমাংসিত সন্ধি","part":"","startPage":7,"endPage":7,"readMin":1,"dialoguePct":0,"words":57,"paras":4},{"id":5,"title":"অস্ত্র সমর্পণ","part":"","startPage":8,"endPage":8,"readMin":1,"dialoguePct":0,"words":118,"paras":5},{"id":6,"title":"অহংকার","part":"","startPage":9,"endPage":9,"readMin":1,"dialoguePct":0,"words":60,"paras":3},{"id":7,"title":"আমার কী এসে যাবে","part":"","startPage":9,"endPage":10,"readMin":1,"dialoguePct":20,"words":111,"paras":5},{"id":8,"title":"আমার সকল আয়োজন","part":"","startPage":10,"endPage":11,"readMin":1,"dialoguePct":33,"words":94,"paras":3},{"id":9,"title":"ইচ্ছে ছিলো","part":"","startPage":11,"endPage":11,"readMin":1,"dialoguePct":0,"words":79,"paras":4},{"id":10,"title":"ইদানিং জীবন যাপন","part":"","startPage":12,"endPage":12,"readMin":1,"dialoguePct":0,"words":99,"paras":4},{"id":11,"title":"একটি পতাকা পেলে","part":"","startPage":13,"endPage":13,"readMin":1,"dialoguePct":20,"words":89,"paras":5},{"id":12,"title":"কবি ও কবিতা","part":"","startPage":13,"endPage":14,"readMin":1,"dialoguePct":0,"words":82,"paras":3},{"id":13,"title":"কবিতার কসম খেলাম","part":"","startPage":14,"endPage":15,"readMin":1,"dialoguePct":0,"words":128,"paras":6},{"id":14,"title":"কবুতর","part":"","startPage":15,"endPage":16,"readMin":1,"dialoguePct":0,"words":107,"paras":3},{"id":15,"title":"কে","part":"","startPage":16,"endPage":17,"readMin":1,"dialoguePct":20,"words":108,"paras":5},{"id":16,"title":"কোমল কংক্রিট","part":"","startPage":17,"endPage":17,"readMin":1,"dialoguePct":0,"words":11,"paras":1},{"id":17,"title":"ক্যাকটাস","part":"","startPage":17,"endPage":18,"readMin":1,"dialoguePct":0,"words":79,"paras":3},{"id":18,"title":"ঘরোয়া রাজনীতি","part":"","startPage":18,"endPage":18,"readMin":1,"dialoguePct":0,"words":31,"paras":2},{"id":19,"title":"ডাকাত","part":"","startPage":18,"endPage":19,"readMin":1,"dialoguePct":0,"words":83,"paras":3},{"id":20,"title":"তীর্থ","part":"","startPage":19,"endPage":19,"readMin":1,"dialoguePct":0,"words":67,"paras":3},{"id":21,"title":"তুমি ডাক দিলে","part":"","startPage":20,"endPage":20,"readMin":1,"dialoguePct":0,"words":80,"paras":3},{"id":22,"title":"তৃষ্ণা","part":"","startPage":21,"endPage":21,"readMin":1,"dialoguePct":0,"words":65,"paras":3},{"id":23,"title":"তোমাকেই চাই","part":"","startPage":21,"endPage":22,"readMin":1,"dialoguePct":0,"words":134,"paras":5},{"id":24,"title":"দুঃখের আরেক নাম","part":"","startPage":22,"endPage":23,"readMin":1,"dialoguePct":0,"words":125,"paras":3},{"id":25,"title":"দুঃসময়ে আমার যৌবন","part":"","startPage":23,"endPage":23,"readMin":1,"dialoguePct":0,"words":29,"paras":1},{"id":26,"title":"নাম ভূমিকায়","part":"","startPage":24,"endPage":24,"readMin":1,"dialoguePct":0,"words":70,"paras":5},{"id":27,"title":"নিখুঁত স্ট্র্যাটেজী","part":"","startPage":25,"endPage":25,"readMin":1,"dialoguePct":17,"words":112,"paras":6},{"id":28,"title":"নিরাশ্রয় পাচঁটি আঙুল","part":"","startPage":26,"endPage":26,"readMin":1,"dialoguePct":0,"words":83,"paras":4},{"id":29,"title":"নিষিদ্ধ সম্পাদকীয়","part":"","startPage":27,"endPage":27,"readMin":1,"dialoguePct":0,"words":101,"paras":4},{"id":30,"title":"নেত্রকোনা","part":"","startPage":28,"endPage":28,"readMin":1,"dialoguePct":0,"words":147,"paras":5},{"id":31,"title":"পরানের পাখি","part":"","startPage":29,"endPage":29,"readMin":1,"dialoguePct":100,"words":104,"paras":3},{"id":32,"title":"পৃথক পাহাড়","part":"","startPage":30,"endPage":30,"readMin":1,"dialoguePct":0,"words":50,"paras":4},{"id":33,"title":"প্রতিমা","part":"","startPage":30,"endPage":31,"readMin":1,"dialoguePct":0,"words":114,"paras":6},{"id":34,"title":"প্রত্যাবর্তন","part":"","startPage":31,"endPage":32,"readMin":1,"dialoguePct":40,"words":139,"paras":5},{"id":35,"title":"প্রস্থান","part":"","startPage":33,"endPage":33,"readMin":1,"dialoguePct":0,"words":105,"paras":3},{"id":36,"title":"ফেরীঅলা","part":"","startPage":33,"endPage":34,"readMin":1,"dialoguePct":17,"words":134,"paras":6},{"id":37,"title":"বাম হাত তোমাকে দিলাম","part":"","startPage":35,"endPage":35,"readMin":1,"dialoguePct":0,"words":94,"paras":3},{"id":38,"title":"বেদনা বোনের মত","part":"","startPage":36,"endPage":36,"readMin":1,"dialoguePct":0,"words":112,"paras":4},{"id":39,"title":"ব্যবধান","part":"","startPage":37,"endPage":37,"readMin":1,"dialoguePct":0,"words":103,"paras":4},{"id":40,"title":"ভূমিহীন কৃষকের গান","part":"","startPage":37,"endPage":38,"readMin":1,"dialoguePct":0,"words":80,"paras":4},{"id":41,"title":"মানবানল","part":"","startPage":38,"endPage":38,"readMin":1,"dialoguePct":0,"words":45,"paras":2},{"id":42,"title":"যাতায়াত","part":"","startPage":39,"endPage":40,"readMin":1,"dialoguePct":0,"words":133,"paras":7},{"id":43,"title":"যার যেখানে জায়গা","part":"","startPage":40,"endPage":40,"readMin":1,"dialoguePct":25,"words":97,"paras":4},{"id":44,"title":"যুগল জীবনী","part":"","startPage":40,"endPage":41,"readMin":1,"dialoguePct":100,"words":141,"paras":3},{"id":45,"title":"যেভাবে সে এলো","part":"","startPage":42,"endPage":42,"readMin":1,"dialoguePct":0,"words":84,"paras":6},{"id":46,"title":"রাখাল","part":"","startPage":43,"endPage":43,"readMin":1,"dialoguePct":0,"words":97,"paras":4},{"id":47,"title":"রাডার","part":"","startPage":44,"endPage":44,"readMin":1,"dialoguePct":0,"words":77,"paras":4},{"id":48,"title":"লাবণ্যের লতা","part":"","startPage":45,"endPage":45,"readMin":1,"dialoguePct":33,"words":91,"paras":3},{"id":49,"title":"শামুক","part":"","startPage":46,"endPage":46,"readMin":1,"dialoguePct":100,"words":47,"paras":1},{"id":50,"title":"সম্প্রদান","part":"","startPage":46,"endPage":47,"readMin":1,"dialoguePct":25,"words":63,"paras":4},{"id":51,"title":"হিজলতলীর সুখ","part":"","startPage":47,"endPage":47,"readMin":1,"dialoguePct":100,"words":122,"paras":1},{"id":52,"title":"হিরণবালা","part":"","startPage":48,"endPage":48,"readMin":1,"dialoguePct":0,"words":100,"paras":4},{"id":53,"title":"হৃদয়ের ঋণ","part":"","startPage":49,"endPage":49,"readMin":1,"dialoguePct":0,"words":75,"paras":4}],"chapters":[{"id":1,"title":"অগ্ন্যুৎসব","part":"","startPage":5,"endPage":5,"blocks":[{"k":"p","pg":5,"t":"ছিল তা এক অগ্ন্যুৎসব, সেদিন আমি\nসবটুকু বুক রেখেছিলাম স্বয়ংক্রিয় আগ্নেয়াস্ত্রে\nজীবন বাজি ধরেছিলাম প্রেমের নামে\nরক্ত ঋণে স্বদেশ হলো,\nতোমার দিকে চোখ ছিলো না\nজন্মভূমি সেদিন তোমার সতীন ছিলো।","format":"verse"},{"k":"p","pg":5,"t":"আজকে আবার জীবন আমার ভিন্ন স্বপ্নে অংকুরিত অগ্ন্যুৎসবে\nতোমাকে চায় শুধুই তোমায়।","format":"verse"},{"k":"p","pg":5,"t":"রঙিন শাড়ির হলুদ পাড়ে ঋতুর প্লাবন নষ্ট করে\nভর দুপুরে শুধুই কেন হাত বেঁধেছো বুক ঢেকেছো\nযুঁই চামেলী বেলীর মালায়,\nআমার বুকে সেদিন যেমন আগুন ছিলো\nভিন্নভাবে জ্বলছে আজও,\nতবু সবই ব্যর্থ হবে\nতুমি কেবল যুঁই চামেলী বেলী ফুলেই মগ্ন হলে।","format":"verse"},{"k":"p","pg":5,"t":"তার চেয়ে আজ এসো দু’জন জাহিদুরের গানের মতন\nহৃদয় দিয়ে বোশেখ ডাকি, দু’জীবনেই বোশেখ আনি।\nজানো হেলেন, আগুন দিয়ে হোলি খেলায় দারুন আরাম\nখেলবো দু’জন এই শপথে\nএসো স্ব-কাল শুদ্ধ করি দুর্বিনীত যৌবনেরে।","format":"verse"},{"k":"p","pg":5,"t":"৮.১২.৭২","format":"verse"}],"wordCount":117,"paraCount":5,"readMin":1,"dialoguePct":0},{"id":2,"title":"অনির্ণীত নারী","part":"","startPage":6,"endPage":6,"blocks":[{"k":"p","pg":6,"t":"নারী কি নদীর মতো\nনারী কি পুতুল,\nনারী কি নীড়ের নাম\nটবে ভুল ফুল।","format":"verse"},{"k":"p","pg":6,"t":"নারী কি বৃক্ষ কোনো\nনা কোমল শিলা,\nনারী কি চৈত্রের চিতা\nনিমীলিত নীলা।","format":"verse"}],"wordCount":27,"paraCount":2,"readMin":1,"dialoguePct":0},{"id":3,"title":"অন্যরকম সংসার","part":"","startPage":6,"endPage":7,"blocks":[{"k":"p","pg":6,"t":"এই তো আবার যুদ্ধে যাবার সময় এলো\nআবার আমার যুদ্ধে খেলার সময় হলো\nএবার রানা তোমায় নিয়ে আবার আমি যুদ্ধে যাবো\nএবার যুদ্ধে জয়ী হলে গোলাপ বাগান তৈরী হবে।","format":"verse"},{"k":"p","pg":6,"t":"হয় তো দু’জন হারিয়ে যাবো ফুরিয়ে যাবো\nতবুও আমি যুদ্ধে যাবো তবু তোমায় যুদ্ধে নেবো\nঅন্যরকম সংসারেতে গোলাপ বাগান তৈরী করে\nহারিয়ে যাবো আমরা দু’জন ফুরিয়ে যাবো।","format":"verse"},{"k":"p","pg":6,"t":"স্বদেশ জুড়ে গোলাপ বাগান তৈরী করে\nলাল গোলাপে রক্ত রেখে গোলাপ কাঁটায় আগুন রেখে\nআমরা দু’জন হয় তো রানা মিশেই যাবো মাটির সাথে।","format":"verse"},{"k":"p","pg":7,"t":"মাটির সথে মিশে গিয়ে জৈবসারে গাছ বাড়াবো\nফুল ফোটাবো, গোলাপ গোলাপ স্বদেশ হবে\nতোমার আমার জৈবসারে। তুমি আমি থাকবো তখন\nঅনেক দূরে অন্ধকারে, অন্যরকম সংসারেতে।","format":"verse"}],"wordCount":104,"paraCount":4,"readMin":1,"dialoguePct":0},{"id":4,"title":"অমিমাংসিত সন্ধি","part":"","startPage":7,"endPage":7,"blocks":[{"k":"p","pg":7,"t":"তোমাকে শুধু তোমাকে চাই, পাবো?\nপাই বা না পাই এক জীবনে তোমার কাছেই যাবো।","format":"verse"},{"k":"p","pg":7,"t":"ইচ্ছে হলে দেখতে দিও, দেখো\nহাত বাড়িয়ে হাত চেয়েছি রাখতে দিও, রেখো","format":"verse"},{"k":"p","pg":7,"t":"অপূণতায় নষ্টে-কষ্টে গেলো\nএতোটা কাল, আজকে যদি মাতাল জোয়ার এলো\nএসো দু’জন প্লাবিত হই প্রেমে\nনিরাভরণ সখ্য হবে যুগল-স্নানে নেমে।","format":"verse"},{"k":"p","pg":7,"t":"থাকবো ব্যাকুল শর্তবিহীন নত\nপরস্পরের বুকের কাছে মুগ্ধ অভিভূত।","format":"verse"}],"wordCount":57,"paraCount":4,"readMin":1,"dialoguePct":0},{"id":5,"title":"অস্ত্র সমর্পণ","part":"","startPage":8,"endPage":8,"blocks":[{"k":"p","pg":8,"t":"মারণাস্ত্র মনে রেখো ভালোবাসা তোমার আমার।\nনয় মাস বন্ধু বলে জেনেছি তোমাকে, কেবল তোমাকে।\nবিরোধী নিধন শেষে কতোদিন অকারণে\nতাঁবুর ভেতরে ঢুকে দেখেছি তোমাকে বারবার কতোবার।","format":"verse"},{"k":"p","pg":8,"t":"মনে আছে, আমার জ্বালার বুক\nতোমার কঠিন বুকে লাগাতেই গর্জে উঠে তুমি\nবিস্ফোরণে প্রকম্পিত করতে আকাশ, আমাদের ভালবাসা\nমুহূর্তেই লুফে নিত অত্যাচারী শত্রুর নি:শ্বাস।","format":"verse"},{"k":"p","pg":8,"t":"মনে পড়ে তোমার কঠিন নলে তন্দ্রাতুর কপালের\nমধ্যভাগ রেখে, বুকে রেখে হাত\nকেটে গেছে আমাদের জঙ্গলের কতো কালো রাত!\nমনে আছে, মনে রেখো\nআমাদের সেই সব প্রেম-ইতিহাস।","format":"verse"},{"k":"p","pg":8,"t":"অথচ তোমাকে আজ সেই আমি কারাগারে\nসমর্পণ করে, ফিরে যাচ্ছি ঘরে\nমানুষকে ভালোবাসা ভালোবাসি বলে।","format":"verse"},{"k":"p","pg":8,"t":"যদি কোনোদিন আসে আবার দুর্দিন,\nযেদিন ফুরাবে প্রেম অথবা হবে না প্রেম মানুষে মানুষে\nভেঙে সেই কালো কারাগার\nআবার প্রণয় হবে মারণাস্ত্র তোমার আমার।","format":"verse"}],"wordCount":118,"paraCount":5,"readMin":1,"dialoguePct":0},{"id":6,"title":"অহংকার","part":"","startPage":9,"endPage":9,"blocks":[{"k":"p","pg":9,"t":"বুকের সীমান্ত বন্ধ তুমিই করেছো\nখুলে রেখেছিলাম অর্গল,\nআমার যুগল চোখে ছিলো মানবিক খেলা\nতুমি শুধু দেখেছো অনল।","format":"verse"},{"k":"p","pg":9,"t":"তুমি এসেছিলে কাছে, দূরেও গিয়েছো যেচে\nফ্রিজ শটে স্থির হয়ে আছি,\nতুমি দিয়েছিলে কথা, অপারগতার ব্যথা\nসব কিছু বুকে নিয়ে বাঁচি।","format":"verse"},{"k":"p","pg":9,"t":"উথাল পাথাল করে সব কিছু ছুঁয়ে যাই\nকোনো কিছু ছোঁয় না আমাকে,\nতোলপাড় নিজে তুলে নিদারুণ খেলাচ্ছলে\nদিয়ে যাই বিজয় তোমাকে।","format":"verse"}],"wordCount":60,"paraCount":3,"readMin":1,"dialoguePct":0},{"id":7,"title":"আমার কী এসে যাবে","part":"","startPage":9,"endPage":10,"blocks":[{"k":"p","pg":9,"t":"আমি কি নিজেই কোন দূর দ্বীপবাসী এক আলাদা মানুষ?\nনাকি বাধ্যতামূলক আজ আমার প্রস্থান,\nতবে কি বিজয়ী হবে সভ্যতার অশ্লীল স্লোগান?","format":"verse"},{"k":"p","pg":9,"t":"আমি তো গিয়েছি জেনে প্রণয়ের দারুণ আকালে\nনীল নীল বনভূমি ভেতরে জন্মালে\nকেউ কেউ চলে যায়, চলে যেতে হয়\nঅবলীলাক্রমে কেউ বেছে নেয় পৃথক প্লাবন,\nকেউ কেউ এইভাবে চলে যায় বুকে নিয়ে ব্যাকুল আগুন।","format":"verse"},{"k":"p","pg":10,"t":"আমার কী এসে যাবে, কিছু মৌল ব্যবধান ভালোবেসে\nজীবন উড়ালে একা প্রিয়তম দ্বীপের উদ্দেশ্যে।","format":"verse"},{"k":"p","pg":10,"t":"নষ্ট লগ্ন গেলে তুমিই তো দীর্ঘশ্বাস ছেড়ে\nসুকঠিন কংক্রিটে জীবনের বাকি পথ হেঁটে যেতে যেতে\nবারবার থেমে যাবে জানি\n‘আমি’ ভেবে একে-তাকে দেখে।\nতুমিই তো অসময়ে অন্ধকারে\nঅন্তরের আরতির ঘৃতের আগুনে পুড়বে নির্জনে।","format":"verse"},{"k":"p","pg":10,"t":"আমাকে পাবে না খুঁজে, কেঁদে-কেটে, মামুলী ফাল্‌গুনে।","format":"verse"}],"wordCount":111,"paraCount":5,"readMin":1,"dialoguePct":20},{"id":8,"title":"আমার সকল আয়োজন","part":"","startPage":10,"endPage":11,"blocks":[{"k":"p","pg":10,"t":"আমাকে দুঃখের শ্লোক কে শোনাবে?\nকে দেখাবে আমাকে দুঃখের চিহ্ন কী এমন,\nদুঃখ তো আমার সেই জন্ম থেকে জীবনের\nএকমাত্র মৌলিক কাহিনী।","format":"verse"},{"k":"p","pg":10,"t":"আমার শৈশব বলে কিছু নেই\nআমার কৈশোর বলে কিছু নেই,\nআছে শুধু বিষাদের গহীন বিস্তার।\nদুঃখ তো আমার হাত–হাতের আঙুন–আঙুলের নখ\nদুঃখের নিখুঁত চিত্র এ কবির আপাদমস্তক।","format":"verse"},{"k":"p","pg":11,"t":"আমার দুঃখ আছে কিন্তু আমি দুখী নই,\nদুঃখ তো সুখের মতো নীচ নয়, যে আমাকে দুঃখ দেবে।\nআমার একেকটি দুঃখ একেকটি দেশলাই কাঠির মতন,\nঅবয়ব সাজিয়েছে ভয়ঙ্কর সুন্দরের কালো কালো অগ্নিতিলকে,\nপাঁজরের নাম করে ওসব সংগোপনে\nসাজিয়ে রেখেছি আমি সেফ্‌টি-ম্যাচের মতো বুকে।","format":"verse"}],"wordCount":94,"paraCount":3,"readMin":1,"dialoguePct":33},{"id":9,"title":"ইচ্ছে ছিলো","part":"","startPage":11,"endPage":11,"blocks":[{"k":"p","pg":11,"t":"ইচ্ছে ছিলো তোমাকে সম্রাজ্ঞী করে সাম্রাজ্য বাড়াবো\nইচ্ছে ছিলো তোমাকেই সুখের পতাকা করে\nশান্তির কপোত করে হৃদয়ে উড়াবো।","format":"verse"},{"k":"p","pg":11,"t":"ইচ্ছে ছিলো সুনিপূণ মেকআপ-ম্যানের মতো\nসূর্যালোকে কেবল সাজাবো তিমিরের সারাবেলা\nপৌরুষের প্রেম দিয়ে তোমাকে বাজাবো, আহা তুমুল বাজাবো।","format":"verse"},{"k":"p","pg":11,"t":"ইচ্ছে ছিলো নদীর বক্ষ থেকে জলে জলে শব্দ তুলে\nরাখবো তোমার লাজুক চঞ্চুতে,\nজন্মাবধি আমার শীতল চোখ\nতাপ নেবে তোমার দু’চোখে।","format":"verse"},{"k":"p","pg":11,"t":"ইচ্ছে ছিল রাজা হবো\nতোমাকে সাম্রাজ্ঞী করে সাম্রাজ্য বাড়াবো,\nআজ দেখি রাজ্য আছে\n  রাজা আছে\n  ইচ্ছে আছে,\nশুধু তুমি অন্য ঘরে।","format":"verse"}],"wordCount":79,"paraCount":4,"readMin":1,"dialoguePct":0},{"id":10,"title":"ইদানিং জীবন যাপন","part":"","startPage":12,"endPage":12,"blocks":[{"k":"p","pg":12,"t":"আমার কষ্টেরা বেশ ভালোই আছেন,\nপ্রাত্যহিক সব কাজ ঠিক-ঠাক করে চলেছেন\nখাচ্ছেন-দাচ্ছেন, অফিসে যাচ্ছেন,\nপ্রেসক্লাবে আড্ডাও দিচ্ছেন।","format":"verse"},{"k":"p","pg":12,"t":"মাঝে মাঝে কষ্টেরা আমার\nসারাটা বিকেল বসে দেখেন মৌসুমী খেলা,\nগোল স্টেডিয়াম যেন হয়ে যায় নিজেই কবিতা।","format":"verse"},{"k":"p","pg":12,"t":"আজকাল আমার কষ্টেরা বেশ ভালোই থাকেন,\nঅঙ্কুরোদ্‌গম প্রিয় এলোমেলো যুবকের\nঅতৃপ্ত মানুষের শুশ্রূষা করেন। বিরোধী দলের ভুল\nমিছিলের শোভা দেখে হাসেন তুমুল,\nক্লান্তিতে গভীর রাতে ঘরহীন ঘরেও ফেরেন,\nনির্জন নগরে তারা কতিপয় নাগরিক যেন\nকতো কথোপকথনে কাটান বাকিটা রাত,\nঅবশেষে কিশোরীর বুকের মতন সাদা ভোরবেলা\nঅধিক ক্লান্তিতে সব ঘুমিয়ে পড়েন।","format":"verse"},{"k":"p","pg":12,"t":"আমার কষ্টেরা বেশ ভালোই আছেন, মোটামুটি সুখেই আছেন।\nপ্রিয় দেশবাসী;\nআপনারা কেমন আছেন?","format":"verse"}],"wordCount":99,"paraCount":4,"readMin":1,"dialoguePct":0},{"id":11,"title":"একটি পতাকা পেলে","part":"","startPage":13,"endPage":13,"blocks":[{"k":"p","pg":13,"t":"কথা ছিলো একটি পতাকা পেলে\nআমি আর লিখবো না বেদনার অঙ্কুরিত কষ্টের কবিতা","format":"verse"},{"k":"p","pg":13,"t":"কথা ছিলো একটি পতাকা পেলে\nভজন গায়িকা সেই সন্ন্যাসিনী সবিতা মিস্ট্রেস\nব্যর্থ চল্লিশে বসে বলবেন,–‘পেয়েছি, পেয়েছি’।","format":"verse"},{"k":"p","pg":13,"t":"কথা ছিলো একটি পতাকা পেলে\nপাতা কুড়োনির মেয়ে শীতের সকালে\nওম নেবে জাতীয় সংগীত শুনে পাতার মর্মরে।","format":"verse"},{"k":"p","pg":13,"t":"কথা ছিলো একটি পতাকা পেলে\nভূমিহীন মনুমিয়া গাইবে তৃপ্তির গান জ্যৈষ্ঠে-বোশেখে,\nবাঁচবে যুদ্ধের শিশু সসন্মানে সাদা দুধে-ভাতে।","format":"verse"},{"k":"p","pg":13,"t":"কথা ছিলো একটি পতাকা পেলে\nআমাদের সব দুঃখ জমা দেবো যৌথ-খামারে,\nসম্মিলিত বৈজ্ঞানিক চাষাবাদে সমান সুখের ভাগ\nসকলেই নিয়ে যাবো নিজের সংসারে।","format":"verse"}],"wordCount":89,"paraCount":5,"readMin":1,"dialoguePct":20},{"id":12,"title":"কবি ও কবিতা","part":"","startPage":13,"endPage":14,"blocks":[{"k":"p","pg":13,"t":"কবির জীবন খেয়ে জীবন ধারণ করে\nকবিতা এমন এক পিতৃঘাতী শব্দের শরীর,\nকবি তবু সযত্নে কবিতাকে লালন করেন,\nযেমন যত্নে রাখে তীর\nজেনে-শুনে সব জল ভয়াল নদীর।","format":"verse"},{"k":"p","pg":14,"t":"সর্বভূক এ কবিতা কবির প্রভাত খায়\nদুপুর সন্ধ্যা খায়, অবশেষে\nনিশীথে তাকায় যেন বয়ঃসন্ধিকালের কিশোরী,\nকবিকে মাতাল করে\nশুরু হয় চারু তোলপাড়,\nযেন এক নির্জন বনের কোনো হরিণের লন্ডভন্ড খেলা\nনিজেরই ভিতরে নিয়ে সুবাসের শুদ্ধ কস্তুরী।","format":"verse"},{"k":"p","pg":14,"t":"কবির কষ্ট দিয়ে কবিতা পুষ্ট হয়\nউজ্জ্বলতা বাড়ায় বিবেক,\nমানুষের নামে বাড়ে কবিতার পরমায়ু\nঅমরতা উভয়ের অনুগত হয়।","format":"verse"}],"wordCount":82,"paraCount":3,"readMin":1,"dialoguePct":0},{"id":13,"title":"কবিতার কসম খেলাম","part":"","startPage":14,"endPage":15,"blocks":[{"k":"p","pg":14,"t":"আমি আর আহত হবো না,\nকোনো কিছুতেই আমি শুধু আর আহত হবো না।","format":"verse"},{"k":"p","pg":14,"t":"যে নদী জলের ভারে হারাতো প্লাবনে\nএখন শ্রাবণে সেই জলের নদীর বুকে\nজলাভাবে হাহাকার দেখে আমি আহত হবো না।","format":"verse"},{"k":"p","pg":14,"t":"সবুজ সবুজ মাঠ চিরে চিরে\nকৃষকের রাখালের পায়ে গড়া দু’পায়া পথের বুকে\nআজ সেই সরল সুন্দর সব মানুষের চিতা দেখে\nআহত হবো না, আর শুধু আহত হবো না।","format":"verse"},{"k":"p","pg":15,"t":"বৃক্ষ হারালে তার সবুজ পিরান, মৃত্তিকার ফুরালে সুঘ্রাণ,\nকষ্টের ইস্কুল হলে পুষ্পিত বাগান, আমি আহত হবো না।","format":"verse"},{"k":"p","pg":15,"t":"পাখি যদি না দেয় উড়াল, না পোড়ে আগুন,\nঅদ্ভুত বন্ধ্যা হলে উর্বরা ফাগুন, আমি আহত হবো না।","format":"verse"},{"k":"p","pg":15,"t":"মানুষ না বোঝে যদি আরেক মানুষ\nআমি আহত হবো না, আহত হবো না।\nকবিতার কসম খেলাম আমি শোধ নেবো সুদে ও আসলে,\nএবার নিহত হবো\nওসবের কোনো কিছুতেই তবু শুধু আর আহত হবো না।","format":"verse"}],"wordCount":128,"paraCount":6,"readMin":1,"dialoguePct":0},{"id":14,"title":"কবুতর","part":"","startPage":15,"endPage":16,"blocks":[{"k":"p","pg":15,"t":"প্রতীক্ষায় থেকো না আমার\nআমি আসবো না, থাকলো কথার কবুতর\nকখনো বাইষ্যা মাসে পেয়ে অবসর\nনিতান্তই জানতে ইচ্ছে হলে আমার খবর\nপাখিকে জিজ্ঞেস করো নিরিবিলি,\nপক্ষপাতহীন পাখি বিস্তারিত সংবাদ জানাবে\nকী কী ব্যথা এবং আর্দ্রতা\nরেখেছে দখল করে আশৈশব আমার একালা,\nআমি কতো একা,\nকতোখানি ক্ষত আর ক্ষতি নিয়ে\nবেদনার অনুকূলে প্রবাহিত আমার জীবন।","format":"verse"},{"k":"p","pg":16,"t":"নিপুণ সন্ধান করো\nপাখির চঞ্চুতে-চোখে-কোমল পালকে\nআমার বিস্তার আর বিন্যাসের কারুকাজ পাবে,\nকী আমার আকাঙ্ক্ষিত গঠন প্রণালী আর\nআমার কী রাজনীতি কবুতর জানে।","format":"verse"},{"k":"p","pg":16,"t":"জীবন যাপনে কতো মানবিক,\nকবিতায় কতোটা মানুষ,\nপরিপাটি নির্দোষ সন্ত্রাস নিয়ে\nআমি কতো বিনীত বিদ্রোহী,\nপাখিকে জিজ্ঞেস করো সব জেনে যাবে\nঅবিকল আমার মতন করে কবুতর নির্ভুল জানাবে।","format":"verse"}],"wordCount":107,"paraCount":3,"readMin":1,"dialoguePct":0},{"id":15,"title":"কে","part":"","startPage":16,"endPage":17,"blocks":[{"k":"p","pg":16,"t":"বেরিয়ে যে আসে সে তো এভাবেই আসে,\nদুর্বিনীত ধ্রুপদী টংকার তুলে\nলন্ডভন্ড করে চলে আসে মৌলিক ভ্রমণে, পথে\nপ্রচলিত রীতি-নীতি কিচ্ছু মানে না।","format":"verse"},{"k":"p","pg":16,"t":"আমি এক সেরকম উত্থানের অনুপম কাহিনী শুনেছি।","format":"verse"},{"k":"p","pg":16,"t":"এমন অনমনীয় পৃথক ভ্রমণে সেই পরিব্রাজকের\nঅনেক অবর্ণনীয় অভিমান থাকে,\nটসটসে রসাল ফলের মতো ক্ষত আর\nব্যক্তিগত ক্ষয়-ক্ষতি থাকে। তাকে তুমুল শাসায়\nমূলচ্যুত মানুষের ভুল ভালোবাসা, রাজনীতি,\nপক্ষপাতদুষ্ট এক স্টাফ রিপোর্টার। আর তার সহগামী\nসব পাখিদের ঈর্ষার আকাশে ভাসে ব্যর্থতার কিচির-মিচির।","format":"verse"},{"k":"p","pg":17,"t":"এতো প্রতিকূলতায় গতি পায় নিষ্ঠাবান প্রেমিক শ্রমিক,\nআমি এক সে রকম পথিকের প্রতিকৃতি নির্ভূল দেখেছি।","format":"verse"},{"k":"p","pg":17,"t":"ইদানিং চারদিকে সমস্বরে এক প্রশ্ন,–কে? কে? কে?\nবেরিয়ে যে আসে সে তো এই পথে এইভাবে আসে, নিপুণ ভঙ্গিতে।","format":"verse"}],"wordCount":108,"paraCount":5,"readMin":1,"dialoguePct":20},{"id":16,"title":"কোমল কংক্রিট","part":"","startPage":17,"endPage":17,"blocks":[{"k":"p","pg":17,"t":"জলের আগুনে পুড়ে হয়েছি কমল,\nকী দিয়ে মুছবে বলো আগুনের জল।","format":"verse"}],"wordCount":11,"paraCount":1,"readMin":1,"dialoguePct":0},{"id":17,"title":"ক্যাকটাস","part":"","startPage":17,"endPage":18,"blocks":[{"k":"p","pg":17,"t":"দারুন আলাদা একা অভিমানী এই ক্যাকটাস।\nযেন কোন বোবা রমণীর সখী ছিলো দীর্ঘকাল\nকিংবা আজন্ম শুধু দেখেছে আকাল\nএরকম ভাব-ভঙ্গি তার।\nধ্রুপদী আঙিনা ব্যাপী\nকন্টকিত হাহাকার আর অবহেলা,\nযেন সে উদ্ভিদ নয়\nতাকালেই মনে হয় বিরান কারবালা।","format":"verse"},{"k":"p","pg":18,"t":"হয় তো কেটেছে তার মায়া ও মমতাহীন সজল শৈশব\nঅথবা গিয়েছে দিন\nএলোমেলো পরিচর্যাহীন এক রঙিন কৈশোর,\nনাকি সে আমার মত খুব ভালোবেসে\nপুড়েছে কপাল তার আকালের এই বাংলাদেশে।","format":"verse"},{"k":"p","pg":18,"t":"বোকা উদ্ভিদ তবে কি\nমানুষের কাছে প্রেম চেয়েছিলো?\nচেয়েছিলো আরো কিছু বেশি।","format":"verse"}],"wordCount":79,"paraCount":3,"readMin":1,"dialoguePct":0},{"id":18,"title":"ঘরোয়া রাজনীতি","part":"","startPage":18,"endPage":18,"blocks":[{"k":"p","pg":18,"t":"ব্যর্থ হয়ে থাকে যদি প্রণয়ের এতো আয়োজন,\nআগামী মিছিলে এসো\nস্লোগানে স্লোগানে হবে কথোপকথন।","format":"verse"},{"k":"p","pg":18,"t":"আকালের এই কালে সাধ হলে পথে ভালোবেসো,\nধ্রুপদী পিপাসা নিয়ে আসো যদি\nলাল শাড়িটা তোমার পড়ে এসো।","format":"verse"}],"wordCount":31,"paraCount":2,"readMin":1,"dialoguePct":0},{"id":19,"title":"ডাকাত","part":"","startPage":18,"endPage":19,"blocks":[{"k":"p","pg":18,"t":"তুমি কে হ?\nসোনালী ছনের বাড়ি তছনছ করে রাতে\nনির্বিচারে ঢুকে গেলে অন্দর-মহলে\nবেগানা পুরুষ, লাজ-শরমের মাথা খেয়ে\nতুমি কে হে?","format":"verse"},{"k":"p","pg":19,"t":"তোমাকে তো কখনো দেখিনি আগে এ তল্লাটে\nমারী ও মড়কে, ঝড়ে, কাঙ্ক্ষিত বিদ্রোহে।\nআমাদের যুদ্ধের বছরে\nভিন্ গেরামের কতো মানুষের পদচারণায়\nএ বাড়ি মুখর ছিলো, তোমাকে দেখিনি ত্রি-সীমায়।","format":"verse"},{"k":"p","pg":19,"t":"চতুর বণিক তুমি আঁধারে নেমেছো এই বানিজ্য ভ্রমণে,\nকে জানে কী আছে পাড়া-পড়শীর মনে!\nলোভে আর লালসায় অবশেষে আগন্তুক সর্বস্ব হারাবে,\nকেন না প্রভাত হলে চারদিকে মানুষের ঢল নেমে যাবে।","format":"verse"}],"wordCount":83,"paraCount":3,"readMin":1,"dialoguePct":0},{"id":20,"title":"তীর্থ","part":"","startPage":19,"endPage":19,"blocks":[{"k":"p","pg":19,"t":"কেন নাড়া দিলে?\nনাড়ালেই নড়ে না অনেক কিছু\nতবু কেন এমন নাড়ালে?\nপৃথিবীর তিন ভাগ সমান দু’চোখ যার\nতাকে কেন একমাস শ্রাবণ দেখালে!","format":"verse"},{"k":"p","pg":19,"t":"এক ওভাবে নাড়ালে?\nযেটুকু নড়ে না তুমুলভাবে ভেতরে বাহিরে\nকেন তাকে সেটুকু নাড়ালে?","format":"verse"},{"k":"p","pg":19,"t":"ভয় দেখালেই ভয় পায় না অনেকে,\nতবু তাকে সে ভয় দেখালে?\nযে মানুষ জীবনের সব ক’টি শোক-দ্বীপে গেছে,\nসব কিছু হারিয়েই সে মানুষ\nহারাবার ভয় হারিয়েছে,\nতার পর তীর্থ হয়েছে।","format":"verse"}],"wordCount":67,"paraCount":3,"readMin":1,"dialoguePct":0},{"id":21,"title":"তুমি ডাক দিলে","part":"","startPage":20,"endPage":20,"blocks":[{"k":"p","pg":20,"t":"একবার ডাক দিয়ে দেখো আমি কতোটা কাঙাল,\nকতো হুলুস্থূল অনটন আজম্ন ভেতরে আমার।","format":"verse"},{"k":"p","pg":20,"t":"তুমি ডাক দিলে\nনষ্ঠ কষ্ঠ সব নিমিষেই ঝেড়ে মুছে\nশব্দের অধিক দ্রুত গতিতে পৌছুবো\nপরিণত প্রণয়ের উৎসমূল ছোঁব\nপথে এতোটুকু দেরিও করবো না।\nতুমি ডাক দিলে\nসীমাহীন খাঁ খাঁ নিয়ে মরোদ্যান হবো,\nতুমি রাজি হলে\nযুগল আহলাদে এক মনোরম আশ্রম বানাবো।","format":"verse"},{"k":"p","pg":20,"t":"একবার আমন্রণ পেলে\nসব কিছু ফেলে\nতোমার উদ্দেশে দেবো উজাড় উড়াল,\nঅভয়ারণ্য হবে কথা দিলে\nলোকালয়ে থাকবো না আর\nআমরণ পাখি হয়ে যাবো, -খাবো মৌনতা তোমার","format":"verse"}],"wordCount":80,"paraCount":3,"readMin":1,"dialoguePct":0},{"id":22,"title":"তৃষ্ণা","part":"","startPage":21,"endPage":21,"blocks":[{"k":"p","pg":21,"t":"কোনো প্রাপ্তিই পূর্ণ প্রাপ্তি নয়\nকোনো প্রাপ্তির দেয় না পূর্ণ তৃপ্তি\nসব প্রাপ্তি ও তৃপ্তি লালন করে\nগোপনে গহীনে তৃষ্ণা তৃষ্ণা তৃষ্ণা।","format":"verse"},{"k":"p","pg":21,"t":"আমার তো ছিলো কিছু না কিছু যে প্রাপ্য\nআমার তো ছিলো কাম্য স্বল্প তৃপ্তি\nঅথচ এ পোড়া কপালের ক্যানভাসে\nআজন্ম শুধু শুন্য শুন্য শুন্য।","format":"verse"},{"k":"p","pg":21,"t":"তবে বেঁচে আছি একা নিদারুণ সুখে\nঅনাবিষ্কৃত আকাঙ্ক্ষা নিয়ে বুকে\nঅবর্ণনীয় শুশ্রূষাহীন কষ্টে\nযায় যায় দিন ক্লান্ত ক্লান্ত ক্লান্ত।","format":"verse"}],"wordCount":65,"paraCount":3,"readMin":1,"dialoguePct":0},{"id":23,"title":"তোমাকেই চাই","part":"","startPage":21,"endPage":22,"blocks":[{"k":"p","pg":21,"t":"আমি এখন অন্য মানুষ ভিন্ন ভাবে কথা বলি\nকথার ভেতর অকথিত অনেক কথা জড়িয়ে ফেলি\nএবং চলি পথ বেপথে যখন তখন।","format":"verse"},{"k":"p","pg":21,"t":"আমি এখন ভিন্ন মানুষ অন্যভাবে কথা বলি\nকথার ভেতর অনেক কথা লুকিয়ে ফেলি,\nকথার সাথে আমার এখন তুমুল খেলা\nউপযুক্ত সংযোজনে জীর্ণ-শীর্ণ শব্দমালা\nব্যঞ্জনা পায় আমার হাতে অবলীলায়,\nঠিক জানি না পারস্পরিক খেলাধূলায়\nকখন কে যে কাকে খেলায়।","format":"verse"},{"k":"p","pg":22,"t":"অপুষ্টিতে নষ্ট প্রাচীন প্রেমের কথা যত্রতত্র কীর্তন আমার\nমাঝে মধ্যে প্রণয় বিহীন সভ্যতাকে কচি প্রেমের পত্র লিখি\nযেমন লেখে বয়ঃসন্ধি-কালের মানুষ নিশীথ জেগে।","format":"verse"},{"k":"p","pg":22,"t":"আমি এখন অন্য মানুষ ভিন্নভাবে চোখ তুলে চাই\nখুব আলাদা ভাবে তাকাই\nজন্মাবধি জলের যুগল কলস দেখাই,\nভেতরে এক তৃতীয় চোখ রঞ্জনালোয় কর্মরত\nসব কিছু সে সঠিকভাবে সবটা দেখে এবং দারুণ প্রণয় কাতর।","format":"verse"},{"k":"p","pg":22,"t":"আমি এখন আমার ভেতর অন্য মানুষ গঠন করে সংগঠিত,\nবীর্যবান এক ভিন্ন গোলাপ এখন কসম খুব প্রয়োজন।","format":"verse"}],"wordCount":134,"paraCount":5,"readMin":1,"dialoguePct":0},{"id":24,"title":"দুঃখের আরেক নাম","part":"","startPage":22,"endPage":23,"blocks":[{"k":"p","pg":22,"t":"আমাকে স্পর্শ করো, নিবিড় স্পর্শ করো নারী।\nঅলৌকিক কিছু নয়,\nনিতান্তই মানবিক যাদুর মালিক তুমি\nতোমার স্পর্শেই শুধু আমার উদ্ধার।","format":"verse"},{"k":"p","pg":22,"t":"আমাকে উদ্ধার করো পাপ থেকে,\nপঙ্কিলতা থেকে, নিশ্চিত পতন থেকে।\nনারী তুমি আমার ভিতরে হও প্রবাহিত দুর্বিনীত নদীর মতন,\nমিলেমিশে একাকার হয়ে এসো বাঁচি\nনিদারুণ দুঃসময়ে বড়ো বেশি অসহায় একা পড়ে আছি।\nতুমুল ফাল্‌গুন যায়, ডাকে না কোকিল কোনো ডালে,\nআকস্মিক দু’একটা কুহু কুহু আর্তনাদ\nপৃথিবীকে উপহাস করে।\nএকদিন কোকিলেরো সুসময় ছিলো, আজ তারা\nআমার মতোই বেশ দুঃসময়ে আছে\nপাখিদের নীলাকাশ বিষাক্ত হয়ে গেছে সভ্যতার অশ্লীল বাতাসে।","format":"verse"},{"k":"p","pg":23,"t":"এখন তুমিই বলো নারী\nতোমার উদ্যান ছাড়া আমি আর কোথায় দাঁড়াবো।\nআমাকে দাঁড়াতে দাও বিশুদ্ধ পরিপূর্ণতায়,\nব্যাকুল শুশ্রুষা দিয়ে আমাকে উদ্ধার করো\nনারী তুমি শৈল্পিক তাবিজ,\nএতোদিন নারী ও রমনীহীন ছিলাম বলেই ছিলো\nদুঃখের আরেক নাম হেলাল হাফিজ।","format":"verse"}],"wordCount":125,"paraCount":3,"readMin":1,"dialoguePct":0},{"id":25,"title":"দুঃসময়ে আমার যৌবন","part":"","startPage":23,"endPage":23,"blocks":[{"k":"p","pg":23,"t":"মানব জন্মের নামে হবে কলঙ্ক হবে\nএরকম দুঃসময়ে আমি যদি মিছিলে না যাই,\nউত্তর পুরুষে ভীরু কাপুরুষের উপমা হবো\nআমার যৌবন দিয়ে এমন দুর্দিনে আজ\nশুধু যদি নারীকে সাজাই।","format":"verse"}],"wordCount":29,"paraCount":1,"readMin":1,"dialoguePct":0},{"id":26,"title":"নাম ভূমিকায়","part":"","startPage":24,"endPage":24,"blocks":[{"k":"p","pg":24,"t":"তাকানোর মতো করে তাকালেই চিনবে আমাকে।","format":"verse"},{"k":"p","pg":24,"t":"আমি মানুষের ব্যকরণ\nজীবনের পুষ্পিত বিজ্ঞান\nআমি সভ্যতার শুভ্রতার মৌল উপাদান,\nআমাকে চিনতেই হবে\nতাকালেই চিনবে আমাকে।","format":"verse"},{"k":"p","pg":24,"t":"আমাকে না চেনা মানে\nমাটি আর মানুষের প্রেমের উপমা সেই\nঅনুপম যুদ্ধকে না চেনা।","format":"verse"},{"k":"p","pg":24,"t":"আমাকে না চেনা মানে\nসকালের শিশির না চেনা,\nঘাসফুল, রাজহাঁস, উদ্ভিত না চেনা।","format":"verse"},{"k":"p","pg":24,"t":"গাভিন ক্ষেতের ঘ্রাণ, জলের কসম, কাক\nপলিমাটি চেনা মানে আমাকেই চেনা।\nআমাকে চেনো না?\nআমি তোমাদের ডাক নাম, উজাড় যমুনা।","format":"verse"}],"wordCount":70,"paraCount":5,"readMin":1,"dialoguePct":0},{"id":27,"title":"নিখুঁত স্ট্র্যাটেজী","part":"","startPage":25,"endPage":25,"blocks":[{"k":"p","pg":25,"t":"পতন দিয়েই আমি পতন ফেরাবো বলে\nমনে পড়ে একদিন জীবনের সবুজ সকালে\nনদীর উলটো জলে সাঁতার দিয়েছিলাম।","format":"verse"},{"k":"p","pg":25,"t":"পতন দিয়েই আমি পতন ফেরাবো বলে\nএকদিন যৌবনের শৈশবেই\nযৌবনকে বাজি ধরে\nজীবনের অসাধারণ স্কেচ এঁকেছিলাম।","format":"verse"},{"k":"p","pg":25,"t":"শরীরের শিরা ও ধমনী থেকে লোহিত কণিকা দিয়ে আঁকা\nমারাত্মক উজ্জ্বল রঙের সেই স্কেচে\nএখনো আমার দেখো কী নিখুঁত নিটোল স্ট্র্যাটেজী।","format":"verse"},{"k":"p","pg":25,"t":"অথচ পালটে গেলো কতো কিছু,–রাজনীতি,\nসিংহাসন, সড়কের নাম, কবিতার কারুকাজ,\nকিশোরী হেলেন।","format":"verse"},{"k":"p","pg":25,"t":"কেবল মানুষ কিছু এখনো মিছিলে, যেন পথে-পায়ে\nনিবিড় বন্ধনে তারা ফুরাবে জীবন।","format":"verse"},{"k":"p","pg":25,"t":"তবে কি মানুষ আজ আমার মতন\nনদীর উলটো জলে দিয়েছে সাঁতার,\nতবে কি তাদের সব লোহিত কণিকা\nএঁকেছে আমার মতো স্কেচ,\nতবে কি মানুষ চোখে মেখেছে স্বপন\nপতন দিয়েই আজ ফেরাবে পতন।","format":"verse"}],"wordCount":112,"paraCount":6,"readMin":1,"dialoguePct":17},{"id":28,"title":"নিরাশ্রয় পাচঁটি আঙুল","part":"","startPage":26,"endPage":26,"blocks":[{"k":"p","pg":26,"t":"নিরাশ্রয় পাচঁটি আঙুল তুমি নির্দ্বিধায়\nঅলংকার করে নাও, এ আঙুল ছলনা জানে না।\nএকবার তোমার নোলক, দুল, হাতে চুড়ি\nকটিদেশে বিছা করে অলংকৃত হতে দিলে\nবুঝবে হেলেন, এ আঙুল সহজে বাজে না।","format":"verse"},{"k":"p","pg":26,"t":"একদিন একটি বেহালা নিজেকে বাজাবে বলে\nআমার আঙুলে এসে দেখেছিলো\nতার বিষাদের চেয়ে বিশাল বিস্তৃতি,\nআমি তাকে চলে যেতে বলিনি তবুও\nফিরে গিয়েছিলো সেই বেহালা সলাজে।","format":"verse"},{"k":"p","pg":26,"t":"অসহায় একটি অঙ্গুরী\nকনিষ্ঠা আঙুলে এসেই বলেছিলো ঘর,\nঅবশেষে সেও গেছে সভয়ে সলাজে।","format":"verse"},{"k":"p","pg":26,"t":"ওরা যাক, ওরা তো যাবেই\nওদের আর দুঃখ কতোটুকু? ওরা কি মানুষ?","format":"verse"}],"wordCount":83,"paraCount":4,"readMin":1,"dialoguePct":0},{"id":29,"title":"নিষিদ্ধ সম্পাদকীয়","part":"","startPage":27,"endPage":27,"blocks":[{"k":"p","pg":27,"t":"এখন যৌবন যার মিছিলে যাবার তার শ্রেষ্ঠ সময়\nএখন যৌবন যার যুদ্ধে যাবার তার শ্রেষ্ঠ সময়\nমিছিলের সব হাত\nকন্ঠ\nপা এক নয় ।","format":"verse"},{"k":"p","pg":27,"t":"সেখানে সংসারী থাকে, সংসার বিরাগী থাকে,\nকেউ আসে রাজপথে সাজাতে সংসার ।\nকেউ আসে জ্বালিয়ে বা জ্বালাতে সংসার\nশাশ্বত শান্তির যারা তারাও যুদ্ধে আসে\nঅবশ্য আসতে হয় মাঝে মধ্যে\nঅস্তিত্বের প্রগাঢ় আহ্বানে,\nকেউ আবার যুদ্ধবাজ হয়ে যায় মোহরের প্রিয় প্রলোভনে\nকোনো কোনো প্রেম আছে প্রেমিককে খুনী হতে হয় ।","format":"verse"},{"k":"p","pg":27,"t":"যদি কেউ ভালোবেসে খুনী হতে চান\nতাই হয়ে যান\nউৎকৃষ্ট সময় কিন্তু আজ বয়ে যায় ।","format":"verse"},{"k":"p","pg":27,"t":"এখন যৌবন যার মিছিলে যাবার তার শ্রেষ্ঠ সময়\nএখন যৌবন যার যুদ্ধে যাবার তার শ্রেষ্ঠ সময় ।","format":"verse"}],"wordCount":101,"paraCount":4,"readMin":1,"dialoguePct":0},{"id":30,"title":"নেত্রকোনা","part":"","startPage":28,"endPage":28,"blocks":[{"k":"p","pg":28,"t":"কতো দিন তোমাকে দেখি না\nতুমি ভালো আছো? সুখে আছো? বোন নেত্রকোনা।","format":"verse"},{"k":"p","pg":28,"t":"আমাকে কি চিনতে পেরেছো? আমি\nছিলাম তোমার এক আদরের নাগরিক নিকট-আত্মীয়\nআমাদের বড়ো বেশি মাখামাখি ছিলো,\nতারপর কী থেকে কী হলো\nআভাইগা কপাল শুধু বিচ্ছেদের বিষে নীল হলো।","format":"verse"},{"k":"p","pg":28,"t":"দোহাই লক্ষ্মী মেয়ে কোন দিন জিজ্ঞেস করো না\nআমি কেন এমন হলাম জানতে চেয়ো না\nকী এমন অভিমানে আমাদের এতো ব্যবধান,\nকতোটা বিশৃংখলা নিয়ে আমি ছিমছাম সন্নাসী হলাম।","format":"verse"},{"k":"p","pg":28,"t":"কিছু কথা অকথিত থেকে যায়\nবেদনার সব কথা মানুষ বলে না, রমনী-কাতর\nসবিতা সেনের সূতী শাড়িও জানে না\nসোনালী অনল আর কতো জল দিদির ভেতর।","format":"verse"},{"k":"p","pg":28,"t":"কেউ কি তাকিয়ে থাকে নিষ্পলক দাঁড়িয়ে প্রাঙ্গণে?\nকারো কি তোলপাড় ওঠে ট্রেনের হুইসেল শুনে মনে?\nতোমার মাটির রসে পরিপুষ্ট বৃক্ষ ফুল।\nমগড়ার ক্ষীণ কলরোল\nঅমল কোমল এক মানুষের প্রতীক্ষায় থাক বা না থাক,\nতুমি আছো আমার মজ্জায় আর মগজের কোষে অনুক্ষণ,\nযে রকম ক্যামোফ্লাজ করে খুব ওতোপ্রোতভাবে থাকে\nজীবনের পাশাপাশি অদ্ভুত মরণ।","format":"verse"}],"wordCount":147,"paraCount":5,"readMin":1,"dialoguePct":0},{"id":31,"title":"পরানের পাখি","part":"","startPage":29,"endPage":29,"blocks":[{"k":"p","pg":29,"t":"পরানের পাখি তুমি একবার সেই কথা কও,\nআমার সূর্যের কথা, কাঙ্খিত দিনের কথা,\nসুশোভন স্বপ্নের কথাটা বলো,–শুনুক মানুষ।","format":"verse"},{"k":"p","pg":29,"t":"পরানের পাখি তুমি একবার সেই কথা কও,\nঅলক্ষ্যে কবে থেকে কোমল পাহাড়ে বসে\nএতোদিন খুঁটে খুঁটে খেয়েছো আমাকে আর\nকতো কোটি দিয়েছো ঠোকর,\nবিষে বিষে নীল হয়ে গেছি, শুশ্রূষায়\nএখনো কী ভাবে তবু শুভ্রতা পুষেছি তুমি দেখাও না\nপাখি তুমি তোমাকে দেখাও,–দেখুক মানুষ।","format":"verse"},{"k":"p","pg":29,"t":"পরানের পাখি তুমি একবার সেই কথা কও,\nসময় পাবে না বেশি চতুর্দিক বড়ো টলোমলো\nপরানের পাখি তুমি শেষবার শেষ কথা বলো,\nআমার ভেতরে থেকে আমার জীবন খেয়ে কতোটুকু\nযোগ্য হয়েছো, ভূ-ভাগ কাঁপিয়ে বেসামাল\nকবে পাখি দেবেই উড়াল, দাও,–শিখুক মানুষ।","format":"verse"}],"wordCount":104,"paraCount":3,"readMin":1,"dialoguePct":100},{"id":32,"title":"পৃথক পাহাড়","part":"","startPage":30,"endPage":30,"blocks":[{"k":"p","pg":30,"t":"আমি আর কতোটুকু পারি ?","format":"verse"},{"k":"p","pg":30,"t":"কতোটুকু দিলে বলো মনে হবে দিয়েছি তোমায়,\nআপাতত তাই নাও যতোটুকু তোমাকে মানায়।","format":"verse"},{"k":"p","pg":30,"t":"ওইটুকু নিয়ে তুমি বড় হও,\nবড় হতে হতে কিছু নত হও\nনত হতে হতে হবে পৃথক পাহাড়,\nমাটি ও মানুষ পাবে, পেয়ে যাবে ধ্রুপদী আকাশ।","format":"verse"},{"k":"p","pg":30,"t":"আমি আর কতোটুকু পারি ?\nএর বেশি পারেনি মানুষ।","format":"verse"}],"wordCount":50,"paraCount":4,"readMin":1,"dialoguePct":0},{"id":33,"title":"প্রতিমা","part":"","startPage":30,"endPage":31,"blocks":[{"k":"p","pg":30,"t":"প্রেমের প্রতিমা তুমি, প্রণয়ের তীর্থ আমার।","format":"verse"},{"k":"p","pg":30,"t":"বেদনার করুণ কৈশোর থেকে তোমাকে সাজাবো বলে\nভেঙেছি নিজেকে কী যে তুমুল উল্লাসে অবিরাম\nতুমি তার কিছু কি দেখেছো?","format":"verse"},{"k":"p","pg":30,"t":"একদিন এই পথে নির্লোভ ভ্রমণে\nমৌলিক নির্মাণ চেয়ে কী ব্যাকুল স্থপতি ছিলাম,\nকেন কালিমা না ছুঁয়ে শুধু তোমাকেই ছুঁলাম\nওসবের কতোটা জেনেছো?","format":"verse"},{"k":"p","pg":31,"t":"শুনেছি সুখেই বেশ আছো, কিছু ভাঙচুর আর\nতোলপাড় নিয়ে আজ আমিও সচ্ছল, টলমল\nঅনেক কষ্টের দামে জীবন গিয়েছে জেনে\nমূলতই ভালোবাসা মিলনে মলিন হয়, বিরহে উজ্জ্বল।","format":"verse"},{"k":"p","pg":31,"t":"এ আমার মোহ বলো, খেলা বলো\nঅবৈধ মুদ্রার মতো অচল আকাঙ্ক্ষা কিংবা\nযা খুশী তা বলো,\nসে আমার সোনালি গৌরব\nনারী, সে আমার অনুপম প্রেম।","format":"verse"},{"k":"p","pg":31,"t":"তুমি জানো, পাড়া-প্রতিবেশী জানে পাইনি তোমাকে,\nঅথচ রয়েছো তুমি এই কবি সন্নাসীর ভোগে আর ত্যাগে।","format":"verse"}],"wordCount":114,"paraCount":6,"readMin":1,"dialoguePct":0},{"id":34,"title":"প্রত্যাবর্তন","part":"","startPage":31,"endPage":32,"blocks":[{"k":"p","pg":31,"t":"প্রত্যাবর্তনের পথে\nকিছু কিছু ‘কস্ট্‌লি’ অতীত থেকে যায়।\nকেউ ফেরে, কেউ কেউ কখনো ফেরে না।\nকেউ ফিরে এসে কিছু পায়,\nমৌলিক প্রেমিক আর কবি হলে অধিক হারায়।","format":"verse"},{"k":"p","pg":31,"t":"তবু ফেরে, কেউ তো ফেরেই,\nআর জীবনের পক্ষে দাঁড়ায়,\nভালোবাসা যাকে খায় এইভাবে সবটুকু খায়।","format":"verse"},{"k":"p","pg":31,"t":"প্রত্যাবর্তনের প্তহে\nপিতার প্রস্থান থেকে,\nথাকে প্রণয়ের প্রাথমিক স্কুল,\nমাতার মলিন স্মৃতি ফোটায় ধ্রুপদী হুল,\nযুদ্ধোত্তর মানুষের মূল্যবোধ পালটায় তুমুল,\nনেতা ভুল,\nবাগানে নষ্ট ফুল,\nঅকথিত কথার বকুল\nবছর পাঁচেক বেশ এ্যানাটমিক ক্লাশ করে বুকে।","format":"verse"},{"k":"p","pg":32,"t":"প্রত্যাবর্তনের পথে\nভেতরে ক্ষরণ থাকে লাল-নীল প্রতিনিয়তই,\nতাহকে প্রেসক্লাব–কার্ডরুম, রঙিন জামার শোক,\nথাকে সুখী স্টেডিয়াম,\nউদ্‌গ্রীব হয়ে থাকে অভিজাত বিপনী বিতান,\nবাথরুম, নগরীর নিয়ন্ত্রিত আঁধারের বার,\nথাকে অসুস্থ সচ্ছলতা, দীর্ঘ রজনী\nথাকে কোমল কিশোর,\nপ্রত্যাবর্তনের পথে দুঃসময়ে এইভাবে\nমূলত বিদ্রোহ করে বেহালার সুর।","format":"verse"},{"k":"p","pg":32,"t":"তারপর ফেরে, তবু ফেরে, কেউ তো ফেরেই,\nআর জীবনের পক্ষে দাঁড়ায়,\nভালোবাসা যাকে খায় এইভাবে সবটুকু খায়।","format":"verse"}],"wordCount":139,"paraCount":5,"readMin":1,"dialoguePct":40},{"id":35,"title":"প্রস্থান","part":"","startPage":33,"endPage":33,"blocks":[{"k":"p","pg":33,"t":"এখন তুমি কোথায় আছো কেমন আছো, পত্র দিয়ো।\nএক বিকেলে মেলায় কেনা খামখেয়ালী তাল পাখাটা\nখুব নিশীথে তোমার হাতে কেমন আছে, পত্র দিয়ো।\nক্যালেন্ডারের কোন পাতাটা আমার মতো খুব ব্যথিত\nডাগর চোখে তাকিয়ে থাকে তোমার দিকে, পত্র দিয়ো।\nকোন কথাটা অষ্টপ্রহর কেবল বাজে মনের কানে\nকোন স্মৃতিটা উস্কানি দেয় ভাসতে বলে প্রেমের বানে\nপত্র দিয়ো, পত্র দিয়ো।","format":"verse"},{"k":"p","pg":33,"t":"আর না হলে যত্ন করে ভুলেই যেয়ো, আপত্তি নেই।\nগিয়ে থাকলে আমার গেছে, কার কী তাতে?\nআমি না হয় ভালোবেসেই ভুল করেছি ভুল করেছি,\nনষ্ট ফুলের পরাগ মেখে\nপাঁচ দুপুরের নির্জনতা খুন করেছি, কী আসে যায়?","format":"verse"},{"k":"p","pg":33,"t":"এক জীবনে কতোটা আর নষ্ট হবে,\nএক মানবী কতোটা আর কষ্ট দেবে!","format":"verse"}],"wordCount":105,"paraCount":3,"readMin":1,"dialoguePct":0},{"id":36,"title":"ফেরীঅলা","part":"","startPage":33,"endPage":34,"blocks":[{"k":"p","pg":33,"t":"কষ্ট নেবে কষ্ট\nহরেক রকম কষ্ট আছে\nকষ্ট নেবে কষ্ট !","format":"verse"},{"k":"p","pg":34,"t":"লাল কষ্ট নীল কষ্ট কাঁচা হলুদ রঙের কষ্ট\nপাথর চাপা সবুজ ঘাসের সাদা কষ্ট,\nআলোর মাঝে কালোর কষ্ট\n‘মালটি-কালার’ কষ্ট আছে\nকষ্ট নেবে কষ্ট ।","format":"verse"},{"k":"p","pg":34,"t":"ঘরের কষ্ট পরেরর কষ্ট পাখি এবং পাতার কষ্ট\nদাড়ির কষ্ট\nচোখের বুকের নখের কষ্ট,\nএকটি মানুষ খুব নীরবে নষ্ট হবার কষ্ট আছে\nকষ্ট নেবে কষ্ট ।","format":"verse"},{"k":"p","pg":34,"t":"প্রেমের কষ্ট ঘৃণার কষ্ট নদী এবং নারীর কষ্ট\nঅনাদর ও অবহেলার তুমুল কষ্ট,\nভুল রমণী ভালোবাসার\nভুল নেতাদের জনসভার\nহাইড্রোজনে দুইটি জোকার নষ্ট হবার কষ্ট আছে\nকষ্ট নেবে কষ্ট ।","format":"verse"},{"k":"p","pg":34,"t":"দিনের কষ্ট রাতের কষ্ট\nপথের এবং পায়ের কষ্ট\nঅসাধারণ করুণ চারু কষ্ট ফেরীঅলার কষ্ট\nকষ্ট নেবে কষ্ট ।","format":"verse"},{"k":"p","pg":34,"t":"আর কে দেবে আমি ছাড়া\nআসল শোভন কষ্ট,\nকার পুড়েছে জন্ম থেকে কপাল এমন\nআমার মত ক’জনের আর\nসব হয়েছে নষ্ট,\nআর কে দেবে আমার মতো হৃষ্টপুষ্ট কষ্ট ।","format":"verse"}],"wordCount":134,"paraCount":6,"readMin":1,"dialoguePct":17},{"id":37,"title":"বাম হাত তোমাকে দিলাম","part":"","startPage":35,"endPage":35,"blocks":[{"k":"p","pg":35,"t":"এই নাও বাম হাত তোমাকে দিলাম।\nএকটু আদর করে রেখো, চৈত্রে বোশেখে\nখরা আর ঝড়ের রাত্রিতে মমতায় সেবা ওশুশ্রূষা দিয়ে\nবুকে রেখো, ঢেকে রেখো, দুর্দিনে যত্ন নিও\nসুখী হবে তোমার সন্তান।","format":"verse"},{"k":"p","pg":35,"t":"এই নাও বাম হাত তোমাকে দিলাম।\nও বড়ো কষ্টের হাত, দেখো দেখো অনাদরে কী রকম\nশীর্ণ হয়েছে, ভুল আদরের ক্ষত সারা গায়ে\nলেপ্টে রয়েছে, পোড়া কপালের হাত\nমাটির মমতা চেয়ে\nসম্পদের সুষম বন্টন চেয়ে\nমানুষের ত্রাণ চেয়ে\nজন্মাবধি কপাল পুড়েছে,\nওকে আর আহত করো না, কষ্ট দিও না\nওর সুখে সুখী হবে তোমার সন্তান।","format":"verse"},{"k":"p","pg":35,"t":"কিছুই পারিনি দিতে, এই নাও বাম হাত তোমাকে দিলাম।","format":"verse"}],"wordCount":94,"paraCount":3,"readMin":1,"dialoguePct":0},{"id":38,"title":"বেদনা বোনের মত","part":"","startPage":36,"endPage":36,"blocks":[{"k":"p","pg":36,"t":"একদিন আয়নার সামনে দাঁড়িয়ে দেখলাম\nশুধু আমাকেই দেখা যায়,\nআলোর প্রতিফলন প্রতিসরণের নিয়ম না জানা আমি\nসেই থেকে আর কোনদিন আয়না দেখি না।","format":"verse"},{"k":"p","pg":36,"t":"জননীর জৈবসারে বর্ধিত বৃক্ষের নিচে\nকাঁদতাম যখন দাঁড়িয়ে\nসজল শৈশবে, বড়ো সাধ হতো\nআমিও কবর হয়ে যাই,\nবহুদিন হলো আমি সেরকম কবর দেখি না\nকবরে স্পর্ধিত সেই একই বৃক্ষ আমাকে দেখে না।","format":"verse"},{"k":"p","pg":36,"t":"কারুকার্যময় চারু ঘরের নমুনা দিয়ে\nএকদিন ভরা ছিল আমার দু’রেটিনার সীমিত সীমানা,\nঅথচ তেমন কোনো সীমাবদ্ধতাকে আর কখন মানি না।","format":"verse"},{"k":"p","pg":36,"t":"কী দারুণ বেদনা আমাকে তড়িতাহতের মতো কাঁপালো তুমুল\nক্ষরণের লাল স্রোত আজন্ম পুরোটা ভেতর উল্টে পাল্টে খেলো,\nনাকি অলক্ষ্যে এভাবেই\nএলোমেলো আমাকে পাল্টালো, নিপুণ নিষ্ঠায়\nবেদনার নাম করে বোন তার শুশ্রূষায়\nযেন আমাকেই সংগোপনে যোগ্য করে গেলো।","format":"verse"}],"wordCount":112,"paraCount":4,"readMin":1,"dialoguePct":0},{"id":39,"title":"ব্যবধান","part":"","startPage":37,"endPage":37,"blocks":[{"k":"p","pg":37,"t":"অতো বেশ নিকটে এসো না, তুমি পুড়ে যাবে,\nকিছুটা আড়াল কিছু ব্যবধান থাকা খুব ভালো।\nবিদ্যুত সুপারিবাহী দু’টি তার\nবিজ্ঞানসম্মত ভাবে যতোটুকু দূরে থাকে\nতুমি ঠিক ততোখানি নিরাপদ কাছাকাছি থেকো,\nসমূহ বিপদ হবে এর বেশী নিকটে এসো না।","format":"verse"},{"k":"p","pg":37,"t":"মানুষ গিয়েছে ভূলে কী কী তার মৌল উপাদান।\nতাদের ভেতরে আজ বৃক্ষের মতন সেই সহনশীলতা নেই,\nধ্রুপদী স্নিগ্ধতা নেই, নদীর মৌনতা নিয়ে মুগ্ধ মানুষ\nকল্যাণের দিকে আর প্রবাহিত হয় না এখন।","format":"verse"},{"k":"p","pg":37,"t":"আজকাল অধঃপতনের দিকে সুপারসনিক গতি মানুষের\nসঙ্গত সীমানা ছেড়ে অদ্ভুত নগরে যেন হিজরতের প্রতিযোগিতা।","format":"verse"},{"k":"p","pg":37,"t":"তবু তুমি কাছে যেতে চাও? কার কাছে যাবে?\nপশু-পাখিদের কিছু নিতে তুমুল উল্লাসে যেন\nবসবাস করে আজ কুলীন মানুষ।","format":"verse"}],"wordCount":103,"paraCount":4,"readMin":1,"dialoguePct":0},{"id":40,"title":"ভূমিহীন কৃষকের গান","part":"","startPage":37,"endPage":38,"blocks":[{"k":"p","pg":37,"t":"দুই ইঞ্চি জায়গা হবে?\nবহুদিন চাষাবাদ করিনা সুখের।","format":"verse"},{"k":"p","pg":37,"t":"মাত্র ইঞ্চি দুই জমি চাই\nএর বেশী কখনো চাবো না,\nযুক্তিসঙ্গত এই জৈবনিক দাবি খুব বিজ্ঞানসম্মত\nতবু ওটুকু পাবো না\nএমন কী অপরাধ কখন করেছি!","format":"verse"},{"k":"p","pg":38,"t":"ততোটা উর্বর আর সুমসৃণ না হলেও ক্ষতি নেই\nক্ষোভ নেই লাবন্যের পুষ্টিহীনতায়,\nযাবতীয় সার ও সোহাগ দিয়ে\nএকনিষ্ঠ পরিচর্যা দিয়ে\nযোগ্য করে নেবো তাকে কর্মিষ্ঠ কৃষকের মত।","format":"verse"},{"k":"p","pg":38,"t":"একদিন দিন চলে যাবে মৌসুম ফুরাবে,\nজরা আর খরায় পীড়িত খাঁ খাঁ\nঅকর্ষিত ওলো জমি\nকেঁদে-কেটে কৃষক পাবে না।","format":"verse"}],"wordCount":80,"paraCount":4,"readMin":1,"dialoguePct":0},{"id":41,"title":"মানবানল","part":"","startPage":38,"endPage":38,"blocks":[{"k":"p","pg":38,"t":"আগুন আর কতোটুকু পোড়ে ?\nসীমাবদ্ধ ক্ষয় তার সীমিত বিনাশ,\nমানুষের মতো আর অতো নয় আগুনের সোনালি সন্ত্রাস।","format":"verse"},{"k":"p","pg":38,"t":"আগুন পোড়ালে তবু কিছু রাখে\nকিছু থাকে,\nহোক না তা শ্যামল রঙ ছাই,\nমানুষে পোড়ালে আর কিছুই রাখে না\nকিচ্ছু থাকে না,\nখাঁ খাঁ বিরান, আমার কিছু নাই।","format":"verse"}],"wordCount":45,"paraCount":2,"readMin":1,"dialoguePct":0},{"id":42,"title":"যাতায়াত","part":"","startPage":39,"endPage":40,"blocks":[{"k":"p","pg":39,"t":"কেউ জানে না আমার কেন এমন হলো।","format":"verse"},{"k":"p","pg":39,"t":"কেন আমার দিন কাটে না রাত কাটে না\nরাত কাটে তো ভোর দেখি না\nকেন আমার হাতের মাঝে হাত থাকে না কেউ জানেনা।","format":"verse"},{"k":"p","pg":39,"t":"নষ্ট রাখীর কষ্ট নিয়ে অতোটা পথ একলা এলাম\nপেছন থেকে কেউ বলেনি করুণ পথিক\nদুপুর রোদে গাছের নিচে একটু বসে জিরিয়ে নিও,\nকেই বলেনি ভালো থেকো সুখেই থেকো\nযুগল চোখে জলের ভাষায় আসার সময় কেউ বলেনি\nমাথার কসম আবার এসো","format":"verse"},{"k":"p","pg":39,"t":"জন্মাবধি ভেতরে এক রঙিন পাখি কেঁদেই গেলো\nশুনলো না কেউ ধ্রুপদী ডাক,\nচৈত্রাগুনে জ্বলে গেলো আমার বুকের গেরস্থালি\nবললো না কেউ তরুন তাপস এই নে চারু শীতল কলস।","format":"verse"},{"k":"p","pg":39,"t":"লন্ডভন্ড হয়ে গেলাম তবু এলাম।","format":"verse"},{"k":"p","pg":39,"t":"ক্যাঙ্গারু তার শাবক নিয়ে যেমন করে বিপদ পেরোয়\nআমিও ঠিক তেমনি করে সভ্যতা আর শুভ্রতাকে বুকে নিয়েই দুঃসময়ে এতোটা পথ\nএকলা এলাম শুশ্রূষাহীন।","format":"verse"},{"k":"p","pg":40,"t":"কেউ ডাকেনি তবু এলাম, বলতে এলাম ভালোবাসি।","format":"verse"}],"wordCount":133,"paraCount":7,"readMin":1,"dialoguePct":0},{"id":43,"title":"যার যেখানে জায়গা","part":"","startPage":40,"endPage":40,"blocks":[{"k":"p","pg":40,"t":"ভোলায়া ভালায়া আর কথা দিয়া কতোদিন ঠাগাইবেন মানুষ\nভাবছেন অহনো তাদের অয় নাই হুঁশ।\nগোছায়া গাছায়া লন বেশি দিন পাইবেন না সময়\nআলামত দেখতাছি মানুষের অইবোই জয়।","format":"verse"},{"k":"p","pg":40,"t":"কলিমুদ্দিনের পোলা চিডি দিয়া জানাইছে,–‘ভাই\nআইতাছি টাউন দেখতে একসাথে আমরা সবাই,\nনগরের ধাপ্‌পাবাজ মানুষেরে কইও রেডি অইতে\nবেদম মাইরের মুখে কতোক্ষণ পারবো দাঁড়াইতে।’","format":"verse"},{"k":"p","pg":40,"t":"টিকেট ঘরের ছাদে বিকালে দাঁড়ায়ে যখন যা খুশি যারা কন\nকোনো দিন খোঁজ লইছেন গ্রামের লোকের সোজা মন\nকী কী চায়, কতোখানি চায়\nকয়দিন খায় আর কয়বেলা না খায়া কাটায়।","format":"verse"},{"k":"p","pg":40,"t":"রাইত অইলে অমুক ভবনে বেশ আনাগোনা, খুব কানাকানি,\nআমিও গ্রামের পোলা চুত্‌মারানি গাইল দিতে জানি।","format":"verse"}],"wordCount":97,"paraCount":4,"readMin":1,"dialoguePct":25},{"id":44,"title":"যুগল জীবনী","part":"","startPage":40,"endPage":41,"blocks":[{"k":"p","pg":40,"t":"আমি ছেড়ে যেতে চাই, কবিতা ছাড়ে না।\nবলে,–‘কি নাগর\nএতো সহজেই যদি চলে যাবে\nতবে কেন ঘর বেঁধেছিলে উদ্ধাস্তু ঘর,\nকেন করেছিলে চারু বেদনার এতো আয়োজন।\nশৈশব কৈশোর থেকে যৌবনের কতো প্রয়োজন\nউপেক্ষার ‘ডাস্টবিনে’ ফেলে\nমনে আছে সে-ই কবে\nচাদরের মতো করে নির্দ্বিধায় আমাকে জড়ালে,\nআমি বাল্য-বিবাহিতা বালিকার মতো\nঅস্পষ্ট দু’চোখ তুলে নির্নিমেষে তাকিয়েছিলাম\nঅপরিপক্ক তবু সন্মতি সূচক মাথা নাড়িয়েছিলাম\nঅতোশতো না বুঝেই বিশ্বাসের দুই হাত বাড়িয়েছিলাম,\nছেলেখেলাচ্ছলে\nসেই থেকে অনাদরে, এলোমেলো\nতোমার কষ্টের সাথে শর্তহীন সখ্য হয়েছিলো,\nতোমার হয়েছে কাজ, আজ প্রয়োজন আমার ফুরালো’?","format":"verse"},{"k":"p","pg":41,"t":"আমি ছেড়ে যেতে চাই, কবিতা ছাড়ে না।\nদুরারোগ্য ক্যান্সারের মতো\nকবিতা আমার কোষে নিরাপদ আশ্রম গড়েছে\nসংগোপনে বলেছে,–‘হে কবি\nদেখো চারদিকে মানুষের মারাত্মক দুঃসময়\nএমন দুর্দিনে আমি পরিপুষ্ট প্রেমিক আর প্রতিবাদী তোমাকেই চাই’।","format":"verse"},{"k":"p","pg":41,"t":"কষ্টে-সৃষ্টে আছি\nকবিতা সুখেই আছে,–থাক,\nএতো দিন-রাত যদি গিয়ে থাকে\nযাক তবে জীবনের আরো কিছু যাক।","format":"verse"}],"wordCount":141,"paraCount":3,"readMin":1,"dialoguePct":100},{"id":45,"title":"যেভাবে সে এলো","part":"","startPage":42,"endPage":42,"blocks":[{"k":"p","pg":42,"t":"অসম্ভব ক্ষুধা ও তৃষ্ণা ছিলো,\nসামনে যা পেলো খেলো,\nযেন মন্বন্তরে কেটে যাওয়া রজতজয়ন্তী শেষে\nএসেছে সে, সবকিছু উপাদেয় মুখে।","format":"verse"},{"k":"p","pg":42,"t":"গাভিন ক্ষেতের সব ঘ্রাণ টেনে নিলো,\nকরুণ কার্নিশ ঘেঁষে বেড়ে ওঠা লকলকে লতাটিও খেলো,\nদুধাল গাভীটি খেলো\nখেলো সব জলের কলস।","format":"verse"},{"k":"p","pg":42,"t":"শানে বাধা ঘাট খেলো\nসবুজের বনভূমি খেলো\nউদাস আকাশ খেলো\nকবিতার পান্ডুলিপি খেলো।","format":"verse"},{"k":"p","pg":42,"t":"দু’পায়া পথের বুক, বিদ্যালয়\nউপাসনালয় আর কারখানার চিমনি খেলো\nমতিঝিলে স্টেটব্যাংক খেলো।","format":"verse"},{"k":"p","pg":42,"t":"রাখালের অনুপম বাঁশিটিকে খেলো,\nমগড়ার তীরে বসে চাল ধোয়া হাতটিকে খেলো","format":"verse"},{"k":"p","pg":42,"t":"স্বাধীনতা সব খেলো, মানুষের দুঃখ খেলো না।","format":"verse"}],"wordCount":84,"paraCount":6,"readMin":1,"dialoguePct":0},{"id":46,"title":"রাখাল","part":"","startPage":43,"endPage":43,"blocks":[{"k":"p","pg":43,"t":"আমি কোনো পোষা পাখি নাকি?\nযেমন শেখাবে বুলি\nসেভাবেই ঠোঁট নেড়ে যাবো, অথবা প্রত্যহ\nমনোরঞ্জনের গান ব্যাকুল আগ্রহে গেয়ে\nঅনুগত ভঙ্গিমায় অনুকূলে খেলাবো আকাশ,\nআমি কোনো সে রকম পোষা পাখি নাকি?","format":"verse"},{"k":"p","pg":43,"t":"আমার তেমন কিছু বাণিজ্যিক ঋণ নেই,\nকিংবা সজ্ঞানে এ বাগানে নির্মোহ ভ্রমণে\nকোনোদিন ভণিতা করিনি। নির্লোভ প্রার্থনা\nশর্ত সাপেক্ষে কারো পক্ষপাত কখনো চাবো না।","format":"verse"},{"k":"p","pg":43,"t":"তিনি, শুধু তিনি\nনাড়ীর আত্মীয় এক সংগঠিত আর অসহায় কৃষক আছেন\nভেতরে থাকেন, যখন যেভাবে তিনি আমাকে বলেন\nহয়ে যাই শর্তাহীন তেমন রাখাল বিনা বাক্য ব্যয়ে।","format":"verse"},{"k":"p","pg":43,"t":"কাঙাল কৃষক তিনি, জীবনে প্রথম তাকে যখন বুঝেছি\nস্বেচ্ছায় বিবেক আমি তার কাছে শর্তাহীন বন্ধক রেখেছি।","format":"verse"}],"wordCount":97,"paraCount":4,"readMin":1,"dialoguePct":0},{"id":47,"title":"রাডার","part":"","startPage":44,"endPage":44,"blocks":[{"k":"p","pg":44,"t":"একটা কিছু করুন।","format":"verse"},{"k":"p","pg":44,"t":"এভাবে আর কদিন চলে দিন ফুরালে হাসবে লোকে\nদুঃসময়ে আপনি কিছু বলুন\nএকটা কিছু করুন।","format":"verse"},{"k":"p","pg":44,"t":"চতুর্দিকে ভালোবাসার দারুণ আকাল\nখেলছে সবাই বেসুর-বেতাল\nকালো-কঠিন-মর্মান্তিক নষ্ট খেলা,\nআত্মঘাতী অবহেলো নগর ও গ্রাম গেরস্থালি\nবনভূমি পাখপাখালি সব পোড়াবে,\nসময় বড়ো দ্রুত যাচ্ছে\nভাল্লাগে না ভাবটা ছেড়ে সত্যি এবার উঠুন\nএকটা কিছু করুন।","format":"verse"},{"k":"p","pg":44,"t":"দিন থাকে না দিন তো যাবেই\nপ্রেমিক যারা পথ তো পাবেই\nএকটা কিছু সন্নিকটে, আত বাড়িয়ে ধরুন\nদোহাই লাগে একটা কিছু করুন।","format":"verse"}],"wordCount":77,"paraCount":4,"readMin":1,"dialoguePct":0},{"id":48,"title":"লাবণ্যের লতা","part":"","startPage":45,"endPage":45,"blocks":[{"k":"p","pg":45,"t":"দুরভিসন্ধির খেলা শেষ হয়ে কোনোদিন\nদিন যদি আসে,\nএই দেশে ভালোবেসে বলবে মানুষ,\nঅনন্বিত অসন্তোষ অজারকতার কালে এসে\nলাবন্যের লকলকে লতা এক খুব কায়ক্লেশে\nএকদিন তুলেছিলো বিনয়াবনত মাথা\nএতোটুকু ছিলো না দীনতা।","format":"verse"},{"k":"p","pg":45,"t":"অকুলীন এই দিন শেষ হয়ে কোনোদিন\nদিন যদি আসে,\nশুভ্রতায় স্নিগ্ধতায় সমুজ্জল মানুষ এদেশে\nবলবে সূর্যের দিকে ছিলো সেই লতাটির মুখ\nবলবে মাটির সাথে ছিলো তার গাঢ় যোগাযোগ,\nকিছু অক্সিজেন সেও দিয়েছিলো\nনিয়েছিলো বিষ\nবলবে পুষ্পিত কিছু করেছিলো ধূসর কার্নিশ।","format":"verse"},{"k":"p","pg":45,"t":"ভালোবাসাবাসিহীন এই দিন সব নয়– শেষ নয়\nআরো দিন আছে,\nততো বেশি দূরে নয়\nবারান্দার মতো ঠিক দরোজার কাছে।","format":"verse"}],"wordCount":91,"paraCount":3,"readMin":1,"dialoguePct":33},{"id":49,"title":"শামুক","part":"","startPage":46,"endPage":46,"blocks":[{"k":"p","pg":46,"t":"‘অদ্ভুত, অদ্ভুত’ বলে\nসমস্বরে চিৎকার করে উঠলেন কিছু লোক।\nআমি নগরের জ্যেষ্ঠ শামুক\nএকবার একটু নড়েই নতুন ভঙ্গিতে ঠিক গুটিয়ে গেলাম,\nজলে দ্রাঘিমা জুড়ে\nযে রকম গুটানো ছিলাম,\nছিমছাম একা একা ভেতরে ছিলাম,\nমানুষের কাছে এসে\nনতুন মুদ্রায় আমি নির্জন হলাম,\nএকাই ছিলাম আমি পুনরায় একলা হলাম।","format":"verse"}],"wordCount":47,"paraCount":1,"readMin":1,"dialoguePct":100},{"id":50,"title":"সম্প্রদান","part":"","startPage":46,"endPage":47,"blocks":[{"k":"p","pg":46,"t":"ভাদ্রের বর্ধিত আষাঢ়ে সখ্য হয়েছিলো।\nসে প্রথম, সে আমার শেষ।","format":"verse"},{"k":"p","pg":46,"t":"পথে ও প্রান্তরে, ঘরে,\nদিতে রাতে, মাসে ও বছরে\nসমস্ত সাম্রাজ্য জুড়ে\nসে আষাঢ় অতোটা ভেজাবে আমি ভাবিনি কসম।","format":"verse"},{"k":"p","pg":46,"t":"আমার সকল শ্রমে, মেধা ও মননে\nনিদারুণ নম্র খননে\nকী নিপুণ ক্ষত দেখো বানিয়েছে চতুর আষাঢ়।","format":"verse"},{"k":"p","pg":47,"t":"একদিন\nসব কিছু\nছিলো তোর\nডাক নামে,\nপোড়ামুখী\nতবু তোর\nভরলো না মন,—\nএই নে হারামজাদী একটা জীবন।","format":"verse"}],"wordCount":63,"paraCount":4,"readMin":1,"dialoguePct":25},{"id":51,"title":"হিজলতলীর সুখ","part":"","startPage":47,"endPage":47,"blocks":[{"k":"p","pg":47,"t":"বলাই বাহুল্য আমি রাজনীতিবিদ নই, সুবক্তাও নই\nতবু আজ এই সমাবেশে বলবো কয়েক কথা\nসকলের অনুমতি পেলে।\n–‘বলুন, বলুন’।\nরঙিন বেলুন দিয়ে মন ভোলানোর কোনো ইচ্ছে আমার নেই,\nউপস্থিত সুধী, কেউ ভুলে মনেও করবেন না আমি\nপারমিট, পেঁয়াজ আর পারফিউম ন্যায্যমূল্যে দেবো।\n–‘পেঁয়াজটা পেলে ভালো হত’।\nআর কতো? যারা দিতো তারা আর দেবে না বলেছে।\n–‘কী হবে? কী হবে এখন উপায়’?\nহেলায় খেলায় হয়েছে অনেক বেলা ফুরিয়েছে দিন\nঅবহেলা প্রপীড়িত মানুষেরা শোধ চায় ঋণ,\nতবু দেবে, ভাত দেবে–ভোট দেবে, তবে\nসামান্য তক্‌লিফ করে মাঝে মধ্যে গ্রামে যেতে হবে।\n–‘তবে কি সত্যি সব যা কিছু রটেছে’?\nঘটনা ঘটেছে এক মারাত্মক স্বাধীনতা-উত্তর এদেশে\nপ্রাপক দিয়েছে জেনে কারা ভদ্রবেশে\nহিজলতলীর সুখ জবর-দখল করে রেখেছে এদ্দিন,\nএকটা কিছু তো আজ যথার্থই খুব সমীচীন।","format":"verse"}],"wordCount":122,"paraCount":1,"readMin":1,"dialoguePct":100},{"id":52,"title":"হিরণবালা","part":"","startPage":48,"endPage":48,"blocks":[{"k":"p","pg":48,"t":"হিরণবালা তোমার কাছে দারুন ঋণী সারা জীবন\nযেমন ঋণী আব্বা এবং মায়ের কাছে।","format":"verse"},{"k":"p","pg":48,"t":"ফুলের কাছে মৌমাছিরা\nবায়ুর কাছে নদীর বুকে জলের খেলা যেমন ঋণী\nখোদার কসম হিরণবালা\nতোমার কাছে আমিও ঠিক তেমনি ঋণী।","format":"verse"},{"k":"p","pg":48,"t":"তোমার বুকে বুক রেখেছি বলেই আমি পবিত্র আজ\nতোমার জলে স্নান করেছি বলেই আমি বিশুদ্ধ আজ\nযৌবনে এই তৃষ্ণা কাতর লকলকে জিভ\nএক নিশীথে কুসুম গরম তোমার মুখে\nকিছু সময় ছিলো বলেই সভ্য হলো\nমোহান্ধ মন এবং জীবন মুক্তি পেলো।","format":"verse"},{"k":"p","pg":48,"t":"আঙুল দিয়ে তোমার আঙুল ছুঁয়েছিলাম বলেই আমার\nআঙুলে আজ সুর এসেছে,\nনারী-খেলার অভিজ্ঞতার প্রথম এবং পবিত্র ঋণ\nতোমাকে নিয়ে কবিতা লিখে সত্যি কি আর শোধ হয়েছে?","format":"verse"}],"wordCount":100,"paraCount":4,"readMin":1,"dialoguePct":0},{"id":53,"title":"হৃদয়ের ঋণ","part":"","startPage":49,"endPage":49,"blocks":[{"k":"p","pg":49,"t":"আমার জীবন ভালোবাসাহীন গেলে\nকলঙ্ক হবে কলঙ্ক হবে তোর,\nখুব সামান্য হৃদয়ের ঋণ পেলে\nবেদনাকে নিয়ে সচ্ছলতার ঘর","format":"verse"},{"k":"p","pg":49,"t":"বাঁধবো নিমেষে। শর্তবিহীন হাত\nগচ্ছিত রেখে লাজুক দু’হাতে আমি\nকাটাবো উজাড় যুগলবন্দী হাত\nঅযুত স্বপ্নে। শুনেছি জীবন দামী,","format":"verse"},{"k":"p","pg":49,"t":"একবার আসে, তাকে ভালোবেসে যদি\nঅমার্জনীয় অপরাধ হয় হোক,\nইতিহাস দেবে অমরতা নিরবধি\nআয় মেয়ে গড়ি চারু আনন্দলোক।","format":"verse"},{"k":"p","pg":49,"t":"দেখবো দেখাবো পরস্পরকে খুলে\nযতো সুখ আর দুঃখের সব দাগ,\nআয় না পাষাণী একবার পথ ভুলে\nপরীক্ষা হোক কার কতো অনুরাগ।","format":"verse"}],"wordCount":75,"paraCount":4,"readMin":1,"dialoguePct":0}]};</script>
+<script>window.EDITORIAL_COVERS={"jole-agun":()=>"<svg viewBox=\"0 0 240 360\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"যে জলে আগুন জ্বলে প্রচ্ছদ\"><rect width=\"240\" height=\"360\" fill=\"#0f2c44\"/><circle cx=\"120\" cy=\"170\" r=\"58\" fill=\"#ef6a2c\"/><rect y=\"170\" width=\"240\" height=\"190\" fill=\"#0f2c44\"/><g fill=\"#ef6a2c\"><rect x=\"68\" y=\"182\" width=\"104\" height=\"4\"/><rect x=\"84\" y=\"196\" width=\"72\" height=\"4\"/><rect x=\"100\" y=\"212\" width=\"40\" height=\"4\"/><\/g><g text-anchor=\"middle\" fill=\"#fff\" font-family=\"Noto Serif Bengali,Tiro Bangla,serif\"><text x=\"120\" y=\"70\" font-size=\"19\" font-weight=\"700\">যে জলে আগুন জ্বলে<\/text><text x=\"120\" y=\"98\" font-size=\"12\">হেলাল হাফিজ<\/text><\/g><\/svg>"};</script>
+<script>
+/* ============================================================================
+   বাংলা সাহিত্য সংগ্রহ — Interactive Editorial Book & Library Engine
+   Supports both Multi-Book Library Mode & Offline Standalone Single-Book Mode
+   ============================================================================ */
+(function () {
+  'use strict';
+
+  const BN_MAP = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  const toBn = (n) => String(n).replace(/\d/g, d => BN_MAP[+d]);
+  const toEnDigits = (s) => String(s).replace(/[০-৯]/g, d => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+  const fmtBn = (n) => Number(n || 0).toLocaleString('en-IN').replace(/\d/g, d => BN_MAP[+d]);
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+  const STANDALONE = Boolean(window.__EMBEDDED_BOOK__);
+  const NIGHT_ACCENTS = {
+    'jole-agun':'#F0844F','pak-sar':'#4BB892','rajnitibid':'#DCB12C','sob-kichu':'#93B6C4',
+    'pather-panchali': '#E0A86D',
+    'aranyak': '#6BC493',
+    'adarsha-hindu-hotel': '#EC7F78',
+    'titas': '#7BB4E8',
+  };
+
+  const STORE_PREFIX = 'bn-editorial-v1:';
+
+  // Safe localStorage wrapper (never crashes in restricted iframes)
+  const store = {
+    get(key, fallback) {
+      try {
+        const v = localStorage.getItem(STORE_PREFIX + key);
+        return v ? JSON.parse(v) : fallback;
+      } catch (_) { return fallback; }
+    },
+    set(key, val) {
+      try { localStorage.setItem(STORE_PREFIX + key, JSON.stringify(val)); } catch (_) {}
+    }
+  };
+
+  // Icons (crisp inline SVGs)
+  const ICON = {
+    menu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>`,
+    search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
+    bookmark: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>`,
+    bookmarkFill: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>`,
+    type: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg>`,
+    chart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>`,
+    home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>`,
+    book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5V5.5"/></svg>`,
+    page: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/></svg>`,
+    zen: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M9 21H5a2 2 0 0 1-2-2v-4M15 21h4a2 2 0 0 0 2-2v-4"/></svg>`,
+    sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`,
+    moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`,
+    down: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>`,
+    copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>`,
+    note: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2 2 0 0 0-2.8-2.8L5 17.2z"/></svg>`,
+    chevDown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>`,
+    close: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>`,
+  };
+
+  // App state
+  const prefs = Object.assign({
+    theme: 'paper',
+    fontSize: 19,
+    lineHeight: 1.9,
+    measure: '66ch',
+    font: 'serif',
+    showPageMarkers: true,
+    showDialogue: false,
+    sidebarPinned: window.innerWidth >= 1220,
+  }, store.get('prefs', {}));
+
+  const state = {
+    view: STANDALONE ? 'reader' : 'library', // 'library' | 'reader'
+    manifest: [],
+    booksCache: {},
+    book: STANDALONE ? window.__EMBEDDED_BOOK__ : null,
+    chIndex: 0,           // 0-based index into book.chapters
+    readerMode: 'chapter', // 'chapter' | 'folio'
+    folioPage: 1,         // PDF page number in folio mode
+    showFrontispiece: true,
+    sidebarOpen: false,
+    sidebarTab: 'toc',    // 'toc' | 'search' | 'notes' | 'analytics'
+    popoverOpen: false,
+    switcherOpen: false,
+    searchQuery: '',
+    globalQuery: '',
+    globalLoading: false,
+    activeNoteCtx: null,
+    pageMap: null,        // lazily built PDF page -> items map for current book
+  };
+
+  if (STANDALONE && state.book) {
+    state.booksCache[state.book.meta.slug] = state.book;
+    state.folioPage = state.book.meta.bodyStartPage || 1;
+  }
+
+  function getBookState(slug) {
+    return store.get('book:' + slug, {
+      lastCh: 0,
+      lastPage: 1,
+      readChapters: [],
+      bookmarks: [],      // [{ id, chIdx, bIdx, pg, excerpt, ts }]
+      highlights: {},     // { "chIdx:bIdx": { color, chIdx, bIdx, pg, excerpt, note, ts } }
+    });
+  }
+
+  function saveBookState(slug, bs) {
+    store.set('book:' + slug, bs);
+  }
+
+  function applyPrefs() {
+    document.documentElement.setAttribute('data-theme', prefs.theme);
+    const root = document.documentElement.style;
+    root.setProperty('--reader-size', prefs.fontSize + 'px');
+    root.setProperty('--reader-lh', String(prefs.lineHeight));
+    root.setProperty('--reader-measure', prefs.measure);
+    root.setProperty('--reader-font', prefs.font === 'sans' ? 'var(--font-bn-sans)' : 'var(--font-bn-serif)');
+    document.body.classList.toggle('hide-page-markers', !prefs.showPageMarkers);
+    document.body.classList.toggle('show-dialogue', Boolean(prefs.showDialogue));
+    document.body.classList.toggle('sidebar-pinned', state.view === 'reader' && Boolean(prefs.sidebarPinned));
+    if (state.book) {
+      const eff = prefs.theme === 'night' ? (NIGHT_ACCENTS[state.book.meta.slug] || '#DF6F56') : state.book.meta.accent;
+      root.setProperty('--book-accent', state.book.meta.accent);
+      root.setProperty('--book-accent-night', NIGHT_ACCENTS[state.book.meta.slug] || '#DF6F56');
+      root.setProperty('--book-accent-effective', eff);
+    } else {
+      root.removeProperty('--book-accent');
+      root.removeProperty('--book-accent-night');
+      root.removeProperty('--book-accent-effective');
+    }
+    store.set('prefs', prefs);
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    let el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  // Lazy-build exact PDF page map using b.pg and b.sp char-offset splits
+  function ensurePageMap(book) {
+    if (state.pageMap && state.pageMap._slug === book.meta.slug) return state.pageMap;
+    const map = { _slug: book.meta.slug };
+    const pushItem = (pg, item) => {
+      if (!map[pg]) map[pg] = [];
+      map[pg].push(item);
+    };
+    book.chapters.forEach((ch, chIdx) => {
+      pushItem(ch.startPage, { k: 'chHead', chIdx, title: ch.title, part: ch.part });
+      ch.blocks.forEach((b, bIdx) => {
+        if (b.k === 'sub' || b.k === 'end') {
+          pushItem(b.pg, { k: b.k, t: b.t, chIdx, bIdx, pg: b.pg });
+          return;
+        }
+        if (!b.sp || !b.sp.length) {
+          pushItem(b.pg, { k: 'p', t: b.t, chIdx, bIdx, pg: b.pg, cont: false, partial: false });
+          return;
+        }
+        // Split paragraph accurately across PDF page breaks
+        const splits = b.sp;
+        let prevIdx = 0;
+        let curPg = b.pg;
+        splits.forEach(([nextPg, offset]) => {
+          const safeOff = Math.min(b.t.length, Math.max(prevIdx, offset));
+          const chunk = b.t.slice(prevIdx, safeOff).trim();
+          if (chunk) {
+            pushItem(curPg, { k: 'p', t: chunk, chIdx, bIdx, pg: curPg, cont: prevIdx > 0, partial: true });
+          }
+          prevIdx = safeOff;
+          curPg = nextPg;
+        });
+        const tail = b.t.slice(prevIdx).trim();
+        if (tail) {
+          pushItem(curPg, { k: 'p', t: tail, chIdx, bIdx, pg: curPg, cont: true, partial: false });
+        }
+      });
+    });
+    state.pageMap = map;
+    return map;
+  }
+
+  function isDialogue(text) {
+    const t = text.trim();
+    return /^[–—\-‘“"]/.test(t) || /[–—‘“]/.test(t);
+  }
+
+  function highlightTerms(text, query) {
+    if (!query || !query.trim()) return esc(text);
+    const q = query.trim();
+    const re = new RegExp('(' + escRe(q) + ')', 'gi');
+    return esc(text).replace(re, '<mark class="hl">$1</mark>');
+  }
+
+  function makeSnippet(text, query, radius = 65) {
+    const q = query.trim();
+    const idx = text.toLowerCase().indexOf(q.toLowerCase());
+    let st = idx === -1 ? 0 : Math.max(0, idx - radius);
+    let en = idx === -1 ? Math.min(text.length, radius * 2) : Math.min(text.length, idx + q.length + radius);
+    if (st > 0) {
+      const sp = text.indexOf(' ', st);
+      if (sp !== -1 && (idx === -1 || sp < idx)) st = sp + 1;
+      else while (st > 0 && /[\u0981-\u0983\u09BE-\u09CD\u09D7]/.test(text[st])) st--;
+    }
+    if (en < text.length) {
+      const sp2 = text.lastIndexOf(' ', en);
+      if (sp2 !== -1 && (idx === -1 || sp2 > idx + q.length)) en = sp2;
+      else while (en < text.length && /[\u0981-\u0983\u09BE-\u09CD\u09D7]/.test(text[en])) en++;
+    }
+    const pre = st > 0 ? '…' : '';
+    const post = en < text.length ? '…' : '';
+    return pre + highlightTerms(text.slice(st, en).trim(), q) + post;
+  }
+
+  function getCoverSvg(slug) {
+    const fn = window.EDITORIAL_COVERS && window.EDITORIAL_COVERS[slug];
+    return fn ? fn() : '';
+  }
+
+  function buildSparklineSvg(disp, color) {
+    if (!disp || !disp.length) return '';
+    const max = Math.max(1, ...disp);
+    const w = 140, h = 18;
+    const bw = Math.max(1.5, (w - disp.length) / disp.length);
+    const bars = disp.map((v, i) => {
+      const bh = v === 0 ? 1.5 : Math.max(3, (v / max) * (h - 2));
+      const x = (i * (w / disp.length)).toFixed(1);
+      const y = (h - bh).toFixed(1);
+      const op = v === 0 ? 0.16 : (0.38 + 0.62 * (v / max)).toFixed(2);
+      return `<rect x="${x}" y="${y}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="1" fill="${color}" opacity="${op}"/>`;
+    }).join('');
+    return `<svg class="motif-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${bars}</svg>`;
+  }
+
+  function downloadBlob(content, filename, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 250);
+  }
+
+  function exportBookTxt(book) {
+    const lines = [
+      `${book.meta.title} (${book.meta.titleEn})`,
+      `লেখক: ${book.meta.author}`,
+      `সূত্র: ${book.meta.sourceFile} (${toBn(book.stats.totalPages)} পৃষ্ঠা)`,
+    ];
+    if (book.meta.errata) lines.push(book.meta.errata);
+    lines.push('='.repeat(60), '');
+    book.chapters.forEach(ch => {
+      if (ch.part) lines.push(`[${ch.part}]`);
+      lines.push(`\n## ${ch.title} (পৃষ্ঠা ${toBn(ch.startPage)}–${toBn(ch.endPage)})\n`);
+      let lastPg = null;
+      ch.blocks.forEach(b => {
+        if (b.k === 'sub') lines.push(`\n### ${b.t}\n`);
+        else if (b.k === 'end') lines.push(`\n${b.t}\n`);
+        else {
+          if (b.pg !== lastPg) { lines.push(`[পৃষ্ঠা ${toBn(b.pg)}]`); lastPg = b.pg; }
+          lines.push(b.t, '');
+        }
+      });
+    });
+    downloadBlob(lines.join('\n'), `${book.meta.slug}.txt`, 'text/plain;charset=utf-8');
+    toast('সম্পূর্ণ টেক্সট (.txt) ডাউনলোড হচ্ছে');
+  }
+
+  function exportBookJson(book) {
+    downloadBlob(JSON.stringify(book, null, 2), `${book.meta.slug}.json`, 'application/json;charset=utf-8');
+    toast('সম্পূর্ণ ডেটা (.json) ডাউনলোড হচ্ছে');
+  }
+
+  function exportNotesMd(book) {
+    const bs = getBookState(book.meta.slug);
+    const items = [];
+    items.push(`# ${book.meta.title} — বুকমার্ক ও পাঠ-টীকা`, `লেখক: ${book.meta.author}`, '');
+    if (bs.bookmarks.length) {
+      items.push('## বুকমার্ক');
+      bs.bookmarks.forEach(bm => {
+        const ch = book.chapters[bm.chIdx];
+        items.push(`- **${ch ? ch.title : ''} · পৃষ্ঠা ${toBn(bm.pg)}** — “${bm.excerpt}”`);
+      });
+      items.push('');
+    }
+    const hls = Object.values(bs.highlights);
+    if (hls.length) {
+      items.push('## হাইলাইট ও টীকা');
+      hls.forEach(h => {
+        const ch = book.chapters[h.chIdx];
+        items.push(`> “${h.excerpt}”`, `> — *${ch ? ch.title : ''}, পৃষ্ঠা ${toBn(h.pg)}*`, '');
+        if (h.note) items.push(`**টীকা:** ${h.note}`, '');
+      });
+    }
+    if (!bs.bookmarks.length && !hls.length) {
+      toast('এখনও কোনো বুকমার্ক বা টীকা সংরক্ষণ করা হয়নি');
+      return;
+    }
+    downloadBlob(items.join('\n'), `${book.meta.slug}-notes.md`, 'text/markdown;charset=utf-8');
+    toast('বুকমার্ক ও টীকা (.md) ডাউনলোড হচ্ছে');
+  }
+
+  // Update URL hash safely
+  function syncHash() {
+    if (STANDALONE) return;
+    try {
+      const h = state.view === 'library'
+        ? '#/'
+        : `#/book/${state.book.meta.slug}/${state.readerMode === 'folio' ? 'p/' + state.folioPage : 'ch/' + (state.chIndex + 1)}`;
+      if (location.hash !== h) history.replaceState(null, '', h);
+    } catch (_) {}
+  }
+
+  // Load book JSON in Library Mode
+  async function loadBookData(slug) {
+    if (state.booksCache[slug]) return state.booksCache[slug];
+    const resp = await fetch(`./data/${slug}.json`);
+    if (!resp.ok) throw new Error('Failed to load ' + slug);
+    const data = await resp.json();
+    state.booksCache[slug] = data;
+    return data;
+  }
+
+  async function openBook(slug, opts = {}) {
+    try {
+      if (!state.booksCache[slug]) {
+        document.getElementById('app').innerHTML = `<div class="loading-screen"><div class="spinner"></div><div>বইয়ের সম্পূর্ণ পাঠ্য লোড হচ্ছে…</div></div>`;
+      }
+      const book = await loadBookData(slug);
+      state.book = book;
+      state.view = 'reader';
+      state.pageMap = null;
+      const bs = getBookState(slug);
+      state.chIndex = opts.chIndex != null ? opts.chIndex : (opts.resume ? bs.lastCh || 0 : 0);
+      if (state.chIndex < 0 || state.chIndex >= book.chapters.length) state.chIndex = 0;
+      state.readerMode = opts.mode || 'chapter';
+      state.folioPage = opts.page || (book.chapters[state.chIndex]?.startPage || book.meta.bodyStartPage || 1);
+      state.showFrontispiece = opts.frontispiece !== undefined ? opts.frontispiece : (!opts.resume && opts.chIndex == null && !opts.page);
+      state.searchQuery = opts.searchQuery || '';
+      state.switcherOpen = false;
+      state.popoverOpen = false;
+      applyPrefs();
+      render();
+      syncHash();
+      if (opts.scrollToBlock != null) {
+        setTimeout(() => jumpToBlock(opts.chIndex, opts.scrollToBlock, opts.highlightQuery), 120);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    } catch (err) {
+      toast('বইটি লোড করা যায়নি');
+      console.error(err);
+    }
+  }
+
+  function returnToLibrary() {
+    if (STANDALONE) return;
+    state.view = 'library';
+    state.book = null;
+    state.switcherOpen = false;
+    state.popoverOpen = false;
+    state.sidebarOpen = false;
+    applyPrefs();
+    render();
+    syncHash();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  // ==========================================================================
+  // LIBRARY VIEW RENDERING
+  // ==========================================================================
+  function renderLibrary() {
+    const manifest = state.manifest;
+    const totPages = manifest.reduce((a, b) => a + b.stats.totalPages, 0);
+    const totCh = manifest.reduce((a, b) => a + b.stats.chapters, 0);
+    const totWords = manifest.reduce((a, b) => a + b.stats.words, 0);
+    const totHrs = manifest.reduce((a, b) => a + b.stats.readHours, 0).toFixed(1);
+    const maxWords = Math.max(1, ...manifest.map(m => m.stats.words));
+    const maxUniq = Math.max(1, ...manifest.map(m => m.stats.uniqueWords));
+
+    const cardsHtml = manifest.map(item => {
+      const m = item.meta;
+      const st = item.stats;
+      const bs = getBookState(m.slug);
+      const pct = Math.min(100, Math.round(100 * (bs.readChapters?.length || 0) / Math.max(1, st.chapters)));
+      const started = (bs.readChapters?.length || 0) > 0 || (bs.lastCh || 0) > 0;
+      const motifsHtml = (item.motifs || []).slice(0, 5).map(mf =>
+        `<span class="motif-chip">${esc(mf.term)} (${toBn(mf.count)})</span>`
+      ).join('');
+      return `
+        <article class="book-card" style="--btn-bg:${esc(m.accent)};--book-accent-effective:${prefs.theme==='night'?(NIGHT_ACCENTS[m.slug]||m.accent):esc(m.accent)}">
+          <div class="book-cover-slot" data-open-book="${esc(m.slug)}">${getCoverSvg(m.slug)}</div>
+          <div class="book-card-body">
+            <div class="book-card-genre" style="color:${prefs.theme==='night'?(NIGHT_ACCENTS[m.slug]||m.accent):esc(m.accent)}">${esc(m.genre)}${m.year?' · '+esc(m.year):''}</div>
+            <h3 class="book-card-title" data-open-book="${esc(m.slug)}">${esc(m.title)}</h3>
+            <div class="book-card-author">${esc(m.author)} <span class="en-meta" style="color:var(--ink-muted);font-size:12.5px">· ${esc(m.titleEn)}</span></div>
+            <p class="book-card-tagline">${esc(m.tagline)}</p>
+            <div class="book-card-stats">
+              <span>${fmtBn(st.totalPages)} পৃষ্ঠা</span>
+              <span>·</span>
+              <span>${fmtBn(st.chapters)} পরিচ্ছেদ</span>
+              <span>·</span>
+              <span>${fmtBn(st.words)} শব্দ · সংলাপ ${toBn(st.dialoguePct)}%</span>
+            </div>
+            <div class="book-card-motifs">${motifsHtml}</div>
+            <div class="book-card-actions">
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <button class="btn-primary" data-open-book="${esc(m.slug)}" ${started ? 'data-resume="1"' : ''}>
+                  ${started ? 'চালিয়ে যান' : 'পড়া শুরু করুন'}
+                </button>
+                <a class="btn-outline" href="./books/${esc(m.slug === 'titas' ? 'titas-ekti-nadir-nam' : m.slug)}.html" download title="অফলাইন একক HTML সংস্করণ">
+                  ${ICON.down} <span>একক বই</span>
+                </a>
+              </div>
+              <span class="prog-pill">${pct > 0 ? `পঠিত ${toBn(pct)}%` : `পাঠকাল ~${toBn(st.readHours)} ঘণ্টা`}</span>
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+
+    const wordBars = manifest.map(item => `
+      <div class="comp-bar-row">
+        <div class="comp-bar-label">${esc(item.meta.title)}</div>
+        <div class="comp-bar-track"><div class="comp-bar-fill" style="width:${(100 * item.stats.words / maxWords).toFixed(1)}%;background:${esc(item.meta.accent)}"></div></div>
+        <div class="comp-bar-val">${fmtBn(item.stats.words)}</div>
+      </div>`).join('');
+
+    const uniqBars = manifest.map(item => `
+      <div class="comp-bar-row">
+        <div class="comp-bar-label">${esc(item.meta.title)}</div>
+        <div class="comp-bar-track"><div class="comp-bar-fill" style="width:${(100 * item.stats.uniqueWords / maxUniq).toFixed(1)}%;background:${esc(item.meta.secondary || item.meta.accent)}"></div></div>
+        <div class="comp-bar-val">${fmtBn(item.stats.uniqueWords)}</div>
+      </div>`).join('');
+
+    const dialBars = manifest.map(item => `
+      <div class="comp-bar-row">
+        <div class="comp-bar-label">${esc(item.meta.title)}</div>
+        <div class="comp-bar-track"><div class="comp-bar-fill" style="width:${item.stats.dialoguePct}%;background:${esc(item.meta.accent)}"></div></div>
+        <div class="comp-bar-val">${toBn(item.stats.dialoguePct)}%</div>
+      </div>`).join('');
+
+    const sentBars = manifest.map(item => {
+      const mx = Math.max(1, ...manifest.map(x => x.stats.avgSentenceLen));
+      return `
+      <div class="comp-bar-row">
+        <div class="comp-bar-label">${esc(item.meta.title)}</div>
+        <div class="comp-bar-track"><div class="comp-bar-fill" style="width:${(100 * item.stats.avgSentenceLen / mx).toFixed(1)}%;background:${esc(item.meta.secondary || item.meta.accent)}"></div></div>
+        <div class="comp-bar-val">${toBn(item.stats.avgSentenceLen)} শব্দ</div>
+      </div>`;
+    }).join('');
+
+    document.getElementById('app').innerHTML = `
+      <div class="library-view">
+        <header class="lib-masthead">
+          <div class="lib-top-controls">
+            <button class="icon-btn" data-quick-theme="paper" title="কাগজ থিম">কাগজ</button>
+            <button class="icon-btn" data-quick-theme="sepia" title="সেপিয়া থিম">সেপিয়া</button>
+            <button class="icon-btn" data-quick-theme="night" title="রাত থিম">${ICON.moon}</button>
+          </div>
+          <div class="lib-kicker">বাংলা সাহিত্য সংগ্রহ · Editorial Digital Editions</div>
+          <h1 class="lib-title">কালজয়ী চার বাংলা উপন্যাস</h1>
+          <p class="lib-subtitle">মূল চারটি PDF গ্রন্থের প্রতিটি পৃষ্ঠা, পরিচ্ছেদ, অনুচ্ছেদ ও শব্দ প্রত্যক্ষ ফন্ট-গ্লিফ বিশ্লেষণের মাধ্যমে নির্ভুলভাবে উদ্ধার করে তৈরি একটি সম্পূর্ণ ইন্টারেক্টিভ ডিজিটাল সংস্করণ।</p>
+          <div class="lib-metrics">
+            <div class="lib-metric"><div class="lib-metric-val">${toBn(manifest.length)}</div><div class="lib-metric-lbl">সম্পূর্ণ উপন্যাস</div></div>
+            <div class="lib-metric"><div class="lib-metric-val">${fmtBn(totPages)}</div><div class="lib-metric-lbl">মূল PDF পৃষ্ঠা</div></div>
+            <div class="lib-metric"><div class="lib-metric-val">${fmtBn(totCh)}</div><div class="lib-metric-lbl">পরিচ্ছেদ ও অধ্যায়</div></div>
+            <div class="lib-metric"><div class="lib-metric-val">${fmtBn(totWords)}</div><div class="lib-metric-lbl">মোট শব্দসংখ্যা</div></div>
+            <div class="lib-metric"><div class="lib-metric-val">${toBn(totHrs)} ঘণ্টা</div><div class="lib-metric-lbl">মোট পাঠকাল (আনুমানিক)</div></div>
+          </div>
+        </header>
+
+        <section class="global-search-wrap" aria-label="চারটি গ্রন্থে অনুসন্ধান">
+          <div class="global-search-box">
+            ${ICON.search}
+            <input id="globalSearchInput" class="global-search-input" type="search" value="${esc(state.globalQuery)}" placeholder="চারটি বইয়ের সব শব্দে খুঁজুন… (যেমন: ইছামতী, ভানুমতী, হাজারি, তিতাস, রেলগাড়ি)" />
+            ${state.globalQuery ? `<button class="icon-btn" id="clearGlobalSearch" aria-label="মুছুন">${ICON.close}</button>` : ''}
+          </div>
+          <div id="globalSearchResults"></div>
+        </section>
+
+        <section>
+          <div class="books-section-head">
+            <h2>সংকলন তালিকা</h2>
+            <span class="small-caps">${toBn(manifest.length)} টি সম্পূর্ণ গ্রন্থ · ১০০% পাঠ্য অন্তর্ভুক্ত</span>
+          </div>
+          <div class="books-grid">${cardsHtml}</div>
+        </section>
+
+        <section class="lib-analytics">
+          <div class="books-section-head" style="margin-bottom:4px">
+            <h2>তুলনামূলক সাহিত্য পরিসংখ্যান</h2>
+            <span class="small-caps">উদ্ধারকৃত মূল পাঠ্য থেকে সরাসরি গণনাকৃত</span>
+          </div>
+          <div class="lib-analytics-grid">
+            <div class="comp-chart-box"><h3>মোট শব্দসংখ্যা</h3>${wordBars}</div>
+            <div class="comp-chart-box"><h3>অনন্য শব্দভান্ডার (Unique Tokens)</h3>${uniqBars}</div>
+            <div class="comp-chart-box"><h3>সংলাপের ঘনত্ব (% অনুচ্ছেদ)</h3>${dialBars}</div>
+            <div class="comp-chart-box"><h3>গড় বাক্যদৈর্ঘ্য (শব্দ/বাক্য)</h3>${sentBars}</div>
+          </div>
+        </section>
+
+        <footer class="lib-footer">
+          <div>মূল PDF থেকে প্রতিটি গ্রন্থের ১০০% পাঠ্য Nirmala UI (OpenType GSUB বিপরীত ম্যাপিং) এবং Kalpurush / KalpanaUnicode (প্রত্যক্ষ GID ও ভিজ্যুয়াল গ্লিফ যাচাইকরণ) পদ্ধতিতে উদ্ধারকৃত।</div>
+          <div>বুকমার্ক, হাইলাইট, ব্যক্তিগত টীকা এবং পাঠ-অগ্রগতি আপনার ব্রাউজারেই (localStorage) স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকে।</div>
+        </footer>
+      </div>
+      <div id="toast" class="toast"></div>
+    `;
+
+    // Wire events
+    document.querySelectorAll('[data-open-book]').forEach(el => {
+      el.addEventListener('click', () => {
+        openBook(el.getAttribute('data-open-book'), { resume: el.hasAttribute('data-resume') });
+      });
+    });
+    document.querySelectorAll('[data-quick-theme]').forEach(el => {
+      el.addEventListener('click', () => {
+        prefs.theme = el.getAttribute('data-quick-theme');
+        applyPrefs();
+        renderLibrary();
+      });
+    });
+    const gsIn = document.getElementById('globalSearchInput');
+    if (gsIn) {
+      let deb = null;
+      gsIn.addEventListener('input', () => {
+        state.globalQuery = gsIn.value;
+        clearTimeout(deb);
+        deb = setTimeout(() => runGlobalSearch(gsIn.value), 200);
+      });
+      if (state.globalQuery.trim()) runGlobalSearch(state.globalQuery);
+    }
+    const clr = document.getElementById('clearGlobalSearch');
+    if (clr) {
+      clr.addEventListener('click', () => {
+        state.globalQuery = '';
+        renderLibrary();
+      });
+    }
+  }
+
+  async function runGlobalSearch(rawQ) {
+    const box = document.getElementById('globalSearchResults');
+    if (!box) return;
+    const q = (rawQ || '').trim();
+    if (q.length < 2) { box.innerHTML = ''; return; }
+    // Ensure all books are loaded
+    const missing = state.manifest.filter(m => !state.booksCache[m.slug]);
+    if (missing.length) {
+      box.innerHTML = `<div class="global-search-results"><div class="gs-header">সবগুলো বইয়ের সূচিপত্র লোড হচ্ছে…</div></div>`;
+      await Promise.all(missing.map(m => loadBookData(m.slug)));
+    }
+    if (state.globalQuery.trim() !== q) return;
+    const qLow = q.toLowerCase();
+    const hits = [];
+    const perBook = {};
+    for (const m of state.manifest) {
+      const book = state.booksCache[m.slug];
+      if (!book) continue;
+      let bCount = 0;
+      for (let ci = 0; ci < book.chapters.length; ci++) {
+        const ch = book.chapters[ci];
+        for (let bi = 0; bi < ch.blocks.length; bi++) {
+          const b = ch.blocks[bi];
+          if (b.k !== 'p') continue;
+          if (b.t.toLowerCase().includes(qLow)) {
+            bCount++;
+            if (hits.length < 60) {
+              hits.push({ slug: m.slug, bookTitle: m.meta.title, accent: m.meta.accent, chIdx: ci, chTitle: ch.title, bIdx: bi, pg: b.pg, t: b.t });
+            }
+          }
+        }
+      }
+      if (bCount) perBook[m.meta.title] = bCount;
+    }
+    const total = Object.values(perBook).reduce((a, b) => a + b, 0);
+    if (!total) {
+      box.innerHTML = `<div class="global-search-results"><div class="gs-header">“${esc(q)}” — কোনো ফলাফল পাওয়া যায়নি</div></div>`;
+      return;
+    }
+    const dist = Object.entries(perBook).map(([k, v]) => `${esc(k)}: ${toBn(v)}`).join(' · ');
+    box.innerHTML = `
+      <div class="global-search-results">
+        <div class="gs-header"><span>মোট ${fmtBn(total)} টি অনুচ্ছেদে পাওয়া গেছে</span><span>${dist}</span></div>
+        ${hits.map(h => `
+          <button class="gs-item" data-gs-slug="${esc(h.slug)}" data-gs-ch="${h.chIdx}" data-gs-b="${h.bIdx}">
+            <div class="gs-meta">
+              <span class="gs-dot" style="background:${esc(h.accent)}"></span>
+              <strong>${esc(h.bookTitle)}</strong> · ${esc(h.chTitle)} · পৃষ্ঠা ${toBn(h.pg)}
+            </div>
+            <div class="gs-excerpt">${makeSnippet(h.t, q, 68)}</div>
+          </button>`).join('')}
+        ${total > hits.length ? `<div style="padding:8px 10px;font-size:12px;color:var(--ink-muted);text-align:center">প্রথম ${toBn(hits.length)} টি ফলাফল দেখানো হচ্ছে — নির্দিষ্ট বইয়ের ভেতর আরও খুঁজুন।</div>` : ''}
+      </div>`;
+    box.querySelectorAll('[data-gs-slug]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openBook(btn.dataset.gsSlug, {
+          chIndex: +btn.dataset.gsCh,
+          scrollToBlock: +btn.dataset.gsB,
+          highlightQuery: q,
+          frontispiece: false,
+        });
+      });
+    });
+  }
+
+  // ==========================================================================
+  // READER VIEW RENDERING
+  // ==========================================================================
+  function renderReader() {
+    const book = state.book;
+    const m = book.meta;
+    const st = book.stats;
+    const ch = book.chapters[state.chIndex];
+    const bs = getBookState(m.slug);
+    const totalNotes = bs.bookmarks.length + Object.keys(bs.highlights).length;
+
+    const switcherHtml = !STANDALONE ? `
+      <div class="book-switch-menu ${state.switcherOpen ? 'open' : ''}" id="bookSwitchMenu">
+        <button class="bs-item" id="switchToLib">
+          <span style="display:inline-flex">${ICON.home}</span>
+          <div><div class="bs-t">সকল গ্রন্থ (সংগ্রহ)</div><div class="bs-a">চারটি উপন্যাসের লাইব্রেরিতে ফিরুন</div></div>
+        </button>
+        <div style="height:1px;background:var(--rule);margin:6px 4px"></div>
+        ${state.manifest.map(item => `
+          <button class="bs-item ${item.slug === m.slug ? 'active' : ''}" data-switch-book="${esc(item.slug)}">
+            <span class="bs-dot" style="background:${esc(item.meta.accent)}"></span>
+            <div><div class="bs-t">${esc(item.meta.title)}</div><div class="bs-a">${esc(item.meta.author)} · ${fmtBn(item.stats.totalPages)} পৃষ্ঠা</div></div>
+          </button>`).join('')}
+      </div>` : '';
+
+    document.getElementById('app').innerHTML = `
+      <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+      <button class="zen-restore" id="zenRestoreBtn">টুলবার দেখান</button>
+
+      <header class="topbar">
+        <div class="topbar-left">
+          ${!STANDALONE ? `<button class="icon-btn" id="libBtn" title="সংগ্রহশালা">${ICON.home}<span class="btn-label">সংগ্রহ</span></button>` : ''}
+          <button class="icon-btn ${state.sidebarOpen ? 'active' : ''}" id="tocToggleBtn" title="সূচিপত্র ও বিশ্লেষণ (T)">
+            ${ICON.menu}<span class="btn-label">সূচিপত্র</span>
+          </button>
+          ${!STANDALONE ? `<button class="icon-btn" id="bookSwitchBtn" title="বই পরিবর্তন করুন">${ICON.chevDown}</button>` : ''}
+        </div>
+        <div class="topbar-center">
+          <div class="topbar-book-title" id="topbarTitle" title="প্রচ্ছদ পাতায় ফিরুন">${esc(m.title)}</div>
+          <div class="topbar-ch-sub" id="topbarSub">${state.readerMode === 'folio'
+            ? `পৃষ্ঠা ${toBn(state.folioPage)} / ${toBn(st.totalPages)}`
+            : `${esc(ch.title)} · পৃ. ${toBn(ch.startPage)}–${toBn(ch.endPage)}`}</div>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn ${state.readerMode === 'folio' ? 'active' : ''}" id="modeToggleBtn" title="পরিচ্ছেদ / মূল পৃষ্ঠা মোড (P)">
+            ${state.readerMode === 'folio' ? ICON.book : ICON.page}
+            <span class="btn-label">${state.readerMode === 'folio' ? 'পরিচ্ছেদ মোড' : 'পৃষ্ঠা মোড'}</span>
+          </button>
+          <button class="icon-btn" id="searchOpenBtn" title="বইয়ে খুঁজুন (/)">${ICON.search}</button>
+          <button class="icon-btn" id="notesOpenBtn" title="বুকমার্ক ও টীকা">${ICON.bookmark}${totalNotes ? `<span class="btn-badge">${toBn(totalNotes)}</span>` : ''}</button>
+          <button class="icon-btn ${state.popoverOpen ? 'active' : ''}" id="typeBtn" title="অক্ষর ও থিম">${ICON.type}</button>
+          <button class="icon-btn" id="zenBtn" title="নীরব পাঠ মোড (Z)">${ICON.zen}</button>
+        </div>
+      </header>
+
+      ${switcherHtml}
+      ${renderTypographyPopover()}
+
+      <div class="sidebar-backdrop ${state.sidebarOpen ? 'open' : ''}" id="sidebarBackdrop"></div>
+      <div class="reader-shell">
+        <aside class="sidebar ${state.sidebarOpen ? 'open' : ''}" id="sidebar" aria-label="বই নেভিগেশন">
+          <div class="sidebar-tabs">
+            <button class="sidebar-tab ${state.sidebarTab === 'toc' ? 'active' : ''}" data-tab="toc">সূচিপত্র</button>
+            <button class="sidebar-tab ${state.sidebarTab === 'search' ? 'active' : ''}" data-tab="search">খুঁজুন</button>
+            <button class="sidebar-tab ${state.sidebarTab === 'notes' ? 'active' : ''}" data-tab="notes">টীকা ${totalNotes ? `(${toBn(totalNotes)})` : ''}</button>
+            <button class="sidebar-tab ${state.sidebarTab === 'analytics' ? 'active' : ''}" data-tab="analytics">বিশ্লেষণ</button>
+          </div>
+          <div class="sidebar-body" id="sidebarBody"></div>
+          <div class="page-jump-box" style="display:${state.sidebarTab === 'toc' ? 'flex' : 'none'}">
+            <label for="pageJumpInput">পৃষ্ঠা নং:</label>
+            <input id="pageJumpInput" type="text" inputmode="numeric" placeholder="${toBn(m.bodyStartPage)}–${toBn(st.totalPages)}" />
+            <button class="btn-outline" id="pageJumpBtn" style="padding:5px 12px">যান</button>
+          </div>
+        </aside>
+
+        <main class="reader-main" id="readerMain">
+          <article class="reading-article" id="readingArticle"></article>
+        </main>
+      </div>
+
+      <div class="modal-backdrop" id="noteModal">
+        <div class="modal-card">
+          <h3>পাঠ-টীকা যোগ / সম্পাদনা করুন</h3>
+          <div class="modal-quote" id="noteModalQuote"></div>
+          <textarea id="noteModalText" placeholder="আপনার ভাবনা, উদ্ধৃতি বিশ্লেষণ বা মন্তব্য লিখুন…"></textarea>
+          <div class="modal-actions">
+            <button class="btn-outline" id="noteModalCancel">বাতিল</button>
+            <button class="btn-primary" id="noteModalSave" style="--btn-bg:${esc(m.accent)};--book-accent-effective:${prefs.theme==='night'?(NIGHT_ACCENTS[m.slug]||m.accent):esc(m.accent)}">সংরক্ষণ</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast"></div>
+    `;
+
+    renderSidebarTab();
+    renderMainContent();
+    wireReaderEvents();
+    updateProgress();
+  }
+
+  function renderTypographyPopover() {
+    return `
+      <div class="popover ${state.popoverOpen ? 'open' : ''}" id="typePopover" role="dialog" aria-label="পাঠ-সজ্জা">
+        <div class="pop-group">
+          <div class="pop-label"><span>থিম</span></div>
+          <div class="seg-row c3">
+            <button class="theme-swatch-btn ${prefs.theme === 'paper' ? 'active' : ''}" data-set-theme="paper">কাগজ</button>
+            <button class="theme-swatch-btn ${prefs.theme === 'sepia' ? 'active' : ''}" data-set-theme="sepia">সেপিয়া</button>
+            <button class="theme-swatch-btn ${prefs.theme === 'night' ? 'active' : ''}" data-set-theme="night">রাত</button>
+          </div>
+        </div>
+        <div class="pop-group">
+          <div class="pop-label"><span>অক্ষরের আকার</span><span id="fontSizeVal">${toBn(prefs.fontSize)}px</span></div>
+          <input class="range-slider" id="fontSizeSlider" type="range" min="15" max="26" step="1" value="${prefs.fontSize}" />
+        </div>
+        <div class="pop-group">
+          <div class="pop-label"><span>ফন্ট</span></div>
+          <div class="seg-row c2">
+            <button class="seg-btn ${prefs.font === 'serif' ? 'active' : ''}" data-set-font="serif">সেরিফ (সাহিত্য)</button>
+            <button class="seg-btn ${prefs.font === 'sans' ? 'active' : ''}" data-set-font="sans">স্যান্স (পরিষ্কার)</button>
+          </div>
+        </div>
+        <div class="pop-group">
+          <div class="pop-label"><span>লাইনের দূরত্ব</span></div>
+          <div class="seg-row c3">
+            <button class="seg-btn ${prefs.lineHeight === 1.65 ? 'active' : ''}" data-set-lh="1.65">ঘন</button>
+            <button class="seg-btn ${prefs.lineHeight === 1.9 ? 'active' : ''}" data-set-lh="1.9">আদর্শ</button>
+            <button class="seg-btn ${prefs.lineHeight === 2.2 ? 'active' : ''}" data-set-lh="2.2">প্রশস্ত</button>
+          </div>
+        </div>
+        <div class="pop-group">
+          <div class="pop-label"><span>পৃষ্ঠার প্রস্থ</span></div>
+          <div class="seg-row c3">
+            <button class="seg-btn ${prefs.measure === '56ch' ? 'active' : ''}" data-set-w="56ch">সরু</button>
+            <button class="seg-btn ${prefs.measure === '66ch' ? 'active' : ''}" data-set-w="66ch">আদর্শ</button>
+            <button class="seg-btn ${prefs.measure === '78ch' ? 'active' : ''}" data-set-w="78ch">চওড়া</button>
+          </div>
+        </div>
+        <div class="pop-group" style="border-top:1px solid var(--rule);padding-top:10px">
+          <label class="toggle-row"><span>মূল পৃষ্ঠা নম্বর দেখাও</span><input type="checkbox" id="togglePageMarkers" ${prefs.showPageMarkers ? 'checked' : ''} /></label>
+          <label class="toggle-row"><span>সংলাপে সূক্ষ্ম প্রান্তরেখা</span><input type="checkbox" id="toggleDialogue" ${prefs.showDialogue ? 'checked' : ''} /></label>
+          <label class="toggle-row"><span>বড় পর্দায় সাইডবার স্থায়ী</span><input type="checkbox" id="togglePin" ${prefs.sidebarPinned ? 'checked' : ''} /></label>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderMainContent() {
+    const art = document.getElementById('readingArticle');
+    if (!art) return;
+    const book = state.book;
+    const m = book.meta;
+    const st = book.stats;
+    const bs = getBookState(m.slug);
+
+    if (state.readerMode === 'folio') {
+      const pmap = ensurePageMap(book);
+      const pg = Math.max(m.bodyStartPage || 1, Math.min(st.totalPages, state.folioPage));
+      state.folioPage = pg;
+      const items = pmap[pg] || [];
+      const firstCh = items.length ? book.chapters[items[0].chIdx] : book.chapters[state.chIndex];
+      const bodyHtml = items.length ? items.map(it => {
+        if (it.k === 'chHead') {
+          return `<div class="chapter-header" style="padding-top:8px;margin-bottom:20px">
+            ${it.part ? `<div class="ch-part-kicker">${esc(it.part)}</div>` : ''}
+            <h2 class="ch-title">${esc(it.title)}</h2>
+            <div class="ch-ornament">✦ ✦ ✦</div>
+          </div>`;
+        }
+        if (it.k === 'sub') return `<div class="sub-heading">${esc(it.t)}</div>`;
+        if (it.k === 'end') return `<div class="end-mark">${esc(it.t)}</div>`;
+        const hlKey = `${it.chIdx}:${it.bIdx}`;
+        const hl = bs.highlights[hlKey];
+        const cls = ['para-wrap'];
+        if (hl?.color) cls.push('hl-' + hl.color);
+        if (isDialogue(it.t)) cls.push('dialogue');
+        const contTag = it.cont ? `<span class="pg-marker" title="পূর্ব পৃষ্ঠা থেকে চলমান">…</span>` : '';
+        return `<div class="${cls.join(' ')}" data-ch="${it.chIdx}" data-b="${it.bIdx}" data-pg="${it.pg}">
+          <p>${contTag}${esc(it.t)}</p>
+        </div>`;
+      }).join('') : `<div style="text-align:center;color:var(--ink-muted);padding:80px 10px">এই পৃষ্ঠায় কোনো মূল পাঠ্য নেই (প্রচ্ছদ/সূচিপত্র বা শূন্য পৃষ্ঠা)।</div>`;
+
+      art.innerHTML = `
+        <div class="folio-card">
+          <div class="folio-running-head">
+            <span>${esc(m.title)}</span>
+            <span>${esc(firstCh ? firstCh.title : '')}</span>
+          </div>
+          <div class="folio-content reader-body">${bodyHtml}</div>
+          <div class="folio-foot">
+            <button class="btn-outline" id="folioPrevBtn" ${pg <= (m.bodyStartPage || 1) ? 'disabled' : ''}>← পূর্ব পৃষ্ঠা</button>
+            <span>মূল PDF পৃষ্ঠা <strong>${toBn(pg)}</strong> / ${toBn(st.totalPages)}</span>
+            <button class="btn-outline" id="folioNextBtn" ${pg >= st.totalPages ? 'disabled' : ''}>পরবর্তী পৃষ্ঠা →</button>
+          </div>
+        </div>
+      `;
+      const prev = document.getElementById('folioPrevBtn');
+      const next = document.getElementById('folioNextBtn');
+      if (prev) prev.addEventListener('click', () => goToFolioPage(pg - 1));
+      if (next) next.addEventListener('click', () => goToFolioPage(pg + 1));
+      return;
+    }
+
+    // Chapter Reading Mode
+    const ch = book.chapters[state.chIndex];
+    const chPrev = state.chIndex > 0 ? book.chapters[state.chIndex - 1] : null;
+    const chNext = state.chIndex + 1 < book.chapters.length ? book.chapters[state.chIndex + 1] : null;
+    const isRead = bs.readChapters.includes(state.chIndex);
+
+    const frontispieceHtml = state.showFrontispiece && state.chIndex === 0 ? `
+      <section class="frontispiece" style="--btn-bg:${esc(m.accent)};--book-accent-effective:${prefs.theme==='night'?(NIGHT_ACCENTS[m.slug]||m.accent):esc(m.accent)}">
+        <div class="fp-cover">${getCoverSvg(m.slug)}</div>
+        <div class="fp-kicker">${esc(m.genre)}${m.year?' · '+esc(m.year):''}</div>
+        <h1 class="fp-title">${esc(m.title)}</h1>
+        <div class="fp-title-en">${esc(m.titleEn)}</div>
+        <div class="fp-author">${esc(m.author)}</div>
+        <p class="fp-tagline">${esc(m.tagline)}</p>
+        <div class="fp-stats-strip">
+          <span>${fmtBn(st.totalPages)} পৃষ্ঠা</span>
+          <span>·</span>
+          <span>${fmtBn(st.chapters)} পরিচ্ছেদ</span>
+          <span>·</span>
+          <span>${fmtBn(st.paragraphs)} অনুচ্ছেদ</span>
+          <span>·</span>
+          <span>${fmtBn(st.words)} শব্দ</span>
+          <span>·</span>
+          <span>~${toBn(st.readHours)} ঘণ্টা</span>
+        </div>
+        <div class="fp-actions">
+          <button class="btn-primary" id="startReadingBtn">পড়া শুরু করুন ↓</button>
+          <button class="btn-outline" id="fpOpenAnalytics">${ICON.chart} <span>সাহিত্য বিশ্লেষণ</span></button>
+          <button class="btn-outline" id="fpExportTxt">${ICON.down} <span>সম্পূর্ণ .txt</span></button>
+        </div>
+        ${m.errata ? `<div class="errata-box fp-errata">${esc(m.errata)}</div>` : ''}
+      </section>
+    ` : '';
+
+    let lastSeenPg = null;
+    let firstParaSeen = false;
+    const blocksHtml = ch.blocks.map((b, bIdx) => {
+      if (b.k === 'sub') {
+        firstParaSeen = false;
+        return `<div class="sub-heading" id="blk-${state.chIndex}-${bIdx}">${esc(b.t)}</div>`;
+      }
+      if (b.k === 'end') {
+        return `<div class="end-mark" id="blk-${state.chIndex}-${bIdx}">${esc(b.t)}</div>`;
+      }
+      const isOpening = !firstParaSeen && b.t.length > 50;
+      firstParaSeen = true;
+      const showPg = b.pg !== lastSeenPg;
+      lastSeenPg = b.pg;
+      const hlKey = `${state.chIndex}:${bIdx}`;
+      const hl = bs.highlights[hlKey];
+      const isBm = bs.bookmarks.some(x => x.chIdx === state.chIndex && x.bIdx === bIdx);
+      const cls = ['para-wrap'];
+      if (b.format === 'verse') cls.push('poem-stanza');
+      if (isOpening) cls.push('opening-para');
+      if (isDialogue(b.t)) cls.push('dialogue');
+      if (hl?.color) cls.push('hl-' + hl.color);
+
+      const noteHtml = hl?.note ? `<div class="para-note-badge"><strong>টীকা:</strong> ${esc(hl.note)}</div>` : '';
+      return `<div class="${cls.join(' ')}" id="blk-${state.chIndex}-${bIdx}" data-ch="${state.chIndex}" data-b="${bIdx}" data-pg="${b.pg}">
+        <div class="para-actions" aria-label="অনুচ্ছেদ অপশন">
+          <button class="pa-btn" data-act="bm" title="${isBm ? 'বুকমার্ক সরান' : 'বুকমার্ক করুন'}">${isBm ? ICON.bookmarkFill : ICON.bookmark}</button>
+          <button class="pa-btn" data-act="hl-ochre" title="হলুদ হাইলাইট"><span class="swatch ochre"></span></button>
+          <button class="pa-btn" data-act="hl-sage" title="সবুজ হাইলাইট"><span class="swatch sage"></span></button>
+          <button class="pa-btn" data-act="hl-rose" title="গোলাপি হাইলাইট"><span class="swatch rose"></span></button>
+          <button class="pa-btn" data-act="note" title="টীকা লিখুন">${ICON.note}</button>
+          <button class="pa-btn" data-act="copy" title="উদ্ধৃতি কপি">${ICON.copy}</button>
+        </div>
+        <p>${showPg ? `<span class="pg-marker">পৃ. ${toBn(b.pg)}</span>` : ''}${b.format === 'verse' ? esc(b.t).replace(/\n/g, '<br>') : esc(b.t)}</p>
+        ${noteHtml}
+      </div>`;
+    }).join('');
+
+    art.innerHTML = `
+      ${frontispieceHtml}
+      <header class="chapter-header" id="chapterTop">
+        ${ch.part ? `<div class="ch-part-kicker">${esc(ch.part)}</div>` : ''}
+        <h2 class="ch-title">${esc(ch.title)}</h2>
+        <div class="ch-meta-row">
+          <span>পৃষ্ঠা ${toBn(ch.startPage)}–${toBn(ch.endPage)}</span>
+          <span>·</span>
+          <span>${fmtBn(ch.wordCount)} শব্দ</span>
+          <span>·</span>
+          <span>~${toBn(ch.readMin)} মিনিট পাঠ</span>
+          <span>·</span>
+          <span>সংলাপ ${toBn(ch.dialoguePct)}%</span>
+        </div>
+        <div class="ch-ornament">✦ ✦ ✦</div>
+      </header>
+      <div class="reader-body">${blocksHtml}</div>
+      <nav class="chapter-nav" aria-label="পরিচ্ছেদ নেভিগেশন">
+        <button class="ch-nav-btn" id="prevChBtn" ${chPrev ? '' : 'disabled'}>
+          <span class="ch-nav-lbl">← পূর্ববর্তী পরিচ্ছেদ</span>
+          <span class="ch-nav-title">${chPrev ? esc(chPrev.title) : 'শুরু'}</span>
+        </button>
+        <button class="btn-outline" id="markReadBtn" style="${isRead ? `border-color:${esc(m.accent)};color:${esc(m.accent)}` : ''}">
+          ${isRead ? '✓ পঠিত চিহ্নিত' : 'পঠিত হিসেবে চিহ্নিত করুন'}
+        </button>
+        <button class="ch-nav-btn next" id="nextChBtn" ${chNext ? '' : 'disabled'}>
+          <span class="ch-nav-lbl">পরবর্তী পরিচ্ছেদ →</span>
+          <span class="ch-nav-title">${chNext ? esc(chNext.title) : 'সমাপ্ত'}</span>
+        </button>
+      </nav>
+    `;
+
+    // Wire frontispiece + chapter nav + paragraph actions
+    const sr = document.getElementById('startReadingBtn');
+    if (sr) sr.addEventListener('click', () => document.getElementById('chapterTop')?.scrollIntoView({ behavior: 'smooth' }));
+    const fpa = document.getElementById('fpOpenAnalytics');
+    if (fpa) fpa.addEventListener('click', () => { state.sidebarOpen = true; state.sidebarTab = 'analytics'; renderReader(); });
+    const fpt = document.getElementById('fpExportTxt');
+    if (fpt) fpt.addEventListener('click', () => exportBookTxt(book));
+
+    const pBtn = document.getElementById('prevChBtn');
+    const nBtn = document.getElementById('nextChBtn');
+    const mrBtn = document.getElementById('markReadBtn');
+    if (pBtn && chPrev) pBtn.addEventListener('click', () => goToChapter(state.chIndex - 1));
+    if (nBtn && chNext) nBtn.addEventListener('click', () => {
+      markChapterRead(state.chIndex, true);
+      goToChapter(state.chIndex + 1);
+    });
+    if (mrBtn) mrBtn.addEventListener('click', () => {
+      markChapterRead(state.chIndex, !isRead);
+      renderMainContent();
+      if (state.sidebarTab === 'toc') renderSidebarTab();
+    });
+
+    art.querySelectorAll('.para-wrap').forEach(pw => {
+      pw.addEventListener('click', (e) => {
+        if (e.target.closest('.para-actions')) return;
+        const wasOpen = pw.classList.contains('actions-open');
+        art.querySelectorAll('.para-wrap.actions-open').forEach(x => x.classList.remove('actions-open'));
+        if (!wasOpen) pw.classList.add('actions-open');
+      });
+      pw.querySelectorAll('[data-act]').forEach(ab => {
+        ab.addEventListener('click', (e) => {
+          e.stopPropagation();
+          handleParaAction(+pw.dataset.ch, +pw.dataset.b, +pw.dataset.pg, ab.dataset.act);
+        });
+      });
+    });
+
+    // Save last reading position
+    bs.lastCh = state.chIndex;
+    saveBookState(m.slug, bs);
+  }
+
+  function handleParaAction(chIdx, bIdx, pg, act) {
+    const book = state.book;
+    const ch = book.chapters[chIdx];
+    const blk = ch.blocks[bIdx];
+    if (!blk) return;
+    const bs = getBookState(book.meta.slug);
+    const key = `${chIdx}:${bIdx}`;
+    const excerpt = blk.t.slice(0, 140) + (blk.t.length > 140 ? '…' : '');
+
+    if (act === 'bm') {
+      const idx = bs.bookmarks.findIndex(x => x.chIdx === chIdx && x.bIdx === bIdx);
+      if (idx >= 0) {
+        bs.bookmarks.splice(idx, 1);
+        toast('বুকমার্ক সরানো হয়েছে');
+      } else {
+        bs.bookmarks.unshift({ id: key, chIdx, bIdx, pg, excerpt, ts: Date.now() });
+        toast(`পৃষ্ঠা ${toBn(pg)} বুকমার্ক করা হয়েছে`);
+      }
+      saveBookState(book.meta.slug, bs);
+      refreshBadgesAndPara(chIdx, bIdx);
+    } else if (act.startsWith('hl-')) {
+      const color = act.slice(3);
+      const cur = bs.highlights[key];
+      if (cur && cur.color === color) {
+        if (!cur.note) delete bs.highlights[key];
+        else delete cur.color;
+        toast('হাইলাইট সরানো হয়েছে');
+      } else {
+        bs.highlights[key] = Object.assign(cur || { chIdx, bIdx, pg, excerpt, note: '' }, { color, ts: Date.now() });
+        toast('অনুচ্ছেদ হাইলাইট করা হয়েছে');
+      }
+      saveBookState(book.meta.slug, bs);
+      refreshBadgesAndPara(chIdx, bIdx);
+    } else if (act === 'note') {
+      state.activeNoteCtx = { chIdx, bIdx, pg, excerpt };
+      document.getElementById('noteModalQuote').textContent = `“${excerpt}” — ${ch.title}, পৃষ্ঠা ${toBn(pg)}`;
+      document.getElementById('noteModalText').value = bs.highlights[key]?.note || '';
+      document.getElementById('noteModal').classList.add('open');
+      setTimeout(() => document.getElementById('noteModalText').focus(), 40);
+    } else if (act === 'copy') {
+      const cite = `“${blk.t}”\n— ${book.meta.author}, ${book.meta.title} (${ch.title}, পৃষ্ঠা ${toBn(pg)})`;
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(cite).then(() => toast('উদ্ধৃতিসহ কপি করা হয়েছে')).catch(() => toast('কপি সম্পন্ন হয়নি'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = cite;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); toast('উদ্ধৃতিসহ কপি করা হয়েছে'); } catch (_) {}
+        ta.remove();
+      }
+    }
+  }
+
+  function refreshBadgesAndPara(chIdx, bIdx) {
+    renderMainContent();
+    if (state.sidebarTab === 'notes') renderSidebarTab();
+    const bs = getBookState(state.book.meta.slug);
+    const total = bs.bookmarks.length + Object.keys(bs.highlights).length;
+    const btn = document.getElementById('notesOpenBtn');
+    if (btn) btn.innerHTML = `${ICON.bookmark}${total ? `<span class="btn-badge">${toBn(total)}</span>` : ''}`;
+    const nTab = document.querySelector('[data-tab="notes"]');
+    if (nTab) nTab.textContent = `টীকা${total ? ` (${toBn(total)})` : ''}`;
+  }
+
+  function markChapterRead(chIdx, flag) {
+    const bs = getBookState(state.book.meta.slug);
+    const s = new Set(bs.readChapters || []);
+    if (flag) s.add(chIdx); else s.delete(chIdx);
+    bs.readChapters = Array.from(s);
+    saveBookState(state.book.meta.slug, bs);
+  }
+
+  function goToChapter(idx, frontispiece = false) {
+    const book = state.book;
+    if (idx < 0 || idx >= book.chapters.length) return;
+    state.chIndex = idx;
+    state.readerMode = 'chapter';
+    state.showFrontispiece = frontispiece;
+    state.folioPage = book.chapters[idx].startPage;
+    if (window.innerWidth < 1180) state.sidebarOpen = false;
+    updateHeaderSub();
+    renderMainContent();
+    if (state.sidebarTab === 'toc') renderSidebarTab();
+    syncHash();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    updateProgress();
+    const sb = document.getElementById('sidebar');
+    if (sb) sb.classList.toggle('open', state.sidebarOpen);
+    document.getElementById('sidebarBackdrop')?.classList.toggle('open', state.sidebarOpen);
+  }
+
+  function goToFolioPage(pg) {
+    const book = state.book;
+    const minP = book.meta.bodyStartPage || 1;
+    const maxP = book.stats.totalPages;
+    state.folioPage = Math.max(minP, Math.min(maxP, pg));
+    state.readerMode = 'folio';
+    // Find chapter owning this page
+    const chIdx = book.chapters.findIndex(c => state.folioPage >= c.startPage && state.folioPage <= c.endPage);
+    if (chIdx >= 0) state.chIndex = chIdx;
+    updateHeaderSub();
+    renderMainContent();
+    syncHash();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    updateProgress();
+  }
+
+  function jumpToPage(pg) {
+    const book = state.book;
+    const clamped = Math.max(book.meta.bodyStartPage || 1, Math.min(book.stats.totalPages, pg));
+    if (state.readerMode === 'folio') {
+      goToFolioPage(clamped);
+      return;
+    }
+    // Find exact chapter & block for PDF page
+    for (let ci = 0; ci < book.chapters.length; ci++) {
+      const ch = book.chapters[ci];
+      const bi = ch.blocks.findIndex(b => b.pg >= clamped);
+      if (bi >= 0) {
+        jumpToBlock(ci, bi);
+        return;
+      }
+    }
+    goToFolioPage(clamped);
+  }
+
+  function jumpToBlock(chIdx, bIdx, hlQuery) {
+    state.chIndex = chIdx;
+    state.readerMode = 'chapter';
+    state.showFrontispiece = false;
+    if (window.innerWidth < 1180) {
+      state.sidebarOpen = false;
+      document.getElementById('sidebar')?.classList.remove('open');
+      document.getElementById('sidebarBackdrop')?.classList.remove('open');
+    }
+    updateHeaderSub();
+    renderMainContent();
+    if (state.sidebarTab === 'toc') renderSidebarTab();
+    syncHash();
+    setTimeout(() => {
+      const el = document.getElementById(`blk-${chIdx}-${bIdx}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('flash');
+        if (hlQuery) {
+          const p = el.querySelector('p');
+          if (p) {
+            const pgBadge = p.querySelector('.pg-marker');
+            const badgeHtml = pgBadge ? pgBadge.outerHTML : '';
+            const ch = state.book.chapters[chIdx];
+            p.innerHTML = badgeHtml + highlightTerms(ch.blocks[bIdx].t, hlQuery);
+          }
+        }
+        setTimeout(() => el.classList.remove('flash'), 2300);
+      }
+    }, 60);
+  }
+
+  function updateHeaderSub() {
+    const sub = document.getElementById('topbarSub');
+    if (!sub || !state.book) return;
+    const ch = state.book.chapters[state.chIndex];
+    sub.textContent = state.readerMode === 'folio'
+      ? `পৃষ্ঠা ${toBn(state.folioPage)} / ${toBn(state.book.stats.totalPages)}`
+      : `${ch.title} · পৃ. ${toBn(ch.startPage)}–${toBn(ch.endPage)}`;
+    const mb = document.getElementById('modeToggleBtn');
+    if (mb) {
+      mb.classList.toggle('active', state.readerMode === 'folio');
+      mb.innerHTML = `${state.readerMode === 'folio' ? ICON.book : ICON.page}<span class="btn-label">${state.readerMode === 'folio' ? 'পরিচ্ছেদ মোড' : 'পৃষ্ঠা মোড'}</span>`;
+    }
+  }
+
+  // ==========================================================================
+  // SIDEBAR 4 TABS: TOC | SEARCH | NOTES | ANALYTICS
+  // ==========================================================================
+  function renderSidebarTab() {
+    const body = document.getElementById('sidebarBody');
+    if (!body || !state.book) return;
+    const book = state.book;
+    const m = book.meta;
+    const st = book.stats;
+    const bs = getBookState(m.slug);
+
+    if (state.sidebarTab === 'toc') {
+      const pct = Math.min(100, Math.round(100 * bs.readChapters.length / Math.max(1, st.chapters)));
+      let lastPart = null;
+      const itemsHtml = book.chapters.map((ch, i) => {
+        let partHead = '';
+        if (ch.part && ch.part !== lastPart) {
+          lastPart = ch.part;
+          partHead = `<div class="toc-part-label">${esc(ch.part)}</div>`;
+        }
+        const read = bs.readChapters.includes(i);
+        return `${partHead}<button class="toc-item ${i === state.chIndex ? 'active' : ''}" data-toc-ch="${i}">
+          <span class="toc-item-title">
+            <span class="toc-read-dot ${read ? 'read' : ''}"></span>
+            <span>${esc(ch.title)}</span>
+          </span>
+          <span class="toc-item-meta">পৃ. ${toBn(ch.startPage)}</span>
+        </button>`;
+      }).join('');
+      body.innerHTML = `
+        <div class="toc-book-mini">
+          <div class="toc-book-mini-title">${esc(m.title)}</div>
+          <div class="toc-book-mini-meta">${esc(m.author)} · ${fmtBn(st.chapters)} পরিচ্ছেদ · পঠিত ${toBn(pct)}%</div>
+          <div style="height:4px;background:var(--bg-elev);border-radius:99px;margin-top:8px;overflow:hidden">
+            <div style="height:100%;width:${pct}%;background:${esc(m.accent)}"></div>
+          </div>
+        </div>
+        ${itemsHtml}
+      `;
+      body.querySelectorAll('[data-toc-ch]').forEach(btn => {
+        btn.addEventListener('click', () => goToChapter(+btn.dataset.tocCh, false));
+      });
+    } else if (state.sidebarTab === 'search') {
+      body.innerHTML = `
+        <div class="search-input-wrap">
+          ${ICON.search}
+          <input id="inBookSearch" type="search" value="${esc(state.searchQuery)}" placeholder="এই বইয়ের সব শব্দে খুঁজুন…" />
+        </div>
+        <div id="inBookSearchResults"></div>
+      `;
+      const inp = document.getElementById('inBookSearch');
+      let deb = null;
+      const run = () => {
+        state.searchQuery = inp.value;
+        renderInBookSearch(inp.value);
+      };
+      inp.addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(run, 140); });
+      run();
+      setTimeout(() => inp.focus(), 40);
+    } else if (state.sidebarTab === 'notes') {
+      const bms = bs.bookmarks || [];
+      const hls = Object.values(bs.highlights || {}).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      const bmHtml = bms.length ? bms.map(bm => {
+        const ch = book.chapters[bm.chIdx];
+        return `<div class="note-card" data-jump-ch="${bm.chIdx}" data-jump-b="${bm.bIdx}">
+          <div class="note-card-head">
+            <span>বুকমার্ক · ${esc(ch ? ch.title : '')} · পৃ. ${toBn(bm.pg)}</span>
+            <button data-del-bm="${esc(bm.id)}" title="মুছুন">${ICON.close}</button>
+          </div>
+          <div class="note-card-quote">${esc(bm.excerpt)}</div>
+        </div>`;
+      }).join('') : `<div style="font-size:12.5px;color:var(--ink-muted);padding:8px 0">কোনো বুকমার্ক নেই। যেকোনো অনুচ্ছেদে ক্লিক করে বুকমার্ক করুন।</div>`;
+
+      const hlHtml = hls.length ? hls.map(h => {
+        const ch = book.chapters[h.chIdx];
+        const key = `${h.chIdx}:${h.bIdx}`;
+        return `<div class="note-card" data-jump-ch="${h.chIdx}" data-jump-b="${h.bIdx}">
+          <div class="note-card-head">
+            <span>${h.color ? `<span class="swatch ${esc(h.color)}" style="display:inline-block;vertical-align:middle;margin-right:4px"></span>` : ''}${esc(ch ? ch.title : '')} · পৃ. ${toBn(h.pg)}</span>
+            <button data-del-hl="${esc(key)}" title="মুছুন">${ICON.close}</button>
+          </div>
+          <div class="note-card-quote">${esc(h.excerpt)}</div>
+          ${h.note ? `<div class="note-card-body">${esc(h.note)}</div>` : ''}
+        </div>`;
+      }).join('') : `<div style="font-size:12.5px;color:var(--ink-muted);padding:8px 0">কোনো হাইলাইট বা টীকা নেই।</div>`;
+
+      body.innerHTML = `
+        <button class="btn-outline" id="exportNotesBtn" style="width:100%;justify-content:center;margin-bottom:8px">
+          ${ICON.down} <span>বুকমার্ক ও টীকা রপ্তানি (.md)</span>
+        </button>
+        <div class="panel-sec-title">বুকমার্ক (${toBn(bms.length)})</div>
+        ${bmHtml}
+        <div class="panel-sec-title">হাইলাইট ও টীকা (${toBn(hls.length)})</div>
+        ${hlHtml}
+      `;
+      document.getElementById('exportNotesBtn')?.addEventListener('click', () => exportNotesMd(book));
+      body.querySelectorAll('[data-jump-ch]').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          jumpToBlock(+card.dataset.jumpCh, +card.dataset.jumpB);
+        });
+      });
+      body.querySelectorAll('[data-del-bm]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          bs.bookmarks = bs.bookmarks.filter(x => x.id !== btn.dataset.delBm);
+          saveBookState(m.slug, bs);
+          refreshBadgesAndPara(0, 0);
+        });
+      });
+      body.querySelectorAll('[data-del-hl]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          delete bs.highlights[btn.dataset.delHl];
+          saveBookState(m.slug, bs);
+          refreshBadgesAndPara(0, 0);
+        });
+      });
+    } else if (state.sidebarTab === 'analytics') {
+      const chIdxArr = book.chapterIndex || [];
+      const maxChW = Math.max(1, ...chIdxArr.map(c => c.words));
+      const bw = Math.max(4, Math.floor(290 / Math.max(1, chIdxArr.length)) - 2);
+      const step = 296 / Math.max(1, chIdxArr.length);
+      const chartBars = chIdxArr.map((c, i) => {
+        const bh = Math.max(4, Math.round(96 * c.words / maxChW));
+        const x = (4 + i * step).toFixed(1);
+        const y = (104 - bh).toFixed(1);
+        const eff = prefs.theme === 'night' ? (NIGHT_ACCENTS[m.slug] || m.accent) : m.accent;
+        const fill = i === state.chIndex ? eff : (m.secondary || eff);
+        const op = i === state.chIndex ? '1' : '0.68';
+        return `<rect class="ch-chart-bar" data-chart-ch="${i}" x="${x}" y="${y}" width="${Math.min(bw, step - 1.5).toFixed(1)}" height="${bh}" rx="2" fill="${esc(fill)}" opacity="${op}"><title>${esc(c.title)}: ${fmtBn(c.words)} শব্দ (পৃ. ${toBn(c.startPage)}–${toBn(c.endPage)})</title></rect>`;
+      }).join('');
+
+      const motifsHtml = (book.motifs || []).map(mf => `
+        <button class="motif-row" data-motif-q="${esc(mf.term)}" title="‘${esc(mf.term)}’ বইয়ে খুঁজুন">
+          <span class="motif-name">${esc(mf.term)}</span>
+          ${buildSparklineSvg(mf.dispersion, prefs.theme === 'night' ? (NIGHT_ACCENTS[m.slug] || m.accent) : m.accent)}
+          <span class="motif-count">${fmtBn(mf.count)}</span>
+        </button>`).join('');
+
+      const cloudHtml = (book.topWords || []).slice(0, 22).map(w => `
+        <button class="wc-tag" data-motif-q="${esc(w.word)}">${esc(w.word)} · ${toBn(w.count)}</button>
+      `).join('');
+
+      body.innerHTML = `
+        <div class="stat-mini-grid">
+          <div class="stat-mini"><div class="stat-mini-val">${fmtBn(st.totalPages)}</div><div class="stat-mini-lbl">মূল PDF পৃষ্ঠা</div></div>
+          <div class="stat-mini"><div class="stat-mini-val">${fmtBn(st.chapters)}</div><div class="stat-mini-lbl">পরিচ্ছেদ / অধ্যায়</div></div>
+          <div class="stat-mini"><div class="stat-mini-val">${fmtBn(st.words)}</div><div class="stat-mini-lbl">মোট শব্দ</div></div>
+          <div class="stat-mini"><div class="stat-mini-val">${fmtBn(st.uniqueWords)}</div><div class="stat-mini-lbl">অনন্য শব্দ</div></div>
+          <div class="stat-mini"><div class="stat-mini-val">${fmtBn(st.paragraphs)}</div><div class="stat-mini-lbl">অনুচ্ছেদ</div></div>
+          <div class="stat-mini"><div class="stat-mini-val">${toBn(st.dialoguePct)}%</div><div class="stat-mini-lbl">সংলাপ-ঘনত্ব</div></div>
+          <div class="stat-mini"><div class="stat-mini-val">${toBn(st.avgSentenceLen)}</div><div class="stat-mini-lbl">গড় বাক্যদৈর্ঘ্য</div></div>
+          <div class="stat-mini"><div class="stat-mini-val">${toBn(st.readHours)} ঘণ্টা</div><div class="stat-mini-lbl">পাঠকাল (১৮০ শব্দ/মি.)</div></div>
+        </div>
+
+        <div class="panel-sec-title">পরিচ্ছেদ অনুযায়ী শব্দসংখ্যা (ক্লিক করে যান)</div>
+        <svg class="ch-chart-svg" viewBox="0 0 304 112" aria-label="পরিচ্ছেদ শব্দসংখ্যা চার্ট">
+          <line x1="2" y1="104" x2="302" y2="104" stroke="var(--rule-strong)" stroke-width="0.8"/>
+          ${chartBars}
+        </svg>
+
+        <div class="panel-sec-title">প্রধান চরিত্র, স্থান ও মোটিফ (বণ্টন-রেখাসহ)</div>
+        <div>${motifsHtml}</div>
+
+        <div class="panel-sec-title">সর্বাধিক ব্যবহৃত শব্দ</div>
+        <div class="word-cloud">${cloudHtml}</div>
+
+        <div class="panel-sec-title">গ্রন্থ-পরিচিতি ও ডেটা রপ্তানি</div>
+        <div class="colophon-box">
+          <div><strong>পটভূমি:</strong> ${esc(m.setting)}</div>
+          <div><strong>মূল ফাইল:</strong> ${esc(m.sourceFile)}</div>
+          <div style="margin-top:6px">${esc(m.colophonNote)}</div>
+        </div>
+        ${m.errata ? `<div class="errata-box">${esc(m.errata)}</div>` : ''}
+        <div class="export-row">
+          <button class="btn-outline" id="dlTxtBtn" style="justify-content:center">${ICON.down} <span>টেক্সট (.txt)</span></button>
+          <button class="btn-outline" id="dlJsonBtn" style="justify-content:center">${ICON.down} <span>JSON ডেটা</span></button>
+        </div>
+      `;
+
+      body.querySelectorAll('[data-chart-ch]').forEach(el => {
+        el.addEventListener('click', () => goToChapter(+el.dataset.chartCh, false));
+      });
+      body.querySelectorAll('[data-motif-q]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.searchQuery = el.dataset.motifQ;
+          state.sidebarTab = 'search';
+          renderSidebarTab();
+          updateTabButtons();
+        });
+      });
+      document.getElementById('dlTxtBtn')?.addEventListener('click', () => exportBookTxt(book));
+      document.getElementById('dlJsonBtn')?.addEventListener('click', () => exportBookJson(book));
+    }
+  }
+
+  function updateTabButtons() {
+    document.querySelectorAll('.sidebar-tab').forEach(t => {
+      t.classList.toggle('active', t.dataset.tab === state.sidebarTab);
+    });
+    const pjb = document.querySelector('.page-jump-box');
+    if (pjb) pjb.style.display = state.sidebarTab === 'toc' ? 'flex' : 'none';
+  }
+
+  function renderInBookSearch(rawQ) {
+    const out = document.getElementById('inBookSearchResults');
+    if (!out || !state.book) return;
+    const q = (rawQ || '').trim();
+    if (!q) {
+      const quick = (state.book.motifs || []).slice(0, 8).map(mf =>
+        `<button class="wc-tag" data-qchip="${esc(mf.term)}">${esc(mf.term)}</button>`
+      ).join('');
+      out.innerHTML = `<div class="search-summary">যেকোনো বাংলা শব্দ, চরিত্রের নাম বা বাক্যাংশ লিখুন।</div><div class="word-cloud">${quick}</div>`;
+      out.querySelectorAll('[data-qchip]').forEach(b => b.addEventListener('click', () => {
+        const inp = document.getElementById('inBookSearch');
+        inp.value = b.dataset.qchip;
+        state.searchQuery = b.dataset.qchip;
+        renderInBookSearch(b.dataset.qchip);
+      }));
+      return;
+    }
+    const qLow = q.toLowerCase();
+    const hits = [];
+    let total = 0;
+    const book = state.book;
+    for (let ci = 0; ci < book.chapters.length; ci++) {
+      const ch = book.chapters[ci];
+      for (let bi = 0; bi < ch.blocks.length; bi++) {
+        const b = ch.blocks[bi];
+        if (b.k !== 'p') continue;
+        if (b.t.toLowerCase().includes(qLow)) {
+          total++;
+          if (hits.length < 120) hits.push({ ci, bi, chTitle: ch.title, pg: b.pg, t: b.t });
+        }
+      }
+    }
+    if (!total) {
+      out.innerHTML = `<div class="search-summary">“${esc(q)}” — এই বইয়ে পাওয়া যায়নি।</div>`;
+      return;
+    }
+    out.innerHTML = `
+      <div class="search-summary">${fmtBn(total)} টি অনুচ্ছেদে “${esc(q)}” পাওয়া গেছে${total > hits.length ? ` (প্রথম ${toBn(hits.length)} টি প্রদর্শিত)` : ''}</div>
+      ${hits.map(h => `
+        <button class="search-hit" data-hit-ch="${h.ci}" data-hit-b="${h.bi}">
+          <div class="search-hit-meta">${esc(h.chTitle)} · পৃষ্ঠা ${toBn(h.pg)}</div>
+          <div class="search-hit-text">${makeSnippet(h.t, q, 56)}</div>
+        </button>`).join('')}
+    `;
+    out.querySelectorAll('[data-hit-ch]').forEach(btn => {
+      btn.addEventListener('click', () => jumpToBlock(+btn.dataset.hitCh, +btn.dataset.hitB, q));
+    });
+  }
+
+  function updateProgress() {
+    const fill = document.getElementById('progressFill');
+    if (!fill || !state.book) return;
+    if (state.readerMode === 'folio') {
+      fill.style.width = `${(100 * state.folioPage / Math.max(1, state.book.stats.totalPages)).toFixed(1)}%`;
+      return;
+    }
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const chFrac = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    const overall = (state.chIndex + chFrac) / Math.max(1, state.book.chapters.length);
+    fill.style.width = `${(100 * overall).toFixed(1)}%`;
+  }
+
+  function wireReaderEvents() {
+    document.getElementById('libBtn')?.addEventListener('click', returnToLibrary);
+    document.getElementById('topbarTitle')?.addEventListener('click', () => {
+      state.chIndex = 0;
+      state.readerMode = 'chapter';
+      state.showFrontispiece = true;
+      updateHeaderSub();
+      renderMainContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const toggleSidebar = (forceOpen) => {
+      if (window.innerWidth >= 1180 && forceOpen === undefined && prefs.sidebarPinned) {
+        prefs.sidebarPinned = false;
+        state.sidebarOpen = false;
+      } else {
+        state.sidebarOpen = forceOpen !== undefined ? forceOpen : !state.sidebarOpen;
+        if (window.innerWidth >= 1180 && state.sidebarOpen) prefs.sidebarPinned = true;
+      }
+      applyPrefs();
+      document.getElementById('sidebar')?.classList.toggle('open', state.sidebarOpen);
+      document.getElementById('sidebarBackdrop')?.classList.toggle('open', state.sidebarOpen);
+      document.getElementById('tocToggleBtn')?.classList.toggle('active', state.sidebarOpen || prefs.sidebarPinned);
+      const pinChk = document.getElementById('togglePin');
+      if (pinChk) pinChk.checked = prefs.sidebarPinned;
+    };
+
+    document.getElementById('tocToggleBtn')?.addEventListener('click', () => toggleSidebar());
+    document.getElementById('sidebarBackdrop')?.addEventListener('click', () => toggleSidebar(false));
+
+    document.getElementById('searchOpenBtn')?.addEventListener('click', () => {
+      state.sidebarTab = 'search';
+      state.sidebarOpen = true;
+      if (window.innerWidth >= 1180) prefs.sidebarPinned = true;
+      applyPrefs();
+      document.getElementById('sidebar')?.classList.add('open');
+      document.getElementById('sidebarBackdrop')?.classList.add('open');
+      updateTabButtons();
+      renderSidebarTab();
+    });
+
+    document.getElementById('notesOpenBtn')?.addEventListener('click', () => {
+      state.sidebarTab = 'notes';
+      state.sidebarOpen = true;
+      if (window.innerWidth >= 1180) prefs.sidebarPinned = true;
+      applyPrefs();
+      document.getElementById('sidebar')?.classList.add('open');
+      document.getElementById('sidebarBackdrop')?.classList.add('open');
+      updateTabButtons();
+      renderSidebarTab();
+    });
+
+    document.getElementById('modeToggleBtn')?.addEventListener('click', () => {
+      if (state.readerMode === 'chapter') {
+        goToFolioPage(state.book.chapters[state.chIndex].startPage);
+      } else {
+        state.readerMode = 'chapter';
+        state.showFrontispiece = false;
+        updateHeaderSub();
+        renderMainContent();
+        syncHash();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    });
+
+    document.getElementById('typeBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.popoverOpen = !state.popoverOpen;
+      state.switcherOpen = false;
+      document.getElementById('typePopover')?.classList.toggle('open', state.popoverOpen);
+      document.getElementById('bookSwitchMenu')?.classList.remove('open');
+      document.getElementById('typeBtn')?.classList.toggle('active', state.popoverOpen);
+    });
+
+    document.getElementById('bookSwitchBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.switcherOpen = !state.switcherOpen;
+      state.popoverOpen = false;
+      document.getElementById('bookSwitchMenu')?.classList.toggle('open', state.switcherOpen);
+      document.getElementById('typePopover')?.classList.remove('open');
+    });
+
+    document.getElementById('switchToLib')?.addEventListener('click', returnToLibrary);
+    document.querySelectorAll('[data-switch-book]').forEach(btn => {
+      btn.addEventListener('click', () => openBook(btn.dataset.switchBook, { resume: true }));
+    });
+
+    document.getElementById('zenBtn')?.addEventListener('click', () => {
+      document.body.classList.toggle('zen-mode');
+      toast(document.body.classList.contains('zen-mode') ? 'নীরব পাঠ মোড চালু (Esc দিয়ে ফিরুন)' : 'টুলবার দৃশ্যমান');
+    });
+    document.getElementById('zenRestoreBtn')?.addEventListener('click', () => document.body.classList.remove('zen-mode'));
+
+    document.querySelectorAll('.sidebar-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        state.sidebarTab = tab.dataset.tab;
+        updateTabButtons();
+        renderSidebarTab();
+      });
+    });
+
+    // Page jump
+    const doJump = () => {
+      const val = document.getElementById('pageJumpInput')?.value || '';
+      const n = parseInt(toEnDigits(val).trim(), 10);
+      if (!Number.isNaN(n)) jumpToPage(n);
+      else toast('সঠিক পৃষ্ঠা নম্বর লিখুন');
+    };
+    document.getElementById('pageJumpBtn')?.addEventListener('click', doJump);
+    document.getElementById('pageJumpInput')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') doJump(); });
+
+    // Typography Popover controls
+    document.querySelectorAll('[data-set-theme]').forEach(b => b.addEventListener('click', () => {
+      prefs.theme = b.dataset.setTheme; applyPrefs();
+      document.querySelectorAll('[data-set-theme]').forEach(x => x.classList.toggle('active', x === b));
+      if (state.sidebarTab === 'analytics') renderSidebarTab();
+    }));
+    document.getElementById('fontSizeSlider')?.addEventListener('input', (e) => {
+      prefs.fontSize = +e.target.value; applyPrefs();
+      document.getElementById('fontSizeVal').textContent = toBn(prefs.fontSize) + 'px';
+    });
+    document.querySelectorAll('[data-set-font]').forEach(b => b.addEventListener('click', () => {
+      prefs.font = b.dataset.setFont; applyPrefs();
+      document.querySelectorAll('[data-set-font]').forEach(x => x.classList.toggle('active', x === b));
+    }));
+    document.querySelectorAll('[data-set-lh]').forEach(b => b.addEventListener('click', () => {
+      prefs.lineHeight = +b.dataset.setLh; applyPrefs();
+      document.querySelectorAll('[data-set-lh]').forEach(x => x.classList.toggle('active', x === b));
+    }));
+    document.querySelectorAll('[data-set-w]').forEach(b => b.addEventListener('click', () => {
+      prefs.measure = b.dataset.setW; applyPrefs();
+      document.querySelectorAll('[data-set-w]').forEach(x => x.classList.toggle('active', x === b));
+    }));
+    document.getElementById('togglePageMarkers')?.addEventListener('change', (e) => {
+      prefs.showPageMarkers = e.target.checked; applyPrefs();
+    });
+    document.getElementById('toggleDialogue')?.addEventListener('change', (e) => {
+      prefs.showDialogue = e.target.checked; applyPrefs();
+    });
+    document.getElementById('togglePin')?.addEventListener('change', (e) => {
+      prefs.sidebarPinned = e.target.checked;
+      state.sidebarOpen = e.target.checked;
+      applyPrefs();
+      document.getElementById('sidebar')?.classList.toggle('open', state.sidebarOpen);
+    });
+
+    // Note Modal
+    document.getElementById('noteModalCancel')?.addEventListener('click', () => {
+      document.getElementById('noteModal').classList.remove('open');
+    });
+    document.getElementById('noteModalSave')?.addEventListener('click', () => {
+      const ctx = state.activeNoteCtx;
+      if (!ctx) return;
+      const noteText = document.getElementById('noteModalText').value.trim();
+      const bs = getBookState(state.book.meta.slug);
+      const key = `${ctx.chIdx}:${ctx.bIdx}`;
+      if (!noteText) {
+        if (bs.highlights[key]) {
+          bs.highlights[key].note = '';
+          if (!bs.highlights[key].color) delete bs.highlights[key];
+        }
+      } else {
+        bs.highlights[key] = Object.assign(bs.highlights[key] || {
+          chIdx: ctx.chIdx, bIdx: ctx.bIdx, pg: ctx.pg, excerpt: ctx.excerpt, color: 'ochre',
+        }, { note: noteText, ts: Date.now() });
+      }
+      saveBookState(state.book.meta.slug, bs);
+      document.getElementById('noteModal').classList.remove('open');
+      toast('টীকা সংরক্ষিত হয়েছে');
+      refreshBadgesAndPara(ctx.chIdx, ctx.bIdx);
+    });
+
+    // Close popovers on outside click
+    document.addEventListener('click', closePopoversOnOutside);
+    window.addEventListener('scroll', updateProgress, { passive: true });
+  }
+
+  function closePopoversOnOutside(e) {
+    if (state.popoverOpen && !e.target.closest('#typePopover') && !e.target.closest('#typeBtn')) {
+      state.popoverOpen = false;
+      document.getElementById('typePopover')?.classList.remove('open');
+      document.getElementById('typeBtn')?.classList.remove('active');
+    }
+    if (state.switcherOpen && !e.target.closest('#bookSwitchMenu') && !e.target.closest('#bookSwitchBtn')) {
+      state.switcherOpen = false;
+      document.getElementById('bookSwitchMenu')?.classList.remove('open');
+    }
+  }
+
+  // Global Keyboard Shortcuts
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target.tagName || '').toLowerCase();
+    const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
+    if (e.key === 'Escape') {
+      document.getElementById('noteModal')?.classList.remove('open');
+      if (document.body.classList.contains('zen-mode')) { document.body.classList.remove('zen-mode'); return; }
+      state.popoverOpen = false; state.switcherOpen = false;
+      document.getElementById('typePopover')?.classList.remove('open');
+      document.getElementById('bookSwitchMenu')?.classList.remove('open');
+      if (state.view === 'reader' && window.innerWidth < 1180 && state.sidebarOpen) {
+        state.sidebarOpen = false;
+        document.getElementById('sidebar')?.classList.remove('open');
+        document.getElementById('sidebarBackdrop')?.classList.remove('open');
+      }
+      return;
+    }
+    if (typing || state.view !== 'reader') return;
+    if (e.key === '/') {
+      e.preventDefault();
+      state.sidebarTab = 'search'; state.sidebarOpen = true;
+      document.getElementById('sidebar')?.classList.add('open');
+      updateTabButtons(); renderSidebarTab();
+    } else if (e.key.toLowerCase() === 't') {
+      document.getElementById('tocToggleBtn')?.click();
+    } else if (e.key.toLowerCase() === 'p') {
+      document.getElementById('modeToggleBtn')?.click();
+    } else if (e.key.toLowerCase() === 'z') {
+      document.getElementById('zenBtn')?.click();
+    } else if (e.key === 'ArrowLeft') {
+      if (state.readerMode === 'folio') goToFolioPage(state.folioPage - 1);
+      else goToChapter(state.chIndex - 1);
+    } else if (e.key === 'ArrowRight') {
+      if (state.readerMode === 'folio') goToFolioPage(state.folioPage + 1);
+      else goToChapter(state.chIndex + 1);
+    }
+  });
+
+  function render() {
+    document.removeEventListener('click', closePopoversOnOutside);
+    if (state.view === 'library') renderLibrary();
+    else renderReader();
+  }
+
+  // Boot!
+  async function init() {
+    applyPrefs();
+    if (STANDALONE) {
+      document.title = `${state.book.meta.title} — ${state.book.meta.author} | ইন্টারেক্টিভ সংস্করণ`;
+      render();
+      return;
+    }
+    try {
+      const resp = await fetch('./data/library-manifest.json');
+      if (!resp.ok) throw new Error('manifest missing');
+      state.manifest = await resp.json();
+      // Check URL hash route
+      const m = location.hash.match(/^#\/book\/([^/]+)(?:\/(ch|p)\/(\d+))?/);
+      if (m && state.manifest.some(x => x.slug === m[1])) {
+        const opts = m[2] === 'ch' ? { chIndex: Math.max(0, +m[3] - 1), frontispiece: false }
+          : (m[2] === 'p' ? { mode: 'folio', page: +m[3] } : {});
+        await openBook(m[1], opts);
+      } else {
+        render();
+      }
+    } catch (err) {
+      document.getElementById('app').innerHTML = `<div class="loading-screen"><div>লাইব্রেরি ডেটা লোড করতে সমস্যা হয়েছে। দয়া করে HTTP সার্ভারের মাধ্যমে খুলুন অথবা <code>books/</code> ফোল্ডারের একক HTML ফাইলগুলো ব্যবহার করুন।</div></div>`;
+      console.error(err);
+    }
+  }
+
+  init();
+})();
+
+  </script>
+</body></html>
