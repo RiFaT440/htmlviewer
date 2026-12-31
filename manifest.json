@@ -1,6 +1,10 @@
 {
   "examples": [
     {
+      "name": "books/ Animal Farm.html",
+      "path": "books/ Animal Farm.html"
+    },
+    {
       "name": "books/1984.html",
       "path": "books/1984.html"
     },
