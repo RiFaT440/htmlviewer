@@ -1,8 +1,16 @@
 {
   "examples": [
     {
+      "name": "books/1984.html",
+      "path": "books/1984.html"
+    },
+    {
       "name": "books/A Christmas Carol.html",
       "path": "books/A Christmas Carol.html"
+    },
+    {
+      "name": "books/Beyond Good and Evil.html",
+      "path": "books/Beyond Good and Evil.html"
     },
     {
       "name": "books/Chip War.html",
